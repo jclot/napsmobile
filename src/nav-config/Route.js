@@ -7,8 +7,8 @@ import { createStackNavigator } from "@react-navigation/stack";
 
 import CameraScreen from '../screens/CameraScreen.js';
 import HomeStackScreen from './HomeStack.js';
-import SettingsScreen from '../screens/SettingsScreen.js';
-import LibraryScreen from '../screens/LibraryScreen.js';
+import LibraryStackScreen from './LibraryStack.js';
+import SettingsStackScreen from './SettingsStack.js';
 
 import Ionicons from '../../node_modules/@expo/vector-icons/Ionicons.js';
 
@@ -56,8 +56,8 @@ function Route() {
       >
         <Tab.Screen name="Home" component={HomeStackScreen} />
         <Tab.Screen name="Camera" component={CameraScreen} />
-        <Tab.Screen name="Library" component={LibraryScreen} />
-        <Tab.Screen name="Settings" component={SettingsScreen} />
+        <Tab.Screen name="Library" component={LibraryStackScreen} />
+        <Tab.Screen name="Settings" component={SettingsStackScreen} />
       </Tab.Navigator>
     </NavigationContainer>
   );
