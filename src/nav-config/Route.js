@@ -1,9 +1,9 @@
 import * as React from 'react';
-import { Text, View } from 'react-native';
+import { Text, View, SafeAreaView } from 'react-native';
 
 import { NavigationContainer } from '@react-navigation/native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
-import { createStackNavigator } from "@react-navigation/stack";
+import { createStackNavigator, HeaderBackground } from "@react-navigation/stack";
 
 import CameraScreen from '../screens/CameraScreen.js';
 import HomeStackScreen from './HomeStack.js';
@@ -20,7 +20,6 @@ const Tab = createBottomTabNavigator();
 function Route() {
   return (
 
-    
     <NavigationContainer>
       <Tab.Navigator
         screenOptions={({ route }) => ({
@@ -54,12 +53,18 @@ function Route() {
           inactiveTintColor: 'gray',
         }}
       >
-        <Tab.Screen name="Home" component={HomeStackScreen} />
+        <Tab.Screen 
+        name="Home" 
+        component={HomeStackScreen} 
+
+        />
         <Tab.Screen name="Camera" component={CameraScreen} />
         <Tab.Screen name="Library" component={LibraryStackScreen} />
         <Tab.Screen name="Settings" component={SettingsStackScreen} />
       </Tab.Navigator>
     </NavigationContainer>
+  
+  
   );
 }
 

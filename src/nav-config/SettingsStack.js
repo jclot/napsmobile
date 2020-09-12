@@ -9,7 +9,18 @@ const Stack = createStackNavigator();
 function SettingsStackScreen() {
   return (
     <Stack.Navigator>
-      <Stack.Screen name="Settings" component={SettingsScreen} />
+      <Stack.Screen 
+      name="Settings" 
+      component={SettingsScreen} 
+      options={{
+        headerStyle: {
+          backgroundColor: 'tomato',
+        },
+        headerTintColor: 'black',
+        headerTitle: 'Settings',
+      
+      }}
+      />
     </Stack.Navigator>
   );
 }
