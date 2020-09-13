@@ -1,7 +1,9 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Text, View, TouchableOpacity } from 'react-native';
+import { Text, View, TouchableOpacity, Alert } from 'react-native';
 import { Camera } from 'expo-camera';
 import * as FaceDetector from 'expo-face-detector';
+import Ionicons from '../../node_modules/@expo/vector-icons/Ionicons.js';
+;
 
 
 export default function CameraScreen() {
@@ -24,7 +26,19 @@ if (hasPermission === null) {
   }
 
 if (hasPermission === false) {
-    return <Text>No access to camera</Text>;
+
+    return (
+ 
+      <TouchableOpacity onPress={() => alert("You don't have access to this camera.")}>
+      <Text style={{ 
+        color: '#CECECE',
+        fontSize: 13,
+        textAlign: 'center',
+        marginTop: 440,
+        margin: 17,
+        paddingBottom: 30}}>You don't have access to this camera please go to settings and allow it. </Text> 
+      </TouchableOpacity>
+    )
   }
 
   detectFaces = async imageUri => {
@@ -50,8 +64,9 @@ if (hasPermission === false) {
 
           <TouchableOpacity
             style={{
-              flex: 0.1,
-              alignSelf: 'flex-end'
+              
+              alignSelf: 'center',
+              paddingLeft: 160
             }}
             onPress={() => {
               setType(
@@ -60,7 +75,8 @@ if (hasPermission === false) {
                   : Camera.Constants.Type.back
               );
             }}>
-            <Text style={{ fontSize: 18, marginBottom: 10, color: 'white', paddingTop: 20, paddingRight: 50 }}> Flip </Text>
+            
+            <Ionicons name="ios-reverse-camera" size={45} color="salmon" />
           </TouchableOpacity>
 
 
@@ -71,23 +87,24 @@ if (hasPermission === false) {
             }
           }}>
             <View style={{ 
-               borderWidth: 2,
+               borderWidth: 2.5,
                borderRadius:"50%",
                borderColor: 'white',
                height: 50,
-               width:50,
+               width:  50,
                display: 'flex',
                justifyContent: 'center',
                alignItems: 'center',
-               marginBottom: 100,}}
+               marginBottom: 100,
+               color: 'salmon'}}
             >
               <View style={{
                  borderWidth: 2,
-                 borderRadius:"50%",
+                 borderRadius:"100%",
                  borderColor: 'white',
                  height: 40,
                  width:40,
-                 backgroundColor: 'white'}} >
+                 backgroundColor: 'salmon',}} >
               </View>
             </View>
           </TouchableOpacity>

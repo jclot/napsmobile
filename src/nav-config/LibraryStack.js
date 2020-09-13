@@ -16,10 +16,7 @@ function LibraryStackScreen() {
       name="Library" 
       component={LibraryScreen} 
       options={{
-        headerStyle: {
-          backgroundColor: 'tomato',
-        },
-        headerTintColor: 'black',
+        headerTintColor: 'salmon',
         headerTitle: 'Library',
       
       }}

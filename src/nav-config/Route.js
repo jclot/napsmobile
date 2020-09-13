@@ -49,7 +49,7 @@ function Route() {
           },
         })}
         tabBarOptions={{
-          activeTintColor: 'tomato',
+          activeTintColor: 'black',
           inactiveTintColor: 'gray',
         }}
       >
