@@ -1,7 +1,7 @@
 import * as React from 'react';
-import { Text, View, SafeAreaView } from 'react-native';
 
-import { NavigationContainer } from '@react-navigation/native';
+
+import { NavigationContainer, DarkTheme  } from '@react-navigation/native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { createStackNavigator, HeaderBackground } from "@react-navigation/stack";
 
@@ -13,14 +13,15 @@ import SettingsStackScreen from './SettingsStack.js';
 import Ionicons from '../../node_modules/@expo/vector-icons/Ionicons.js';
 
 
-
 const Tab = createBottomTabNavigator();
 
 
 function Route() {
+
   return (
 
-    <NavigationContainer>
+ 
+    <NavigationContainer  >
       <Tab.Navigator
         screenOptions={({ route }) => ({
           tabBarIcon: ({ focused, color, size }) => {
@@ -49,20 +50,20 @@ function Route() {
           },
         })}
         tabBarOptions={{
-          activeTintColor: 'black',
+          activeTintColor: 'salmon',
           inactiveTintColor: 'gray',
         }}
       >
-        <Tab.Screen 
-        name="Home" 
-        component={HomeStackScreen} 
 
-        />
+      
+        <Tab.Screen name="Home" component={HomeStackScreen} />
         <Tab.Screen name="Camera" component={CameraScreen} />
         <Tab.Screen name="Library" component={LibraryStackScreen} />
         <Tab.Screen name="Settings" component={SettingsStackScreen} />
       </Tab.Navigator>
     </NavigationContainer>
+  
+    
   
   
   );

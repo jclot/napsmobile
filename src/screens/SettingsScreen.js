@@ -1,54 +1,183 @@
-import React, { useState, useEffect, useRef } from 'react';
+import  React, { useState } from 'react';
 import { Text, View, Switch, StyleSheet, TouchableOpacity, ScrollView } from 'react-native';
-import { Camera } from 'expo-camera';
-import CamaraScreen from '../screens/CameraScreen.js';
-import PrivacyPolicy from '../screen-screen/PrivacyContent.js'
+import Ionicons from '../../node_modules/@expo/vector-icons/Ionicons.js';
+
 
 
 function SettingScreen({ navigation }) {
 
-  const [isEnabled, setIsEnabled] = useState(false);
-  const toggleSwitch = () => setIsEnabled(previousState => !previousState);
-
-
-if (isEnabled === false) {
-
-  
-
-}
-
-if (isEnabled === true) {
-
-  
-
-}
+  const [isEnabled, setIsEanbled] = useState(false);
+  const toggleSwitch = () => setIsEanbled(previousState => !previousState);
+ 
 
   return (
 
-  <ScrollView>
-    <View style={styles.container}>
-    <Switch
-      trackColor={{ false: "#767577", true: "#81b0ff" }}
-      thumbColor={isEnabled ? "#f5dd4b" : "#f4f3f4"}
-      ios_backgroundColor="#3e3e3e"
-      onValueChange={toggleSwitch}
-      value={isEnabled}
-    />
+  <ScrollView style={styles.card_back}>
+
+  <Text style={styles.card_title}>About Naps</Text>
+  <View style={{ alignSelf: 'center'}}>
+  <View style={styles.hr}></View>
   </View>
-  <TouchableOpacity
-  onPress={() => navigation.navigate('PrivacyPolicy')}>
-    <Text>Privacy Policy</Text>
+
+
+
+  <View style={styles.separator}></View>
+  <TouchableOpacity style={styles.card}
+  onPress={() => navigation.navigate('Privacy Policy')}>
+  <Text style={styles.card_content}>Privacy Policy</Text>
+  <View style={{paddingLeft: 250}}>
+    <Ionicons name="ios-arrow-forward" size={24} color="black" />
+    </View>
   </TouchableOpacity>
+
+
+
+  <View style={styles.separator}></View>
+  <TouchableOpacity style={styles.card}
+  onPress={() => navigation.navigate('Terms & Conditions')}>
+  <Text style={styles.card_content}>Terms & Conditions</Text>
+  <View style={{paddingLeft: 212}}>
+    <Ionicons name="ios-arrow-forward" size={24} color="black" />
+    </View>
+  </TouchableOpacity>
+  <View style={styles.separator}></View>
+
+
+
+  <Text style={styles.card_title}>About Me</Text>
+  <View style={{ alignSelf: 'center'}}>
+  <View style={styles.hr}></View>
+  </View>
+
+
+
+  <View style={styles.separator}></View>
+  <View style={styles.separator}></View>
+  <TouchableOpacity style={styles.card}
+  onPress={() => navigation.navigate('Contact Me')}>
+  
+  
+
+
+  <Text style={styles.card_content} >Contact Me </Text>
+  <View style={{paddingLeft: 260}}>
+    <Ionicons name="ios-arrow-forward" size={24} color="black" />
+    </View>
+
+
+
+  </TouchableOpacity>
+
+  <View style={styles.separator}></View>
+
+  <Text style={styles.card_title}>App Settings</Text>
+  <View style={{ alignSelf: 'center'}}>
+  <View style={styles.hr}></View>
+  </View>
+
+  <View style={styles.separator}></View>
+  <View style={styles.separator}></View>
+
+  <View style={styles.card}>
+    <Text style={styles.card_content_app}>Allow Notifications</Text>
+    <View style={{paddingLeft: 145}}>
+    <Switch
+        trackColor={{ false: "#767577", true: "salmon" }}
+        thumbColor={isEnabled ? "tomato" : "#f4f3f4"}
+        ios_backgroundColor="#3e3e3e"
+        onValueChange={toggleSwitch}
+        value={isEnabled}
+        style={styles.switch}
+      />
+      </View>
+      </View>
+
   </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    alignItems: "center",
-    justifyContent: "center"
-  }
+
+card_back: {
+
+  paddingTop: 20,
+},
+  
+card: {
+  
+  // backgroundColor: '#fff',
+  shadowOffset: { width: 1, height: 1 },
+  shadowColor: '#333',
+  shadowOpacity: 0.3,
+  shadowRadius: 1,
+  marginHorizontal: 4,
+  marginVertical: 6,  
+  flex: 1,
+  flexDirection: 'row',
+  alignItems: 'center',
+  justifyContent: 'flex-start'
+
+},
+
+card_content: {
+
+  fontSize: 14,
+  marginHorizontal: 15,
+  marginVertical: 10,
+  fontWeight: '500'
+  
+},
+
+card_content_app: {
+
+  fontSize: 14,
+  marginHorizontal: 15,
+  marginVertical: 10,
+  fontWeight: '500',
+},
+
+card_title: {
+
+  textAlign: 'center',
+  
+  color: 'black',
+  fontSize: 17,
+  fontWeight: 'bold'
+
+},
+
+separator: {
+
+  paddingTop: 5
+
+},
+
+switch: {
+
+  marginLeft: 50,
+  
+
+},
+
+hr: {
+
+  borderBottomColor: 'black',
+  borderBottomWidth: 2,
+  borderRadius: 10,
+  paddingTop: 10,
+  width: 150,
+
+},
+
+arrow_forward: {
+
+  textAlign: 'right'
+
+}
+
+
+
+
 });
 
 export default SettingScreen;

@@ -1,18 +1,20 @@
 import * as React from 'react';
-import { Text, View, Button, StyleSheet, ScrollView, TouchableOpacity} from 'react-native';
-import { block } from 'react-native-reanimated';
+import { Text, View, StyleSheet, ScrollView, TouchableOpacity, StatusBar, SafeAreaView} from 'react-native';
 
 
 function HomeScreen({ navigation }) {
+
+  
+
   return (
 
-<ScrollView>
+  
+ 
+<ScrollView>  
 
-    <TouchableOpacity onPress={() => navigation.navigate('Library')}>
     <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
       <Text style={styles.HomeText}>To start viewing your photos here, start by taking a picture of yourself and editing it in library.</Text>
     </View>
-    </TouchableOpacity>
     <View>
     <TouchableOpacity 
         onPress={() => navigation.navigate('Camera')}
@@ -20,7 +22,11 @@ function HomeScreen({ navigation }) {
     <Text style={styles.ButtonCamera}>Go to Camera</Text>
     </TouchableOpacity>
     </View>
+    
 </ScrollView>
+
+
+
 
   );
 }
@@ -32,7 +38,7 @@ const styles = StyleSheet.create({
         fontSize: 13,
         textAlign: 'center',
         marginTop: 350,
-        paddingBottom: 30
+        paddingBottom: 25
     },
     ButtonCamera: {
 
@@ -45,11 +51,7 @@ const styles = StyleSheet.create({
 
 })
 
-const Separator = () => (
 
-<View style={styles.Separator} />
-
-);
 
 
 export default HomeScreen;

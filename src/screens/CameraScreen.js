@@ -1,9 +1,8 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { Text, View, TouchableOpacity, Alert } from 'react-native';
+import React, { useState, useEffect } from 'react';
+import { Text, View, TouchableOpacity } from 'react-native';
 import { Camera } from 'expo-camera';
 import * as FaceDetector from 'expo-face-detector';
 import Ionicons from '../../node_modules/@expo/vector-icons/Ionicons.js';
-;
 
 
 export default function CameraScreen() {
