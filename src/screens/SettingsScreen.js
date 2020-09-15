@@ -79,8 +79,8 @@ function SettingScreen({ navigation }) {
   <View style={styles.separator}></View>
 
   <View style={styles.card}>
-    <Text style={styles.card_content_app}>Allow Notifications</Text>
-    <View style={{paddingLeft: 145}}>
+    <Text style={styles.card_content_app}>Dark/Light mode</Text>
+    <View style={{paddingLeft: 155}}>
     <Switch
         trackColor={{ false: "#767577", true: "salmon" }}
         thumbColor={isEnabled ? "tomato" : "#f4f3f4"}

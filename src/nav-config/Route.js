@@ -9,6 +9,7 @@ import CameraScreen from '../screens/CameraScreen.js';
 import HomeStackScreen from './HomeStack.js';
 import LibraryStackScreen from './LibraryStack.js';
 import SettingsStackScreen from './SettingsStack.js';
+import EditPhoto from '../screen-screen/EditPhoto.js'
 
 import Ionicons from '../../node_modules/@expo/vector-icons/Ionicons.js';
 
@@ -18,11 +19,13 @@ const Tab = createBottomTabNavigator();
 
 function Route() {
 
+  
+
   return (
 
- 
     <NavigationContainer  >
       <Tab.Navigator
+
         screenOptions={({ route }) => ({
           tabBarIcon: ({ focused, color, size }) => {
             let iconName;
@@ -43,8 +46,7 @@ function Route() {
               iconName = focused 
                 ? 'ios-albums' 
                 : 'ios-albums';
-            }
-
+            } 
             // You can return any component that you like here!
             return <Ionicons name={iconName} size={size} color={color} />;
           },
@@ -52,6 +54,7 @@ function Route() {
         tabBarOptions={{
           activeTintColor: 'salmon',
           inactiveTintColor: 'gray',
+          
         }}
       >
 

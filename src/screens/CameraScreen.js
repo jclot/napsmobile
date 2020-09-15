@@ -3,6 +3,8 @@ import { Text, View, TouchableOpacity } from 'react-native';
 import { Camera } from 'expo-camera';
 import * as FaceDetector from 'expo-face-detector';
 import Ionicons from '../../node_modules/@expo/vector-icons/Ionicons.js';
+import { MediaLibrary } from "expo-media-library";
+
 
 
 export default function CameraScreen() {
@@ -40,10 +42,7 @@ if (hasPermission === false) {
     )
   }
 
-  detectFaces = async imageUri => {
-    const options = { mode: FaceDetector.Constants.Mode.fast };
-    return await FaceDetector.detectFacesAsync(imageUri, options);
-  };
+
 
   return (
     <View style={{ flex: 1 }}>
@@ -81,10 +80,12 @@ if (hasPermission === false) {
 
           <TouchableOpacity style={{alignSelf: 'center'}} onPress={async() => {
             if(cameraRef){
-              var photo = await cameraRef.takePictureAsync();
+              this.photo = await cameraRef.takePictureAsync();
               console.log('photo', photo);
-            }
+              
+            } 
           }}>
+          
             <View style={{ 
                borderWidth: 2.5,
                borderRadius:"50%",
