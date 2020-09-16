@@ -7,7 +7,7 @@ function EditPhoto() {
     return (
 
         
-    <ScrollView style={styles.background}>
+    <ScrollView >
         <View>
         <Text style={styles.edit}>Edit bro</Text>
         </View>
@@ -19,15 +19,9 @@ function EditPhoto() {
 
 const styles = StyleSheet.create({
 
-    background: {
-
-        backgroundColor: 'black'
-
-    },
-
     edit: {
 
-        color: 'white',
+        color: 'black',
         fontWeight: 'bold'
         
 
