@@ -9,7 +9,7 @@ import CameraScreen from '../screens/CameraScreen.js';
 import HomeStackScreen from './HomeStack.js';
 import LibraryStackScreen from './LibraryStack.js';
 import SettingsStackScreen from './SettingsStack.js';
-import EditPhoto from '../screen-screen/EditPhoto.js'
+import OutfitStackScreen from './OutfitStack.js';
 
 import Ionicons from '../../node_modules/@expo/vector-icons/Ionicons.js';
 
@@ -46,7 +46,12 @@ function Route() {
               iconName = focused 
                 ? 'ios-albums' 
                 : 'ios-albums';
-            } 
+            } else if (route.name === 'Outfit Day') {
+              iconName = focused
+              ? 'ios-today'
+              : 'ios-today';
+              
+            }
             // You can return any component that you like here!
             return <Ionicons name={iconName} size={size} color={color} />;
           },
@@ -62,6 +67,7 @@ function Route() {
         <Tab.Screen name="Home" component={HomeStackScreen} />
         <Tab.Screen name="Camera" component={CameraScreen} />
         <Tab.Screen name="Library" component={LibraryStackScreen} />
+        <Tab.Screen name="Outfit Day" component={OutfitStackScreen} />
         <Tab.Screen name="Settings" component={SettingsStackScreen} />
       </Tab.Navigator>
     </NavigationContainer>

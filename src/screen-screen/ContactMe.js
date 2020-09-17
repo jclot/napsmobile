@@ -31,7 +31,7 @@ const styles = StyleSheet.create({
 
         paddingTop: 25,
         fontSize: 13,
-        color: "#007AFF",
+        color: "salmon",
         textAlign: "center"
 
     },

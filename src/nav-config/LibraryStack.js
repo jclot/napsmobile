@@ -25,7 +25,7 @@ function LibraryStackScreen() {
       name="Edit" 
       component={EditPhoto} 
       options={{
-        headerTintColor: 'black',
+        headerTintColor: 'salmon',
         headerTitle: 'Edit',
 
       

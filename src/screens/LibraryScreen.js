@@ -5,9 +5,11 @@ import Ionicons from '../../node_modules/@expo/vector-icons/Ionicons.js'
 
 
 
-function LibraryScreen({ navigation }) {
 
-  const [items, setItems] = React.useState([
+function LibraryScreen({ navigation }) {
+  
+
+const [items, setItems] = React.useState([
     { name: 'TURQUOISE', code: 'salmon' },
     { name: 'EMERALD', code: 'salmon' },
     { name: 'PETER RIVER', code: 'salmon' },
@@ -27,13 +29,15 @@ function LibraryScreen({ navigation }) {
     { name: 'POMEGRANATE', code: 'salmon' },
     { name: 'SILVER', code: 'salmon' },
     
+
   ]);
+  
 
   return (
 
   
     <FlatGrid
-    itemDimension={130}
+    itemDimension={150}
     data={items}
     style={styles.gridView}
     // staticDimension={300}
@@ -41,7 +45,7 @@ function LibraryScreen({ navigation }) {
     spacing={10}
     renderItem={({ item }) => (
       <View style={[styles.itemContainer, { backgroundColor: item.code }]}>
-      <TouchableOpacity style={styles.close_circle}>
+      <TouchableOpacity style={styles.close_circle} >
       <Ionicons name="ios-close-circle" size={25} color="black" />
       </TouchableOpacity>
         

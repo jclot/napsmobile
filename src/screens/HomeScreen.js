@@ -43,7 +43,7 @@ const styles = StyleSheet.create({
     ButtonCamera: {
 
         fontSize: 13,
-        color: "#007AFF",
+        color: "salmon",
         textAlign: "center"
 
     },

@@ -6,8 +6,11 @@ import Ionicons from '../../node_modules/@expo/vector-icons/Ionicons.js';
 
 function SettingScreen({ navigation }) {
 
-  const [isEnabled, setIsEanbled] = useState(false);
-  const toggleSwitch = () => setIsEanbled(previousState => !previousState);
+  const [isEnabled, setIsEnabled] = useState(false);
+  const toggleSwitch = () => setIsEnabled(previousState => !previousState);
+
+  const [isEnabled2, setIsEnabled2] = useState(false);
+  const toggleSwitch2 = () => setIsEnabled2(previousState => !previousState);
  
 
   return (
@@ -92,6 +95,26 @@ function SettingScreen({ navigation }) {
       </View>
       </View>
 
+    <View style={styles.separator}></View>
+    <View style={styles.separator}></View>
+
+  <View style={styles.card}>  
+    <Text style={styles.card_content_app}>Allow notifications</Text>
+    <View style={{paddingLeft: 142}}>
+    <Switch
+        trackColor={{ false: "#767577", true: "salmon" }}
+        thumbColor={isEnabled2 ? "tomato" : "#f4f3f4"}
+        ios_backgroundColor="#3e3e3e"
+        onValueChange={toggleSwitch2}
+        value={isEnabled2}
+        style={styles.switch}
+      />
+    </View>
+    
+  </View>
+
+
+
   </ScrollView>
   );
 }
@@ -124,7 +147,7 @@ card_content: {
   fontSize: 14,
   marginHorizontal: 15,
   marginVertical: 10,
-  fontWeight: '500'
+  fontWeight: '400'
   
 },
 
@@ -133,13 +156,12 @@ card_content_app: {
   fontSize: 14,
   marginHorizontal: 15,
   marginVertical: 10,
-  fontWeight: '500',
+  fontWeight: '400',
 },
 
 card_title: {
 
   textAlign: 'center',
-  
   color: 'black',
   fontSize: 17,
   fontWeight: 'bold'

@@ -56,7 +56,9 @@ if (hasPermission === false) {
           style={{
             flex: 1,
             backgroundColor: 'transparent',
-            justifyContent: 'flex-end'
+            justifyContent: 'flex-end',
+            
+
           }}>
 
 
@@ -64,7 +66,8 @@ if (hasPermission === false) {
             style={{
               
               alignSelf: 'center',
-              paddingLeft: 160
+              paddingLeft: 160,
+
             }}
             onPress={() => {
               setType(
@@ -78,7 +81,7 @@ if (hasPermission === false) {
           </TouchableOpacity>
 
 
-          <TouchableOpacity style={{alignSelf: 'center'}} onPress={async() => {
+          <TouchableOpacity style={{alignSelf: 'center',}} onPress={async() => {
             if(cameraRef){
               this.photo = await cameraRef.takePictureAsync();
               console.log('photo', photo);
