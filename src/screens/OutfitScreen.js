@@ -6,40 +6,52 @@ function OutfitScreen({ navigation }) {
 
   
 
+ 
+
   return (
 
   
  
-<ScrollView>  
-
-    <View>
-    <TouchableOpacity 
-        onPress={() => navigation.navigate('Outfit Form')}
-    >
-    <Text style={styles.ButtonCamera}>Start</Text>
-    </TouchableOpacity>
-    </View>
+    <ScrollView>  
     
-</ScrollView>
-
-
-
-
-  );
-}
-const styles = StyleSheet.create({
-
-    ButtonCamera: {
-
-        fontSize: 24,
-        color: "salmon",
-        textAlign: "center",
-        marginTop: 350
-
-    },
- 
-
-})
+        <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
+          <Text style={styles.HomeText}>To start the "best outfit of the day" start by pressing the button below and fill out all the info</Text>
+        </View>
+        <View>
+        <TouchableOpacity 
+            onPress={() => navigation.navigate('Outfit Form')}
+        >
+        <Text style={styles.ButtonCamera}>Go to Outfit Form</Text>
+        </TouchableOpacity>
+        </View>
+        
+    </ScrollView>
+    
+    
+    
+    
+      );
+    }
+    const styles = StyleSheet.create({
+    
+        HomeText: {
+    
+            color: '#CECECE',
+            fontSize: 13,
+            textAlign: 'center',
+            marginTop: 350,
+            paddingBottom: 25
+        },
+        ButtonCamera: {
+    
+            fontSize: 13,
+            color: "salmon",
+            textAlign: "center"
+    
+        },
+     
+    
+    })
 
 
 

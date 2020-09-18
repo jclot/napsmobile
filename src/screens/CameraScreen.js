@@ -1,18 +1,20 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, } from 'react';
 import { Text, View, TouchableOpacity } from 'react-native';
 import { Camera } from 'expo-camera';
 import * as FaceDetector from 'expo-face-detector';
 import Ionicons from '../../node_modules/@expo/vector-icons/Ionicons.js';
-import { MediaLibrary } from "expo-media-library";
+import { StatusBar } from 'expo-status-bar'
 
 
 
-export default function CameraScreen() {
+
+export default function CameraScreen({ navigation }) {
 
 
   const [hasPermission, setHasPermission] = useState(null);
   const [cameraRef, setCameraRef] = useState(null)
   const [type, setType] = useState(Camera.Constants.Type.back);
+  const [flash, setFlash] = useState(Camera.Constants.FlashMode.off);
 
 
 useEffect(() => {
@@ -42,12 +44,21 @@ if (hasPermission === false) {
     )
   }
 
+  const _toggleFlash = () => {
+
+    setFlash(
+      flash === Camera.Constants.FlashMode.off
+        ? Camera.Constants.FlashMode.on
+        : Camera.Constants.FlashMode.off
+    );
+  };
+
 
 
   return (
     <View style={{ flex: 1 }}>
       <Camera 
-
+        flashMode={flash}
         style={{ flex: 1 }} type={type} ref={ref => {
         setCameraRef(ref) 
  }}>
@@ -60,6 +71,20 @@ if (hasPermission === false) {
             
 
           }}>
+
+          <TouchableOpacity onPress={() => _toggleFlash()}>
+            
+            <Ionicons 
+            name={
+              flash === Camera.Constants.FlashMode.on
+              ? "ios-camera"
+              : "ios-camera"
+            } 
+            size={45} 
+            color="salmon" 
+
+            />
+          </TouchableOpacity>
 
 
           <TouchableOpacity
@@ -113,6 +138,7 @@ if (hasPermission === false) {
           </TouchableOpacity>
         </View>
       </Camera>
+      
     </View>
   );
 }

@@ -13,7 +13,7 @@ function HomeScreen({ navigation }) {
 <ScrollView>  
 
     <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
-      <Text style={styles.HomeText}>To start viewing your photos here, start by taking a picture of yourself and editing it in library.</Text>
+      <Text style={styles.HomeText}>To start viewing your edited photos here, start by taking a picture of yourself and editing it in library.</Text>
     </View>
     <View>
     <TouchableOpacity 
@@ -38,7 +38,9 @@ const styles = StyleSheet.create({
         fontSize: 13,
         textAlign: 'center',
         marginTop: 350,
-        paddingBottom: 25
+        paddingBottom: 25,
+        marginLeft: 10,
+        marginRight: 10,
     },
     ButtonCamera: {
 

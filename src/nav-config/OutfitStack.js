@@ -4,6 +4,7 @@ import { createStackNavigator } from '@react-navigation/stack';
 
 import OutfitScreen from '../screens/OutfitScreen.js';
 import OutfitForm from '../screen-screen/OutfitForm.js';
+import ImageImporting from '../screen-screen/ImageImportingLibraryForm.js';
 
 
 
@@ -26,7 +27,20 @@ function OutfitStackScreen() {
       component={OutfitForm} 
       options={{
         headerTintColor: 'salmon',
-        headerTitle: 'Outfit Form',
+        headerTitle: '',
+        headerLeft: null,
+        headerShown: false
+      
+      }}
+      />
+      <Stack.Screen 
+      name="Image Importing" 
+      component={ImageImporting} 
+      options={{
+        headerTintColor: 'salmon',
+        headerTitle: '',
+        headerLeft: null,
+        headerShown: false
       
       }}
       />

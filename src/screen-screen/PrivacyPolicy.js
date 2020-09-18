@@ -113,6 +113,7 @@ This policy is effective as of 2020-09-14
 If you have any questions or suggestions about my Privacy Policy, do not hesitate to contact me at juliclot123@gmail.com.
 
 </Text>
+
 </View>
 </ScrollView>
 

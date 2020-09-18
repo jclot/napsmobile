@@ -1,5 +1,5 @@
 import  React, { useState } from 'react';
-import { Text, View, Switch, StyleSheet, TouchableOpacity, ScrollView } from 'react-native';
+import { Text, View, Switch, StyleSheet, TouchableOpacity, ScrollView, Button } from 'react-native';
 import Ionicons from '../../node_modules/@expo/vector-icons/Ionicons.js';
 
 
@@ -29,7 +29,7 @@ function SettingScreen({ navigation }) {
   onPress={() => navigation.navigate('Privacy Policy')}>
   <Text style={styles.card_content}>Privacy Policy</Text>
   <View style={{paddingLeft: 250}}>
-    <Ionicons name="ios-arrow-forward" size={24} color="black" />
+    <Ionicons name="ios-arrow-forward" size={24} color="salmon" />
     </View>
   </TouchableOpacity>
 
@@ -40,7 +40,7 @@ function SettingScreen({ navigation }) {
   onPress={() => navigation.navigate('Terms & Conditions')}>
   <Text style={styles.card_content}>Terms & Conditions</Text>
   <View style={{paddingLeft: 212}}>
-    <Ionicons name="ios-arrow-forward" size={24} color="black" />
+    <Ionicons name="ios-arrow-forward" size={24} color="salmon" />
     </View>
   </TouchableOpacity>
   <View style={styles.separator}></View>
@@ -64,7 +64,7 @@ function SettingScreen({ navigation }) {
 
   <Text style={styles.card_content} >Contact Me </Text>
   <View style={{paddingLeft: 260}}>
-    <Ionicons name="ios-arrow-forward" size={24} color="black" />
+    <Ionicons name="ios-arrow-forward" size={24} color="salmon" />
     </View>
 
 
@@ -86,8 +86,8 @@ function SettingScreen({ navigation }) {
     <View style={{paddingLeft: 155}}>
     <Switch
         trackColor={{ false: "#767577", true: "salmon" }}
-        thumbColor={isEnabled ? "tomato" : "#f4f3f4"}
-        ios_backgroundColor="#3e3e3e"
+        thumbColor={isEnabled ? "tomato" : "tomato"}
+        ios_backgroundColor="transparent"
         onValueChange={toggleSwitch}
         value={isEnabled}
         style={styles.switch}
@@ -103,8 +103,8 @@ function SettingScreen({ navigation }) {
     <View style={{paddingLeft: 142}}>
     <Switch
         trackColor={{ false: "#767577", true: "salmon" }}
-        thumbColor={isEnabled2 ? "tomato" : "#f4f3f4"}
-        ios_backgroundColor="#3e3e3e"
+        thumbColor={isEnabled2 ? "tomato" : "tomato"}
+        ios_backgroundColor="transparent"
         onValueChange={toggleSwitch2}
         value={isEnabled2}
         style={styles.switch}
@@ -112,8 +112,6 @@ function SettingScreen({ navigation }) {
     </View>
     
   </View>
-
-
 
   </ScrollView>
   );
@@ -127,7 +125,6 @@ card_back: {
 },
   
 card: {
-  
   // backgroundColor: '#fff',
   shadowOffset: { width: 1, height: 1 },
   shadowColor: '#333',
@@ -141,7 +138,6 @@ card: {
   justifyContent: 'flex-start'
 
 },
-
 card_content: {
 
   fontSize: 14,
@@ -150,7 +146,6 @@ card_content: {
   fontWeight: '400'
   
 },
-
 card_content_app: {
 
   fontSize: 14,
@@ -158,7 +153,6 @@ card_content_app: {
   marginVertical: 10,
   fontWeight: '400',
 },
-
 card_title: {
 
   textAlign: 'center',
@@ -167,20 +161,17 @@ card_title: {
   fontWeight: 'bold'
 
 },
-
 separator: {
 
   paddingTop: 5
 
 },
-
 switch: {
 
   marginLeft: 50,
   
 
 },
-
 hr: {
 
   borderBottomColor: 'black',
@@ -190,14 +181,11 @@ hr: {
   width: 150,
 
 },
-
 arrow_forward: {
 
   textAlign: 'right'
 
 }
-
-
 
 
 });

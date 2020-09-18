@@ -15,8 +15,9 @@ function ContactMe() {
             If you want to contact me, press the button below that will redirect to your phone's email application.
         </Text>
         <TouchableOpacity onPress={() => Linking.openURL('mailto:juliclot123@gmail.com?subject=Your Title&body=What you want to say me?')}>
-        <Text style={styles.mailto}>Julicot123@gmail.com</Text>
+        <Text style={styles.mailto}>Juliclot123@gmail.com</Text>
         </TouchableOpacity>
+        
         </View>
 
 

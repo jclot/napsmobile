@@ -52,7 +52,9 @@ These terms and conditions are effective as of 2020-09-14
 {"\n"}
 
 If you have any questions or suggestions about my Terms and Conditions, do not hesitate to contact me at juliclot123@gmail.com. {"\n"}</Text>
+
 </View>
+
 </ScrollView>
 
     );

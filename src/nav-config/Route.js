@@ -1,9 +1,9 @@
 import * as React from 'react';
-
+import { StatusBar } from 'react-native';
 
 import { NavigationContainer, DarkTheme  } from '@react-navigation/native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
-import { createStackNavigator, HeaderBackground } from "@react-navigation/stack";
+
 
 import CameraScreen from '../screens/CameraScreen.js';
 import HomeStackScreen from './HomeStack.js';
@@ -50,8 +50,7 @@ function Route() {
               iconName = focused
               ? 'ios-today'
               : 'ios-today';
-              
-            }
+            } 
             // You can return any component that you like here!
             return <Ionicons name={iconName} size={size} color={color} />;
           },
@@ -62,14 +61,15 @@ function Route() {
           
         }}
       >
-
+    
       
-        <Tab.Screen name="Home" component={HomeStackScreen} />
-        <Tab.Screen name="Camera" component={CameraScreen} />
+        <Tab.Screen name="Home" component={HomeStackScreen}/>
+        <Tab.Screen name="Camera" component={CameraScreen}  />
         <Tab.Screen name="Library" component={LibraryStackScreen} />
         <Tab.Screen name="Outfit Day" component={OutfitStackScreen} />
         <Tab.Screen name="Settings" component={SettingsStackScreen} />
       </Tab.Navigator>
+       <StatusBar barStyle="dark-content" backgroundColor="#ecf0f1" />
     </NavigationContainer>
   
     
