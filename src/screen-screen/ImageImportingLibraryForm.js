@@ -1,21 +1,83 @@
-import React, {useState} from 'react';
-import { TextInput, StyleSheet, View, Text, TouchableOpacity } from 'react-native';
- 
-function ImageImporting({ navigation }) {
-    
+import * as React from 'react';
+import { Button, Image, View, Platform, StyleSheet, TouchableOpacity, Text } from 'react-native';
+import * as ImagePicker from 'expo-image-picker';
+import Constants from 'expo-constants';
+import * as Permissions from 'expo-permissions';
+
+export default class ImageImporting extends React.Component {
+  state = {
+    image: null,
+  };
+
+  componentDidMount() {
+    this.getPermissionAsync();
+  }
+
+  getPermissionAsync = async () => {
+    if (Platform.OS !== 'web') {
+      const { status } = await Permissions.askAsync(Permissions.CAMERA_ROLL);
+      if (status !== 'granted') {
+        alert('Sorry, we need camera roll permissions to make this work!');
+      }
+    }
+  };
+
+  _pickImage = async () => {
+    try {
+      let result = await ImagePicker.launchImageLibraryAsync({
+        mediaTypes: ImagePicker.MediaTypeOptions.All,
+        allowsEditing: true,
+        aspect: [4, 3],
+        quality: 1,
+      });
+      if (!result.cancelled) {
+        this.setState({ image: result.uri });
+      }
+
+      console.log(result);
+    } catch (E) {
+      console.log(E);
+    }
+  };
+
+  render() {
+    const { image } = this.state;
+    const { navigation } = this.props;
 
     return (
-
-       <View>
-        <Text> ashdashdasjklhd</Text>
-        </View> 
+      <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
+       
+        <Button 
+        title="Pick an image from camera roll" 
+        color='salmon'
+        onPress={this._pickImage} />
+        {image && <Image source={{ uri: image }} style={{ width: 300, height: 300 }} />}
+        
+        <TouchableOpacity style={styles.done_button_back} onPress={() => {navigation.navigate('Outfit Day')}}>
+        <Text style={styles.done_button}>Done</Text>
+        </TouchableOpacity>
+        
+      </View>
     );
+  }
 
+ 
 }
 
+const styles = StyleSheet.create({
 
+    done_button: {
 
+        fontSize: 18,
+        color: "salmon",
+        textAlign: "center",
+        
+    },
 
+    done_button_back: {
 
-export default ImageImporting;
+    
+        
+    }
 
+})

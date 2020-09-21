@@ -110,6 +110,10 @@ function OutfitForm({ navigation }) {
             onPress={checkInput}>
             <Text style={styles.done_button}>Done</Text>
             </TouchableOpacity>
+            <TouchableOpacity 
+            onPress={() => {navigation.navigate('Image Importing')}}>
+            <Text style={styles.done_button}>Skip this shit</Text>
+            </TouchableOpacity>
             </View>
            
         </View> 
