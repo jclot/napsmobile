@@ -87,7 +87,7 @@ function SettingScreen({ navigation }) {
     <Switch
         trackColor={{ false: "#767577", true: "salmon" }}
         thumbColor={isEnabled ? "tomato" : "tomato"}
-        ios_backgroundColor="transparent"
+        ios_backgroundColor="white"
         onValueChange={toggleSwitch}
         value={isEnabled}
         style={styles.switch}
@@ -104,7 +104,7 @@ function SettingScreen({ navigation }) {
     <Switch
         trackColor={{ false: "#767577", true: "salmon" }}
         thumbColor={isEnabled2 ? "tomato" : "tomato"}
-        ios_backgroundColor="transparent"
+        ios_backgroundColor="white"
         onValueChange={toggleSwitch2}
         value={isEnabled2}
         style={styles.switch}

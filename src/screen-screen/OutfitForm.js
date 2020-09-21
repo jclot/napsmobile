@@ -1,60 +1,117 @@
 import React, {useState} from 'react';
-import { TextInput, StyleSheet, View, Text, TouchableOpacity } from 'react-native';
+import { StyleSheet, View, Text, TouchableOpacity, TextInput, Alert } from 'react-native';
 import RNPickerSelect from 'react-native-picker-select';
 
- 
+
+
+
 function OutfitForm({ navigation }) {
 
-    const [value, onChangeText] = useState();
-    const [value2, onChangeText2] = useState();
+    const [value] = useState();
+    const [value2] = useState();
+    const [ ageInput, setAgeInput ] = useState('');
+    const [ ageInput2, setAgeInput2 ] = useState('');
+    const [ pickerInput, setPickerInput] = useState('');
+    const [ pickerInput2, setPickerInput2] = useState('');
 
+
+    const checkInput = () => {
+
+        if(!ageInput.trim()) {
+
+            Alert.alert('Denied','Please enter your age.');
+            return;
+
+        } else if(!pickerInput.trim()) {
+
+            Alert.alert('Denied','Please enter what are you going to do today.')
+
+        } else if(!pickerInput2.trim()) {
+
+            Alert.alert('Denied','Please enter the weather.')
+            return;
+
+        }  else if(!ageInput2.trim()){
+
+            Alert.alert('Denied','Please enter your name.')
+            return;
+
+        } else {
+            navigation.navigate('Image Importing')
+        }
+
+    }
+
+    const placeholder = {
+
+    label: 'What are you going to do today?',
+    value: null
+
+    }
     
 
     return (
+
+        
 
        <View style={styles.text_input_back}>
        <Text style={styles.title_outfit_form}>The best outfit of the day </Text>
        <View style={styles.hr}></View>
 
+
         <TextInput
         style={styles.text_input}
-        onChangeText={text => onChangeText(text)}
+        onChangeText={ (value) => setAgeInput(value )}
         value={value}
         placeholder={'Enter your age'}
         />
            <RNPickerSelect
-            onValueChange={(value) => console.log(value)}
+            onValueChange={(value) => setPickerInput(value)}
             items={[
                 { label: 'Football', value: 'football' },
                 { label: 'Baseball', value: 'baseball' },
                 { label: 'Hockey', value: 'hockey' },
             ]}
-            style={pickerSelectStyles}     
+            placeholder={{
+
+            label: 'What are you going to do today?',
+            value: null
+
+            }}
+            style={pickerSelectStyles}         
             />
 
           <RNPickerSelect
-            onValueChange={(value) => console.log(value)}
+            onValueChange={(value) => setPickerInput2(value)}
             items={[
                 { label: 'Football', value: 'football' },
                 { label: 'Baseball', value: 'baseball' },
                 { label: 'Hockey', value: 'hockey' },
             ]}
             style={pickerSelectStyles}
+            placeholder={{
+
+            label: 'What is the weather today?',
+            value: null
+
+            }}
             />
 
         <TextInput
         style={styles.text_input}
-        onChangeText={text => onChangeText2(text)}
+        onChangeText={(value) => setAgeInput2(value )}
         value={value2}
-        placeholder={'Enter your age'}
+        placeholder={'Enter your name'}
         />
+
 
         <View style={styles.done_button}>
             <TouchableOpacity 
-            onPress={() => navigation.navigate('Image Importing')}>
+            onPress={checkInput}>
             <Text style={styles.done_button}>Done</Text>
             </TouchableOpacity>
             </View>
+           
         </View> 
     );
 
@@ -125,7 +182,7 @@ const pickerSelectStyles = StyleSheet.create({
         borderColor: 'salmon',
         borderWidth: 2,
         height: 40,
-        width: 225,
+        width: 260,
         marginLeft: 20,
         marginTop: 10,
         marginBottom: 10,

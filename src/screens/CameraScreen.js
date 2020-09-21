@@ -72,18 +72,26 @@ if (hasPermission === false) {
 
           }}>
 
-          <TouchableOpacity onPress={() => _toggleFlash()}>
+          <TouchableOpacity onPress={() => _toggleFlash()} style={{
+              
+              alignSelf: 'center',
+              paddingLeft: 160,
+              marginBottom: 25
+
+            }}>
             
             <Ionicons 
             name={
               flash === Camera.Constants.FlashMode.on
-              ? "ios-camera"
-              : "ios-camera"
+              ? "ios-flash"
+              : "ios-flash"
             } 
             size={45} 
             color="salmon" 
 
             />
+
+            
           </TouchableOpacity>
 
 

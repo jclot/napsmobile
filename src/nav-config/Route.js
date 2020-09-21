@@ -58,6 +58,9 @@ function Route() {
         tabBarOptions={{
           activeTintColor: 'salmon',
           inactiveTintColor: 'gray',
+          tabStyle: {
+            paddingBottom: 5
+          }
           
         }}
       >
