@@ -125,7 +125,7 @@ card_back: {
 },
   
 card: {
-  // backgroundColor: '#fff',
+  backgroundColor: '#fff',
   shadowOffset: { width: 1, height: 1 },
   shadowColor: '#333',
   shadowOpacity: 0.3,
@@ -135,7 +135,8 @@ card: {
   flex: 1,
   flexDirection: 'row',
   alignItems: 'center',
-  justifyContent: 'flex-start'
+  justifyContent: 'flex-start',
+  borderRadius: 5
 
 },
 card_content: {

@@ -78,15 +78,16 @@ if (hasPermission === false) {
             backgroundColor: 'transparent',
             justifyContent: 'flex-end',
             
+            
 
           }}>
 
           <TouchableOpacity onPress={() => _toggleFlash()} style={{
               
-              alignSelf: 'center',
-              paddingLeft: 350,
-              marginBottom: 450
-
+              
+              marginRight: 10,
+              marginBottom: 450,
+              alignSelf: 'flex-end'
             }}>
             
             <Ionicons 
@@ -106,8 +107,8 @@ if (hasPermission === false) {
           <TouchableOpacity
             style={{
               
-              alignSelf: 'center',
-              paddingLeft: 160,
+              alignSelf: 'flex-end',
+              marginRight: 150
 
             }}
             onPress={() => {
@@ -118,16 +119,19 @@ if (hasPermission === false) {
               );
             }}>
             
-            <Ionicons name="ios-reverse-camera" size={45} color="salmon" />
+            <Ionicons 
+            name="ios-reverse-camera" 
+            size={45} 
+            color="salmon" />
           </TouchableOpacity>
 
           <TouchableOpacity
             style={{
               
               
-              alignSelf: 'center',
-              paddingLeft: 160,
-              paddingTop: 10
+              alignSelf: 'flex-end',
+              marginRight: 148,
+              marginTop: 10
               
 
             }}
