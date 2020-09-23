@@ -5,9 +5,6 @@ import * as FaceDetector from 'expo-face-detector';
 import Ionicons from '../../node_modules/@expo/vector-icons/Ionicons.js';
 import { StatusBar } from 'expo-status-bar'
 
-
-
-
 export default function CameraScreen({ navigation }) {
 
 
@@ -15,7 +12,8 @@ export default function CameraScreen({ navigation }) {
   const [cameraRef, setCameraRef] = useState(null)
   const [type, setType] = useState(Camera.Constants.Type.back);
   const [flash, setFlash] = useState(Camera.Constants.FlashMode.off);
-
+  const [autoFocus, setAutoFocus] = useState(Camera.Constants.AutoFocus.off)
+  
 
 useEffect(() => {
     (async () => {
@@ -53,6 +51,15 @@ if (hasPermission === false) {
     );
   };
 
+  const _toggleAutoFocus = () => {
+
+    setAutoFocus(
+      autoFocus === Camera.Constants.AutoFocus.off
+        ? Camera.Constants.AutoFocus.on
+        : Camera.Constants.AutoFocus.off
+    );
+  };
+
 
 
   return (
@@ -61,6 +68,8 @@ if (hasPermission === false) {
         flashMode={flash}
         style={{ flex: 1 }} type={type} ref={ref => {
         setCameraRef(ref) 
+        
+        
  }}>
 
         <View
@@ -75,8 +84,8 @@ if (hasPermission === false) {
           <TouchableOpacity onPress={() => _toggleFlash()} style={{
               
               alignSelf: 'center',
-              paddingLeft: 160,
-              marginBottom: 25
+              paddingLeft: 350,
+              marginBottom: 450
 
             }}>
             
@@ -84,7 +93,7 @@ if (hasPermission === false) {
             name={
               flash === Camera.Constants.FlashMode.on
               ? "ios-flash"
-              : "ios-flash"
+              : "ios-flash-off"
             } 
             size={45} 
             color="salmon" 
@@ -93,8 +102,7 @@ if (hasPermission === false) {
 
             
           </TouchableOpacity>
-
-
+          
           <TouchableOpacity
             style={{
               
@@ -111,6 +119,27 @@ if (hasPermission === false) {
             }}>
             
             <Ionicons name="ios-reverse-camera" size={45} color="salmon" />
+          </TouchableOpacity>
+
+          <TouchableOpacity
+            style={{
+              
+              
+              alignSelf: 'center',
+              paddingLeft: 160,
+              paddingTop: 10
+              
+
+            }}
+            onPress={() => _toggleAutoFocus()}>
+            
+            <Ionicons name={
+              autoFocus === Camera.Constants.AutoFocus.on
+              ? "ios-eye"
+              : "ios-eye-off"
+            } 
+             size={45} 
+             color="salmon" />
           </TouchableOpacity>
 
 

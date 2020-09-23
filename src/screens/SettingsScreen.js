@@ -87,7 +87,7 @@ function SettingScreen({ navigation }) {
     <Switch
         trackColor={{ false: "#767577", true: "salmon" }}
         thumbColor={isEnabled ? "tomato" : "tomato"}
-        ios_backgroundColor="white"
+        ios_backgroundColor='white'
         onValueChange={toggleSwitch}
         value={isEnabled}
         style={styles.switch}
@@ -98,20 +98,20 @@ function SettingScreen({ navigation }) {
     <View style={styles.separator}></View>
     <View style={styles.separator}></View>
 
-  <View style={styles.card}>  
+  {/* <View style={styles.card}>  
     <Text style={styles.card_content_app}>Allow notifications</Text>
     <View style={{paddingLeft: 142}}>
     <Switch
         trackColor={{ false: "#767577", true: "salmon" }}
         thumbColor={isEnabled2 ? "tomato" : "tomato"}
-        ios_backgroundColor="white"
+        ios_backgroundColor="#FFE0DA"
         onValueChange={toggleSwitch2}
         value={isEnabled2}
         style={styles.switch}
       />
     </View>
     
-  </View>
+  </View> */}
 
   </ScrollView>
   );

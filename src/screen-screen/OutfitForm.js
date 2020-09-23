@@ -1,5 +1,5 @@
 import React, {useState} from 'react';
-import { StyleSheet, View, Text, TouchableOpacity, TextInput, Alert } from 'react-native';
+import { StyleSheet, View, Text, TouchableOpacity, TextInput, Alert, ScrollView, Keyboard, TouchableWithoutFeedback } from 'react-native';
 import RNPickerSelect from 'react-native-picker-select';
 
 
@@ -13,6 +13,11 @@ function OutfitForm({ navigation }) {
     const [ ageInput2, setAgeInput2 ] = useState('');
     const [ pickerInput, setPickerInput] = useState('');
     const [ pickerInput2, setPickerInput2] = useState('');
+    const DismissKeyboard = ({ children }) => (
+        <TouchableWithoutFeedback 
+        onPress={() => Keyboard.dismiss()}> {children}
+        </TouchableWithoutFeedback>
+        );
 
 
     const checkInput = () => {
@@ -54,17 +59,22 @@ function OutfitForm({ navigation }) {
 
         
 
+    <ScrollView >
+    
        <View style={styles.text_input_back}>
        <Text style={styles.title_outfit_form}>The best outfit of the day </Text>
        <View style={styles.hr}></View>
 
 
+    
         <TextInput
         style={styles.text_input}
         onChangeText={ (value) => setAgeInput(value )}
         value={value}
         placeholder={'Enter your age'}
         />
+    
+
            <RNPickerSelect
             onValueChange={(value) => setPickerInput(value)}
             items={[
@@ -117,6 +127,9 @@ function OutfitForm({ navigation }) {
             </View>
            
         </View> 
+
+        </ScrollView>
+       
     );
 
 }

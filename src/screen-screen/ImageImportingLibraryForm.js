@@ -51,7 +51,7 @@ export default class ImageImporting extends React.Component {
         title="Pick an image from camera roll" 
         color='salmon'
         onPress={this._pickImage} />
-        {image && <Image source={{ uri: image }} style={{ width: 300, height: 300 }} />}
+        {image && <Image source={{ uri: image }} style={{ width: 300, height: 300, borderRadius: 10, resizeMode: 'contain' }} />}
         
         <TouchableOpacity style={styles.done_button_back} onPress={() => {navigation.navigate('Outfit Day')}}>
         <Text style={styles.done_button}>Done</Text>
