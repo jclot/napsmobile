@@ -1,8 +1,6 @@
 import  React, { useState } from 'react';
-import { Text, View, Switch, StyleSheet, TouchableOpacity, ScrollView, Button } from 'react-native';
+import { Text, View, Switch, StyleSheet, TouchableOpacity, ScrollView, Image } from 'react-native';
 import Ionicons from '../../node_modules/@expo/vector-icons/Ionicons.js';
-
-
 
 function SettingScreen({ navigation }) {
 
@@ -12,6 +10,7 @@ function SettingScreen({ navigation }) {
   const [isEnabled2, setIsEnabled2] = useState(false);
   const toggleSwitch2 = () => setIsEnabled2(previousState => !previousState);
  
+  
 
   return (
 
@@ -26,7 +25,7 @@ function SettingScreen({ navigation }) {
 
   <View style={styles.separator}></View>
   <TouchableOpacity style={styles.card}
-  onPress={() => navigation.navigate('Privacy Policy')}>
+  onPress={() => navigation.navigate('Privacy Policy')} >
   <Text style={styles.card_content}>Privacy Policy</Text>
   <View style={{paddingLeft: 250}}>
     <Ionicons name="ios-arrow-forward" size={24} color="salmon" />
@@ -84,34 +83,45 @@ function SettingScreen({ navigation }) {
   <View style={styles.card}>
     <Text style={styles.card_content_app}>Dark/Light mode</Text>
     <View style={{paddingLeft: 155}}>
+    
     <Switch
         trackColor={{ false: "#767577", true: "salmon" }}
-        thumbColor={isEnabled ? "tomato" : "tomato"}
-        ios_backgroundColor='white'
+        thumbColor={isEnabled ? "white" : "#f4f3f4"}
+        ios_backgroundColor="#3e3e3e"
         onValueChange={toggleSwitch}
         value={isEnabled}
         style={styles.switch}
       />
+      
       </View>
       </View>
 
     <View style={styles.separator}></View>
     <View style={styles.separator}></View>
 
-  {/* <View style={styles.card}>  
+  <View style={styles.card}>  
     <Text style={styles.card_content_app}>Allow notifications</Text>
     <View style={{paddingLeft: 142}}>
     <Switch
         trackColor={{ false: "#767577", true: "salmon" }}
-        thumbColor={isEnabled2 ? "tomato" : "tomato"}
-        ios_backgroundColor="#FFE0DA"
+        thumbColor={isEnabled2 ? "white" : "#f4f3f4"}
+        ios_backgroundColor="#3e3e3e"
         onValueChange={toggleSwitch2}
         value={isEnabled2}
         style={styles.switch}
+        
       />
     </View>
     
+  </View>
+  {/* <View>
+    <Image 
+    style={styles.setting_illustration}
+    source={require('../assets/unDraw/undraw_Online_shopping_re_k1sv.png')}
+    />
+
   </View> */}
+  
 
   </ScrollView>
   );
@@ -171,6 +181,7 @@ switch: {
 
   marginLeft: 50,
   
+  
 
 },
 hr: {
@@ -186,7 +197,17 @@ arrow_forward: {
 
   textAlign: 'right'
 
-}
+},
+
+// setting_illustration: {
+
+//   width: 225,
+//   height: 225,
+//   alignSelf: 'center',
+//   marginTop: 40,
+//   borderRadius: 10
+
+// }
 
 
 });

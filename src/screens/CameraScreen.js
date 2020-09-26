@@ -1,5 +1,5 @@
 import React, { useState, useEffect, } from 'react';
-import { Text, View, TouchableOpacity } from 'react-native';
+import { Text, View, TouchableOpacity, Vibration } from 'react-native';
 import { Camera } from 'expo-camera';
 import * as FaceDetector from 'expo-face-detector';
 import Ionicons from '../../node_modules/@expo/vector-icons/Ionicons.js';
@@ -14,6 +14,11 @@ export default function CameraScreen({ navigation }) {
   const [flash, setFlash] = useState(Camera.Constants.FlashMode.off);
   const [autoFocus, setAutoFocus] = useState(Camera.Constants.AutoFocus.off)
   
+  const _makeVibrate = () => {
+
+    Vibration.vibrate([50]);
+
+  }
 
 useEffect(() => {
     (async () => {
@@ -82,9 +87,11 @@ if (hasPermission === false) {
 
           }}>
 
-          <TouchableOpacity onPress={() => _toggleFlash()} style={{
-              
-              
+          <TouchableOpacity 
+          onPress={() => _toggleFlash()} 
+          onPressIn={_makeVibrate} 
+          style={{
+               
               marginRight: 10,
               marginBottom: 450,
               alignSelf: 'flex-end'
@@ -117,7 +124,8 @@ if (hasPermission === false) {
                   ? Camera.Constants.Type.front
                   : Camera.Constants.Type.back
               );
-            }}>
+            }}
+            >
             
             <Ionicons 
             name="ios-reverse-camera" 
@@ -135,7 +143,8 @@ if (hasPermission === false) {
               
 
             }}
-            onPress={() => _toggleAutoFocus()}>
+            onPress={() => _toggleAutoFocus()}
+            onPressIn={_makeVibrate}>
             
             <Ionicons name={
               autoFocus === Camera.Constants.AutoFocus.on
