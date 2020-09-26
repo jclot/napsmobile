@@ -4,10 +4,6 @@ import { Text, View, StyleSheet, ScrollView, TouchableOpacity} from 'react-nativ
 
 function OutfitScreen({ navigation }) {
 
-  
-
- 
-
   return (
 
   

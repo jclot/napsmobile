@@ -1,7 +1,6 @@
 import * as React from 'react';
-import { Button, Image, View, Platform, StyleSheet, TouchableOpacity, Text } from 'react-native';
+import { Button, Image, View, Platform, StyleSheet, TouchableOpacity, Text, ScrollView } from 'react-native';
 import * as ImagePicker from 'expo-image-picker';
-import Constants from 'expo-constants';
 import * as Permissions from 'expo-permissions';
 
 export default class ImageImporting extends React.Component {
@@ -45,19 +44,26 @@ export default class ImageImporting extends React.Component {
     const { navigation } = this.props;
 
     return (
-      <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
+      <ScrollView>
+  
+      <View style={{  alignSelf: 'center', marginTop: 60, flex: 1, flexDirection: 'row', alignItems: 'center', }}>
        
         <Button 
-        title="Pick an image from camera roll" 
+        title="Pick an image" 
         color='salmon'
         onPress={this._pickImage} />
-        {image && <Image source={{ uri: image }} style={{ width: 300, height: 300, borderRadius: 10, resizeMode: 'contain' }} />}
-        
-        <TouchableOpacity style={styles.done_button_back} onPress={() => {navigation.navigate('Outfit Day')}}>
-        <Text style={styles.done_button}>Done</Text>
-        </TouchableOpacity>
-        
+        <View style={{paddingLeft: 200}}></View>
+        <Button 
+        title="Done"
+        color='salmon'
+        onPress={() => {navigation.navigate('Outfit Day')}}
+        />
+
       </View>
+      <View style={{alignSelf: 'center'}}>
+      {image && <Image source={{ uri: image }} style={{ width: 300, height: 300, alignSelf: 'center', borderRadius: 10, marginTop: 150 }} />}
+      </View>
+      </ScrollView>
     );
   }
 
@@ -71,6 +77,8 @@ const styles = StyleSheet.create({
         fontSize: 18,
         color: "salmon",
         textAlign: "center",
+        
+        
         
     },
 
