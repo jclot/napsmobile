@@ -11,13 +11,13 @@ function OutfitScreen({ navigation }) {
     <ScrollView>  
     
         <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
-          <Text style={styles.HomeText}>To start the "best outfit of the day" start by pressing the button below and fill out all the info</Text>
+          <Text style={styles.home_text}>To start the "best outfit of the day" start by pressing the button below and fill out all the info</Text>
         </View>
         <View>
         <TouchableOpacity 
             onPress={() => navigation.navigate('Outfit Form')}
         >
-        <Text style={styles.ButtonCamera}>Go to Outfit Form</Text>
+        <Text style={styles.button_camera}>Go to Outfit Form</Text>
         </TouchableOpacity>
         </View>
         
@@ -30,7 +30,7 @@ function OutfitScreen({ navigation }) {
     }
     const styles = StyleSheet.create({
     
-        HomeText: {
+        home_text: {
     
             color: '#CECECE',
             fontSize: 13,
@@ -38,7 +38,7 @@ function OutfitScreen({ navigation }) {
             marginTop: 350,
             paddingBottom: 25
         },
-        ButtonCamera: {
+        button_camera: {
     
             fontSize: 13,
             color: "salmon",

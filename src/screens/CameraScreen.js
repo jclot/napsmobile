@@ -24,6 +24,10 @@ useEffect(() => {
     (async () => {
       const { status } = await Camera.requestPermissionsAsync();
       setHasPermission(status === 'granted');
+      if(status !== 'granted') {
+
+        alert('Sorry, we need camera roll permissions to make this work!');
+      }
     })();
   }, []);
 
@@ -33,18 +37,18 @@ if (hasPermission === null) {
 
 if (hasPermission === false) {
 
-    return (
+    // return (
  
-      <TouchableOpacity onPress={() => alert("You don't have access to this camera.")}>
-      <Text style={{ 
-        color: '#CECECE',
-        fontSize: 13,
-        textAlign: 'center',
-        marginTop: 440,
-        margin: 17,
-        paddingBottom: 30}}>You don't have access to this camera please go to settings and allow it. </Text> 
-      </TouchableOpacity>
-    )
+    //   <TouchableOpacity onPress={() => alert("You don't have access to this camera.")}>
+    //   <Text style={{ 
+    //     color: '#CECECE',
+    //     fontSize: 13,
+    //     textAlign: 'center',
+    //     marginTop: 440,
+    //     margin: 17,
+    //     paddingBottom: 30}}>You don't have access to this camera please go to settings and allow it. </Text> 
+    //   </TouchableOpacity>
+    // )
   }
 
   const _toggleFlash = () => {

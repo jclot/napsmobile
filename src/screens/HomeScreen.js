@@ -13,13 +13,13 @@ function HomeScreen({ navigation }) {
 <ScrollView>  
 
     <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
-      <Text style={styles.HomeText}>To start viewing your edited photos here, start by taking a picture of yourself and editing it in library.</Text>
+      <Text style={styles.home_text}>To start viewing your edited photos here, start by taking a picture of yourself and editing it in library.</Text>
     </View>
     <View>
     <TouchableOpacity 
         onPress={() => navigation.navigate('Camera')}
     >
-    <Text style={styles.ButtonCamera}>Go to Camera</Text>
+    <Text style={styles.button_camera}>Go to Camera</Text>
     </TouchableOpacity>
     </View>
     
@@ -32,7 +32,7 @@ function HomeScreen({ navigation }) {
 }
 const styles = StyleSheet.create({
 
-    HomeText: {
+    home_text: {
 
         color: '#CECECE',
         fontSize: 13,
@@ -42,7 +42,7 @@ const styles = StyleSheet.create({
         marginLeft: 10,
         marginRight: 10,
     },
-    ButtonCamera: {
+    button_camera: {
 
         fontSize: 13,
         color: "salmon",

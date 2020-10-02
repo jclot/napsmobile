@@ -16,6 +16,9 @@ function SettingScreen({ navigation }) {
 
   <ScrollView style={styles.card_back}>
 
+
+{/* About Naps */}
+
   <Text style={styles.card_title}>About Naps</Text>
   <View style={{ alignSelf: 'center'}}>
   <View style={styles.hr}></View>
@@ -38,12 +41,26 @@ function SettingScreen({ navigation }) {
   <TouchableOpacity style={styles.card}
   onPress={() => navigation.navigate('Terms & Conditions')}>
   <Text style={styles.card_content}>Terms & Conditions</Text>
-  <View style={{paddingLeft: 212}}>
+  <View style={{paddingLeft: 213}}>
     <Ionicons name="ios-arrow-forward" size={24} color="salmon" />
     </View>
   </TouchableOpacity>
   <View style={styles.separator}></View>
 
+
+
+  <TouchableOpacity style={styles.card}
+  onPress={() => navigation.navigate('Terms & Conditions')}>
+  <Text style={styles.card_content}>Sources</Text>
+  <View style={{paddingLeft: 287}}>
+    <Ionicons name="ios-arrow-forward" size={24} color="salmon" />
+    </View>
+  </TouchableOpacity>
+  <View style={styles.separator}></View>
+
+
+
+{/* About Me */}
 
 
   <Text style={styles.card_title}>About Me</Text>
@@ -51,26 +68,39 @@ function SettingScreen({ navigation }) {
   <View style={styles.hr}></View>
   </View>
 
-
-
   <View style={styles.separator}></View>
   <View style={styles.separator}></View>
   <TouchableOpacity style={styles.card}
   onPress={() => navigation.navigate('Contact Me')}>
   
-  
 
-
-  <Text style={styles.card_content} >Contact Me </Text>
+  <Text style={styles.card_content}>Contact Me </Text>
   <View style={{paddingLeft: 260}}>
     <Ionicons name="ios-arrow-forward" size={24} color="salmon" />
     </View>
 
 
-
   </TouchableOpacity>
 
   <View style={styles.separator}></View>
+  <View style={styles.separator}></View>
+
+
+  <TouchableOpacity style={styles.card} onPress={() => navigation.navigate('Contact Me')}>
+
+  <Text style={styles.card_content}>About Me</Text>
+  <View style={{paddingLeft: 275}}>
+    <Ionicons name="ios-arrow-forward" size={24} color="salmon" />
+    </View>
+
+  </TouchableOpacity>
+
+
+
+
+{/* App Settings */}
+
+
 
   <Text style={styles.card_title}>App Settings</Text>
   <View style={{ alignSelf: 'center'}}>
@@ -99,21 +129,7 @@ function SettingScreen({ navigation }) {
     <View style={styles.separator}></View>
     <View style={styles.separator}></View>
 
-  <View style={styles.card}>  
-    <Text style={styles.card_content_app}>Allow notifications</Text>
-    <View style={{paddingLeft: 142}}>
-    <Switch
-        trackColor={{ false: "#767577", true: "salmon" }}
-        thumbColor={isEnabled2 ? "white" : "#f4f3f4"}
-        ios_backgroundColor="#3e3e3e"
-        onValueChange={toggleSwitch2}
-        value={isEnabled2}
-        style={styles.switch}
-        
-      />
-    </View>
-    
-  </View>
+
   {/* <View>
     <Image 
     style={styles.setting_illustration}
@@ -126,6 +142,8 @@ function SettingScreen({ navigation }) {
   </ScrollView>
   );
 }
+
+// Styles Settings
 
 const styles = StyleSheet.create({
 

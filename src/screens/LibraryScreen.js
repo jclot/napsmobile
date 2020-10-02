@@ -63,13 +63,13 @@ function LibraryScreen({ navigation }) {
   <ScrollView>  
 
   <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
-    <Text style={styles.HomeText}>To start viewing your photos here, start by taking a picture of yourself or your clothes in Camera.</Text>
+    <Text style={styles.home_text}>To start viewing your photos here, start by taking a picture of yourself or your clothes in Camera.</Text>
   </View>
   <View>
   <TouchableOpacity 
       onPress={() => navigation.navigate('Camera')}
   >
-  <Text style={styles.ButtonCamera}>Go to Camera</Text>
+  <Text style={styles.button_camera}>Go to Camera</Text>
   </TouchableOpacity>
   </View>
   
@@ -125,7 +125,7 @@ const styles = StyleSheet.create({
     alignSelf: 'flex-end'
 
   },
-  HomeText: {
+  home_text: {
 
     color: '#CECECE',
     fontSize: 13,
@@ -133,7 +133,7 @@ const styles = StyleSheet.create({
     marginTop: 350,
     paddingBottom: 25
 },
-ButtonCamera: {
+  button_camera: {
 
     fontSize: 13,
     color: "salmon",
