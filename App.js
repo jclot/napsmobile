@@ -5,11 +5,12 @@ import Route from './src/nav-config/Route.js';
 
 
 
+
 export default function App() {
   return (
-    
-  
+    <>
    <Route />
+   </>
 
   );
 }

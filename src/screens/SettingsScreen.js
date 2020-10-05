@@ -25,7 +25,7 @@ function SettingScreen({ navigation }) {
   </View>
 
 
-
+  <View style={styles.separator}></View>
   <View style={styles.separator}></View>
   <TouchableOpacity style={styles.card}
   onPress={() => navigation.navigate('Privacy Policy')} >
@@ -36,7 +36,7 @@ function SettingScreen({ navigation }) {
   </TouchableOpacity>
 
 
-
+  <View style={styles.separator}></View>
   <View style={styles.separator}></View>
   <TouchableOpacity style={styles.card}
   onPress={() => navigation.navigate('Terms & Conditions')}>
@@ -46,7 +46,7 @@ function SettingScreen({ navigation }) {
     </View>
   </TouchableOpacity>
   <View style={styles.separator}></View>
-
+  <View style={styles.separator}></View>
 
 
   <TouchableOpacity style={styles.card}
@@ -101,7 +101,7 @@ function SettingScreen({ navigation }) {
 {/* App Settings */}
 
 
-
+<View style={styles.separator}></View>
   <Text style={styles.card_title}>App Settings</Text>
   <View style={{ alignSelf: 'center'}}>
   <View style={styles.hr}></View>
@@ -127,6 +127,33 @@ function SettingScreen({ navigation }) {
       </View>
 
     <View style={styles.separator}></View>
+   
+
+
+{/* Profile  */}
+
+
+<Text style={styles.card_title}>Profile</Text>
+  <View style={{ alignSelf: 'center'}}>
+  <View style={styles.hr}></View>
+  </View>
+
+  <View style={styles.separator}></View>
+  <View style={styles.separator}></View>
+
+  <TouchableOpacity style={styles.card}
+  onPress={() => navigation.navigate('Contact Me')}>
+  
+
+  <Text style={styles.card_content}>My Clothes </Text>
+  <View style={{paddingLeft: 260}}>
+    <Ionicons name="ios-arrow-forward" size={24} color="salmon" />
+    </View>
+
+
+  </TouchableOpacity>
+
+    <View style={styles.separator}></View>
     <View style={styles.separator}></View>
 
 
@@ -138,6 +165,9 @@ function SettingScreen({ navigation }) {
 
   </View> */}
   
+
+  <Text style={styles.Copyright}>Julian Clot © 2020 </Text>
+
 
   </ScrollView>
   );
@@ -226,6 +256,15 @@ arrow_forward: {
 //   borderRadius: 10
 
 // }
+
+Copyright: {
+
+        color: '#CECECE',
+        fontSize: 14,
+        textAlign: 'center',
+        marginTop: 100,
+
+}
 
 
 });
