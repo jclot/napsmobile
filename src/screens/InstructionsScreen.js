@@ -15,9 +15,9 @@ function InstructionsScreen({ navigation }) {
     </View>
     <View>
     <TouchableOpacity 
-        onPress={() => navigation.navigate('Home ')}
+        onPress={() => navigation.navigate('Home')}
     >
-    <Text style={styles.button_camera}>Go to Camera</Text>
+    <Text style={styles.button_camera}>Go to Home</Text>
     </TouchableOpacity>
     </View>
     

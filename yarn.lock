@@ -1758,6 +1758,11 @@
     "@babel/runtime" "^7.7.2"
     core-js "^3.4.1"
 
+"@lomelidev/react-native-walkthrough@^1.0.0":
+  version "1.0.0"
+  resolved "https://registry.yarnpkg.com/@lomelidev/react-native-walkthrough/-/react-native-walkthrough-1.0.0.tgz#4ffc8187b330a25cc3aaffd6165d21f871a27df4"
+  integrity sha512-EJHQHKY4sJVwIIwILxxhTnb6/oby0w5JJAvkBp1eawt0HK5DiixthcHwLBPS4muVeK0xmlLUucGIoijDX5XLrw==
+
 "@popperjs/core@^2.0.0":
   version "2.4.4"
   resolved "https://registry.yarnpkg.com/@popperjs/core/-/core-2.4.4.tgz#11d5db19bd178936ec89cd84519c4de439574398"
