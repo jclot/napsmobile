@@ -1,9 +1,14 @@
 import * as React from 'react';
-import { createStackNavigator } from '@react-navigation/stack';
+import { createStackNavigator, CardStyleInterpolators } from '@react-navigation/stack';
 
 
 import InstructionsScreen from '../screens/InstructionsScreen.js';
 
+const forFade = ({ current }) => ({
+  cardStyle: {
+    opacity: current.progress,
+  },
+});
 
 const Stack = createStackNavigator();
 
@@ -17,7 +22,8 @@ function InstructionsStackScreen() {
 
         headerTintColor: 'salmon',
         headerTitle: 'Instructions',
-        headerShown: false
+        headerShown: false,
+        cardStyleInterpolator: forFade,
       
       }}
       />

@@ -1,11 +1,17 @@
 import * as React from 'react';
-import { createStackNavigator } from '@react-navigation/stack';
+import { createStackNavigator, CardStyleInterpolators } from '@react-navigation/stack';
 
 import SettingsScreen from '../screens/SettingsScreen.js';
 import Terms from '../screen-screen/TermsContent.js';
 import PrivacyPolicy from '../screen-screen/PrivacyPolicy.js';
 import ContactMe from '../screen-screen/ContactMe.js';
 
+
+const forFade = ({ current }) => ({
+  cardStyle: {
+    opacity: current.progress,
+  },
+});
 
 const Stack = createStackNavigator();
 
@@ -18,6 +24,8 @@ function SettingsStackScreen() {
       options={{
         headerTintColor: 'salmon',
         headerTitle: 'Settings',
+        cardStyleInterpolator: CardStyleInterpolators.forScaleFromCenterAndroid 
+        
       
       }}
       />
@@ -27,6 +35,7 @@ function SettingsStackScreen() {
       options={{
         headerTintColor: 'salmon',
         headerTitle: 'Terms & Conditions',
+        cardStyleInterpolator: CardStyleInterpolators.forScaleFromCenterAndroid
       
       }}
       />
@@ -36,6 +45,8 @@ function SettingsStackScreen() {
       options={{
         headerTintColor: 'salmon',
         headerTitle: 'Privacy Policy',
+        cardStyleInterpolator: CardStyleInterpolators.forScaleFromCenterAndroid
+      
       
       }}
       />
@@ -45,6 +56,8 @@ function SettingsStackScreen() {
       options={{
         headerTintColor: 'salmon',
         headerTitle: 'Contact Me',
+        cardStyleInterpolator: CardStyleInterpolators.forScaleFromCenterAndroid 
+      
       
       }}
       />

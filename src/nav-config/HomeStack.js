@@ -1,9 +1,14 @@
 import * as React from 'react';
-import { createStackNavigator } from '@react-navigation/stack';
+import { createStackNavigator, CardStyleInterpolators } from '@react-navigation/stack';
 import { Image, StyleSheet } from 'react-native'
 
 import HomeScreen from '../screens/HomeScreen.js';
 
+const forFade = ({ current }) => ({
+  cardStyle: {
+    opacity: current.progress,
+  },
+});
 
 const Stack = createStackNavigator();
 
@@ -16,7 +21,8 @@ function HomeStackScreen() {
       options={{
 
         headerTintColor: 'salmon',
-        headerTitle: 'Home'
+        headerTitle: 'Home',
+        cardStyleInterpolator: CardStyleInterpolators.forVerticalIOS
       
       }}
       />

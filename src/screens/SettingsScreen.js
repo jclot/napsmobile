@@ -14,7 +14,7 @@ function SettingScreen({ navigation }) {
 
   return (
 
-  <ScrollView style={styles.card_back}>
+  <ScrollView style={styles.card_back} scrollEnabled={false}>
 
 
 {/* About Naps */}

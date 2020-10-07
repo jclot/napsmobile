@@ -1,11 +1,16 @@
 import * as React from 'react';
 
-import { createStackNavigator } from '@react-navigation/stack';
+import { createStackNavigator, CardStyleInterpolators } from '@react-navigation/stack';
 
 import LibraryScreen from '../screens/LibraryScreen';
 import EditPhoto from '../screen-screen/EditPhoto.js'
 
 
+const forFade = ({ current }) => ({
+  cardStyle: {
+    opacity: current.progress,
+  },
+});
 
 const Stack = createStackNavigator();
 
@@ -18,7 +23,7 @@ function LibraryStackScreen() {
       options={{
         headerTintColor: 'salmon',
         headerTitle: 'Library',
-      
+        cardStyleInterpolator: CardStyleInterpolators.forVerticalIOS
       }}
       />
       <Stack.Screen 
@@ -27,7 +32,7 @@ function LibraryStackScreen() {
       options={{
         headerTintColor: 'salmon',
         headerTitle: 'Edit',
-
+        cardStyleInterpolator: CardStyleInterpolators.forVerticalIOS
       
       }}
       />

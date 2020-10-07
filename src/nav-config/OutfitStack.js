@@ -1,12 +1,16 @@
 import * as React from 'react';
 
-import { createStackNavigator } from '@react-navigation/stack';
+import { createStackNavigator, CardStyleInterpolators } from '@react-navigation/stack';
 
 import OutfitScreen from '../screens/OutfitScreen.js';
 import OutfitForm from '../screen-screen/OutfitForm.js';
 import ImageImporting from '../screen-screen/ImageImportingLibraryForm.js';
 
-
+const forFade = ({ current }) => ({
+  cardStyle: {
+    opacity: current.progress,
+  },
+});
 
 const Stack = createStackNavigator();
 
@@ -19,6 +23,7 @@ function OutfitStackScreen() {
       options={{
         headerTintColor: 'salmon',
         headerTitle: 'Outfit Day',
+        cardStyleInterpolator:  CardStyleInterpolators.forVerticalIOS
       
       }}
       />
@@ -29,7 +34,8 @@ function OutfitStackScreen() {
         headerTintColor: 'salmon',
         headerTitle: '',
         headerLeft: null,
-        headerShown: false
+        headerShown: false,
+        cardStyleInterpolator: CardStyleInterpolators.forVerticalIOS
       
       }}
       />
@@ -40,7 +46,8 @@ function OutfitStackScreen() {
         headerTintColor: 'salmon',
         headerTitle: '',
         headerLeft: null,
-        headerShown: false
+        headerShown: false,
+        cardStyleInterpolator: CardStyleInterpolators.forVerticalIOS
       
       }}
       />

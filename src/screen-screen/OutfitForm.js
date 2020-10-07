@@ -59,7 +59,7 @@ function OutfitForm({ navigation }) {
 
         
 
-    <ScrollView >
+    <ScrollView scrollEnabled={false}>
     
        <View style={styles.text_input_back}>
        <Text style={styles.title_outfit_form}>The best outfit of the day </Text>
