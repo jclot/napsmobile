@@ -23,7 +23,7 @@ function InstructionsStackScreen() {
       options={{
 
         headerTintColor: 'white',
-        headerTitle: 'Instructions',
+        headerTitle: 'Welcome',
         headerShown: false,
         cardStyleInterpolator: forFade,
       
@@ -35,7 +35,7 @@ function InstructionsStackScreen() {
       options={{
 
         headerTintColor: 'white',
-        headerTitle: 'Login',
+        headerTitle: 'Log In',
         headerTransparent: true,
         cardStyleInterpolator: forFade
       
