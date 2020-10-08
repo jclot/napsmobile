@@ -1,5 +1,6 @@
+
 import * as React from 'react';
-import { Text, View, StyleSheet, ScrollView, TouchableOpacity, ImageBackground, Image} from 'react-native';
+import { Text, View, StyleSheet, ScrollView, TouchableOpacity, ImageBackground, Image, Button} from 'react-native';
 
 function InstructionsScreen({ navigation }) {
 
@@ -37,8 +38,13 @@ scrollEnabled={false}>
           style={styles.loginScreenButton}
           onPress={() => navigation.navigate('Register')}
           underlayColor='#fff'>
-          <Text style={styles.loginText}>Register</Text>
+          <Text style={styles.loginText}>Sign Up</Text>
     </TouchableOpacity>
+    <Button 
+      onPress={() => navigation.navigate('Home')}
+      color="white"
+      title="Skip for develop"
+    />
     
     </View>
     <View style={styles.text_back_ens}>

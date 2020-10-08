@@ -93,7 +93,7 @@ export default class LoginScreen extends Component {
       flex: 1,
       display: "flex",
       flexDirection: "column",
-      marginTop: 125
+      marginTop: 135
   
     },
     inputStyle: {
