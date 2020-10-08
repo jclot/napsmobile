@@ -5,7 +5,9 @@ import SettingsScreen from '../screens/SettingsScreen.js';
 import Terms from '../screen-screen/TermsContent.js';
 import PrivacyPolicy from '../screen-screen/PrivacyPolicy.js';
 import ContactMe from '../screen-screen/ContactMe.js';
-
+import MyClothes from '../screen-screen/Clothes.js';
+import AboutMe from '../screen-screen/AboutMe.js'
+import Sources from '../screen-screen/Sources.js';
 
 const forFade = ({ current }) => ({
   cardStyle: {
@@ -56,6 +58,41 @@ function SettingsStackScreen() {
       options={{
         headerTintColor: 'salmon',
         headerTitle: 'Contact Me',
+        cardStyleInterpolator: CardStyleInterpolators.forScaleFromCenterAndroid 
+      
+      
+      }}
+      />
+      <Stack.Screen 
+      name="MyClothes" 
+      component={MyClothes} 
+      options={{
+        headerTintColor: 'salmon',
+        headerTitle: 'My Clothes',
+        cardStyleInterpolator: CardStyleInterpolators.forScaleFromCenterAndroid 
+      
+      
+      }}
+      />
+
+      <Stack.Screen 
+      name="About Me" 
+      component={AboutMe} 
+      options={{
+        headerTintColor: 'salmon',
+        headerTitle: 'About Me',
+        cardStyleInterpolator: CardStyleInterpolators.forScaleFromCenterAndroid 
+      
+      
+      }}
+      />
+
+      <Stack.Screen 
+      name="Sources" 
+      component={Sources} 
+      options={{
+        headerTintColor: 'salmon',
+        headerTitle: 'Sources',
         cardStyleInterpolator: CardStyleInterpolators.forScaleFromCenterAndroid 
       
       

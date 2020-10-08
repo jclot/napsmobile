@@ -15,36 +15,42 @@ scrollEnabled={false}>
     <View style={styles.title_back}>
       <Text style={styles.text_title}>
         Welcome to Napspho
+        <Image 
+          source={require('../assets/Nwnw.png')}
+        />
       </Text>
+      <View style={styles.hr}></View>
     </View>
     <Text style={styles.text_p}>
       Look at yourself with the best clothing trends.
     </Text>
+   
     <View style={styles.button_back}>
+    
     <TouchableOpacity
           style={styles.loginScreenButton}
-          onPress={() => navigation.navigate('Home')}
+          onPress={() => navigation.navigate('Login')}
           underlayColor='#fff'>
           <Text style={styles.loginText}>Login</Text>
     </TouchableOpacity>
     <TouchableOpacity
           style={styles.loginScreenButton}
-          onPress={() => navigation.navigate('Home')}
+          onPress={() => navigation.navigate('Register')}
           underlayColor='#fff'>
           <Text style={styles.loginText}>Register</Text>
     </TouchableOpacity>
-    <TouchableOpacity
-          style={styles.loginScreenButton}
-          onPress={() => navigation.navigate('Home')}
-          underlayColor='#fff'>
-          <Text style={styles.loginText}>Help</Text>
-    </TouchableOpacity>
+    
     </View>
-    {/* <View style={styles.image_logo_back}>
-      <Image source={require('../assets/Nw.png')} style={styles.image_logo}/>
-
-
-    </View> */}
+    <View style={styles.text_back_ens}>
+      <Text style={styles.text_ens}>    
+      "You can get what you want if you dress for it."
+      {"\n"}
+      {"\n"}
+      -Edith Head
+      </Text>
+    </View>
+    
+    
 
     
 </ScrollView>
@@ -104,13 +110,13 @@ const styles = StyleSheet.create({
 
   text_p: {
 
-    marginTop: 50,
+    marginTop: 80,
     textAlign: "center",
     color: "white",
     fontWeight: "500",
     fontSize: 23,
-    marginLeft: 10,
-    marginRight: 10
+    marginLeft: 15,
+    marginRight: 15
 
   },
 
@@ -119,7 +125,7 @@ const styles = StyleSheet.create({
     marginLeft:40,
     marginTop: 20,
     paddingTop:10,
-    marginBottom: 20,
+    marginBottom: 10,
     paddingBottom:10,
     backgroundColor:'salmon',
     borderRadius:10,
@@ -132,7 +138,7 @@ const styles = StyleSheet.create({
       paddingLeft: 10,
       paddingRight: 10,
       fontSize: 18,
-      fontWeight: "500"
+      fontWeight: "600"
   },
 
   button_back: {
@@ -144,8 +150,41 @@ const styles = StyleSheet.create({
   image_logo_back: {
 
     alignSelf: 'center',
+    marginTop: 50,
+    
     
 
+  },
+
+  hr: {
+
+    borderBottomColor: 'white',
+    borderBottomWidth: 4,
+    borderRadius: 20,
+    paddingTop: 20,
+    width: 300,
+    alignSelf: 'center',
+    marginBottom: 20
+  
+  },
+
+  text_back_ens: {
+
+    alignSelf: 'center',
+    marginTop: 90,
+    
+
+  },
+
+  text_ens: {
+
+    
+    textAlign: "center",
+    color: "white",
+    fontWeight: "600",
+    fontSize: 15,
+    marginLeft: 50,
+    marginRight: 50
 
   }
 

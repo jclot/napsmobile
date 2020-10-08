@@ -97,7 +97,7 @@ if (hasPermission === false) {
           style={{
                
               marginRight: 10,
-              marginBottom: 500,
+              marginBottom: 450,
               alignSelf: 'flex-end'
             }}>
             

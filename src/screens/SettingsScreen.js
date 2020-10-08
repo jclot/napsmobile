@@ -50,7 +50,7 @@ function SettingScreen({ navigation }) {
 
 
   <TouchableOpacity style={styles.card}
-  onPress={() => navigation.navigate('Terms & Conditions')}>
+  onPress={() => navigation.navigate('Sources')}>
   <Text style={styles.card_content}>Sources</Text>
   <View style={{paddingLeft: 287}}>
     <Ionicons name="ios-arrow-forward" size={24} color="salmon" />
@@ -86,7 +86,7 @@ function SettingScreen({ navigation }) {
   <View style={styles.separator}></View>
 
 
-  <TouchableOpacity style={styles.card} onPress={() => navigation.navigate('Contact Me')}>
+  <TouchableOpacity style={styles.card} onPress={() => navigation.navigate('About Me')}>
 
   <Text style={styles.card_content}>About Me</Text>
   <View style={{paddingLeft: 275}}>
@@ -142,7 +142,7 @@ function SettingScreen({ navigation }) {
   <View style={styles.separator}></View>
 
   <TouchableOpacity style={styles.card}
-  onPress={() => navigation.navigate('Contact Me')}>
+  onPress={() => navigation.navigate('MyClothes')}>
   
 
   <Text style={styles.card_content}>My Clothes </Text>
