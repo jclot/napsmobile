@@ -1,5 +1,5 @@
 import React, { Component } from 'react';
-import { StyleSheet, Text, View, TextInput, Button, Alert,  ImageBackground, ScrollView, Image } from 'react-native';
+import { StyleSheet, Text, View, TextInput, Button, Alert,  ImageBackground, ScrollView, KeyboardAvoidingView } from 'react-native';
 import firebase from './firebase.js';
 
 export default class LoginScreen extends Component {
@@ -35,8 +35,8 @@ export default class LoginScreen extends Component {
           })
           this.props.navigation.navigate('Home')
         })
-        .catch(error => this.setState({ errorMessage: error.message }))
-        Alert.alert('No logged')     
+        .catch(error => this.setState({ errorMessage: Alert.alert('Denied')    }))
+          
       }
     }
   
@@ -45,8 +45,10 @@ export default class LoginScreen extends Component {
       return (
 
         <ImageBackground source={require('../assets/LnScreen.jpg')} style={styles.image} fadeDuration={10000}>
-
-    <ScrollView style={styles.container} scrollEnabled={false}>
+    <KeyboardAvoidingView
+    behavior={Platform.OS === "ios" ? "padding" : "height" }
+    style={styles.KeyboardAvoidingView}>
+    <ScrollView style={styles.container} scrollEnabled={false} keyboardShouldPersistTaps='handled'>
         <View style={styles.container}> 
         <View style={styles.title_back}>
         <Text style={styles.text_title}>
@@ -83,6 +85,7 @@ export default class LoginScreen extends Component {
           </Text>                          
         </View>
         </ScrollView>
+        </KeyboardAvoidingView>
         </ImageBackground>
       );
     }
@@ -158,4 +161,8 @@ export default class LoginScreen extends Component {
     marginBottom: 20
       
       },
+
+      KeyboardAvoidingView: {
+        flex: 1
+      }
   });

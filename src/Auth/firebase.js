@@ -1,14 +1,14 @@
 import * as firebase from 'firebase';
 
 const firebaseConfig = {
-    apiKey: "AIzaSyB01y4X-39GAHhpDMP2UxBy9Mrfiwztg60",
-    authDomain: "napspho-166a0.firebaseapp.com",
-    databaseURL: "https://napspho-166a0.firebaseio.com",
-    projectId: "napspho-166a0",
-    storageBucket: "napspho-166a0.appspot.com",
-    messagingSenderId: "326150250559",
-    appId: "1:326150250559:web:54335a0b574a039c73188a",
-    measurementId: "G-17LCLSCEEC"
+    apiKey: "AIzaSyB6yhQHuMNgLy7Ep31U3PNp6rYGg02p8H0",
+    authDomain: "napsphomobile.firebaseapp.com",
+    databaseURL: "https://napsphomobile.firebaseio.com",
+    projectId: "napsphomobile",
+    storageBucket: "napsphomobile.appspot.com",
+    messagingSenderId: "83078387653",
+    appId: "1:83078387653:web:cc1794c315fff26719ddac",
+    measurementId: "G-Z1RSLRGWVQ"
 };
 
 firebase.initializeApp(firebaseConfig);

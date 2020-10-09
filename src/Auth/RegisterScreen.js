@@ -1,5 +1,5 @@
 import React, {useState, Component} from 'react';
-import { StyleSheet, View, Text, TouchableOpacity, TextInput, Alert, ScrollView, Keyboard, TouchableWithoutFeedback, ImageBackground, Button } from 'react-native';
+import { StyleSheet, View, Text, TextInput, Alert, ScrollView, ImageBackground, Button, KeyboardAvoidingView } from 'react-native';
 import firebase from '../Auth/firebase.js'
 
 export default class RegisterScreen extends Component {
@@ -36,7 +36,7 @@ export default class RegisterScreen extends Component {
             email: '', 
             password: ''
           })
-          this.props.navigation.navigate('Login')
+          this.props.navigation.navigate('Intro')
         })
         .catch(error => this.setState({ errorMessage: error.message }))
         
@@ -46,10 +46,13 @@ export default class RegisterScreen extends Component {
     render() {
          
       return (
-
+        
         <ImageBackground source={require('../assets/LnScreen.jpg')} style={styles.image} fadeDuration={10000}>
-
-    <ScrollView style={styles.container}>
+<KeyboardAvoidingView 
+        behavior={Platform.OS === "ios" ? "padding" : "height"}
+        style={styles.KeyboardAvoidingView}
+      >
+    <ScrollView style={styles.container} keyboardShouldPersistTaps='handled'>
         <View style={styles.container}>  
         <View style={styles.title_back}>
         <Text style={styles.text_title}>
@@ -57,6 +60,7 @@ export default class RegisterScreen extends Component {
       </Text>
       <View View style={styles.hr}></View>
         </View> 
+
           <TextInput
             style={styles.inputStyle}
             placeholder="Name"
@@ -90,10 +94,13 @@ export default class RegisterScreen extends Component {
             style={styles.loginText}
             onPress={() => this.props.navigation.navigate('Login')}>
             Already Registered? Click here to Log In
-          </Text>                          
+          </Text>
+                                    
         </View>
         </ScrollView>
+        </KeyboardAvoidingView>
         </ImageBackground>
+        
       );
     }
   }
@@ -114,7 +121,7 @@ export default class RegisterScreen extends Component {
         fontSize: 16,
         borderRadius: 10,
         textAlign: 'center',
-        color: 'gray',
+        color: 'white',
         
       
     },
@@ -168,4 +175,8 @@ export default class RegisterScreen extends Component {
     marginBottom: 20
       
       },
+
+      KeyboardAvoidingView: {
+        flex: 1
+      }
   });
