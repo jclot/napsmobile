@@ -1,10 +1,12 @@
 import * as React from 'react';
 
-import { createStackNavigator } from '@react-navigation/stack';
+import { createStackNavigator, CardStyleInterpolators } from '@react-navigation/stack';
 
 import InstructionsScreen from '../screens/InstructionsScreen.js';
 import LoginScreen from '../Auth/LoginScreen.js'
 import RegisterScreen from '../Auth/RegisterScreen.js';
+
+import IntroSlider from '../screen-screen/IntroSlider.js'
 
 const forFade = ({ current }) => ({
   cardStyle: {
@@ -51,6 +53,19 @@ function InstructionsStackScreen() {
         headerTransparent: true,
         cardStyleInterpolator: forFade,
       
+      }}
+      />
+      <Stack.Screen 
+      name="Intro" 
+      component={IntroSlider} 
+      options={{
+
+        headerTintColor: 'salmon',
+        headerTitle: '',
+        headerTransparent: true,
+        gestureEnabled: false,
+        cardStyleInterpolator: CardStyleInterpolators.forScaleFromCenterAndroid
+        
       }}
       />
       

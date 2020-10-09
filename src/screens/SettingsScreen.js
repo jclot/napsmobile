@@ -156,6 +156,18 @@ function SettingScreen({ navigation }) {
     <View style={styles.separator}></View>
     <View style={styles.separator}></View>
 
+    <TouchableOpacity style={styles.card}
+  onPress={() => navigation.navigate('MyClothes')}>
+  
+
+  <Text style={styles.card_content}>My Account</Text>
+  <View style={{paddingLeft: 260}}>
+    <Ionicons name="ios-arrow-forward" size={24} color="salmon" />
+    </View>
+
+
+  </TouchableOpacity>
+
 
   {/* <View>
     <Image 
@@ -262,7 +274,7 @@ Copyright: {
         color: '#CECECE',
         fontSize: 14,
         textAlign: 'center',
-        marginTop: 100,
+        marginTop: 50,
 
 }
 

@@ -1,4 +1,4 @@
-import * as React from 'react';
+import React, {useState,useEffect} from 'react';
 import { StatusBar } from 'react-native';
 
 import { NavigationContainer, DarkTheme  } from '@react-navigation/native';
@@ -17,7 +17,6 @@ import Ionicons from '../../node_modules/@expo/vector-icons/Ionicons.js';
 
 
 const Tab = createBottomTabNavigator();
-
 
 
 function Route() {
