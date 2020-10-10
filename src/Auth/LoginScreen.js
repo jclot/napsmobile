@@ -3,6 +3,7 @@ import { StyleSheet, Text, View, TextInput, Button, Alert,  ImageBackground, Scr
 import firebase from './firebase.js';
 
 export default class LoginScreen extends Component {
+
   
     constructor() {
       super();
@@ -11,7 +12,8 @@ export default class LoginScreen extends Component {
         password: '',
       }
     }
-  
+
+
     updateInputVal = (val, prop) => {
       const state = this.state;
       state[prop] = val;
@@ -39,8 +41,10 @@ export default class LoginScreen extends Component {
           
       }
     }
-  
+
+
     render() {
+      
           
       return (
 
@@ -62,6 +66,8 @@ export default class LoginScreen extends Component {
             value={this.state.email}
             onChangeText={(val) => this.updateInputVal(val, 'email')}
             placeholderTextColor="white"
+            autoCorrect={true}
+            keyboardType='email-address'
           />
           <TextInput
             style={styles.inputStyle}
@@ -71,6 +77,8 @@ export default class LoginScreen extends Component {
             maxLength={15}
             secureTextEntry={true}
             placeholderTextColor="white"
+            autoCorrect={true}
+            keyboardType='visible-password'
           />   
           <Button
             color="white"

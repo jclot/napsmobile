@@ -8,6 +8,7 @@ import ContactMe from '../screen-screen/ContactMe.js';
 import MyClothes from '../screen-screen/Clothes.js';
 import AboutMe from '../screen-screen/AboutMe.js'
 import Sources from '../screen-screen/Sources.js';
+import UserProfile from '../screen-screen/UserProfile.js'
 
 const forFade = ({ current }) => ({
   cardStyle: {
@@ -90,6 +91,18 @@ function SettingsStackScreen() {
       <Stack.Screen 
       name="Sources" 
       component={Sources} 
+      options={{
+        headerTintColor: 'salmon',
+        headerTitle: 'Sources',
+        cardStyleInterpolator: CardStyleInterpolators.forScaleFromCenterAndroid 
+      
+      
+      }}
+      />
+
+    <Stack.Screen 
+      name="UserProfile" 
+      component={UserProfile} 
       options={{
         headerTintColor: 'salmon',
         headerTitle: 'Sources',

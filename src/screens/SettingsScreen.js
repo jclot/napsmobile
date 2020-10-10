@@ -1,15 +1,12 @@
 import  React, { useState } from 'react';
-import { Text, View, Switch, StyleSheet, TouchableOpacity, ScrollView, Image } from 'react-native';
+import { Text, View, Switch, StyleSheet, TouchableOpacity, ScrollView } from 'react-native';
 import Ionicons from '../../node_modules/@expo/vector-icons/Ionicons.js';
+
 
 function SettingScreen({ navigation }) {
 
   const [isEnabled, setIsEnabled] = useState(false);
   const toggleSwitch = () => setIsEnabled(previousState => !previousState);
-
-  const [isEnabled2, setIsEnabled2] = useState(false);
-  const toggleSwitch2 = () => setIsEnabled2(previousState => !previousState);
- 
   
 
   return (
@@ -28,7 +25,7 @@ function SettingScreen({ navigation }) {
   <View style={styles.separator}></View>
   <View style={styles.separator}></View>
   <TouchableOpacity style={styles.card}
-  onPress={() => navigation.navigate('Privacy Policy')} >
+   onPress={() => navigation.navigate('Privacy Policy')}>
   <Text style={styles.card_content}>Privacy Policy</Text>
   <View style={{paddingLeft: 250}}>
     <Ionicons name="ios-arrow-forward" size={24} color="salmon" />
@@ -157,7 +154,7 @@ function SettingScreen({ navigation }) {
     <View style={styles.separator}></View>
 
     <TouchableOpacity style={styles.card}
-  onPress={() => navigation.navigate('MyClothes')}>
+  onPress={() => navigation.navigate('UserProfile')}>
   
 
   <Text style={styles.card_content}>My Account</Text>

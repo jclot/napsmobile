@@ -1,8 +1,20 @@
 
-import * as React from 'react';
+import React, {useEffect} from 'react';
 import { Text, View, StyleSheet, ScrollView, TouchableOpacity, ImageBackground, Image, Button} from 'react-native';
+import firebase from 'firebase'
 
 function InstructionsScreen({ navigation }) {
+
+
+  useEffect(() => {
+    firebase.auth().onAuthStateChanged((user) => {
+      if(user) {
+        return navigation.navigate('Home');
+      } else {
+        return null;
+      }
+    });
+  }, [])
 
   return (
 

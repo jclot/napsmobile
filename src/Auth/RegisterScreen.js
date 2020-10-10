@@ -36,9 +36,8 @@ export default class RegisterScreen extends Component {
             email: '', 
             password: ''
           })
-          this.props.navigation.navigate('Intro')
         })
-        .catch(error => this.setState({ errorMessage: error.message }))
+        .catch(error => this.setState({ errorMessage: Alert.alert('Denied') }))
         
       }
     }
@@ -67,6 +66,7 @@ export default class RegisterScreen extends Component {
             value={this.state.displayName}
             onChangeText={(val) => this.updateInputVal(val, 'displayName')}
             placeholderTextColor="white"
+            autoCorrect={true}
           />      
           <TextInput
             style={styles.inputStyle}
@@ -74,6 +74,8 @@ export default class RegisterScreen extends Component {
             value={this.state.email}
             onChangeText={(val) => this.updateInputVal(val, 'email')}
             placeholderTextColor="white"
+            autoCorrect={true}
+            keyboardType='email-address'
           />
           <TextInput
             style={styles.inputStyle}
@@ -83,6 +85,8 @@ export default class RegisterScreen extends Component {
             maxLength={15}
             secureTextEntry={true}
             placeholderTextColor="white"
+            autoCorrect={true}
+            keyboardType='visible-password'
           />   
           <Button
             color="white"

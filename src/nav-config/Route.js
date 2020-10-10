@@ -21,8 +21,6 @@ const Tab = createBottomTabNavigator();
 
 function Route() {
 
-  
-
   return (
 
     <NavigationContainer >
