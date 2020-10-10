@@ -26,8 +26,8 @@ export default class RegisterScreen extends Component {
         firebase
         .auth()
         .createUserWithEmailAndPassword(this.state.email, this.state.password)
-        .then((res) => {
-          res.user.updateProfile({
+        .then((response) => {
+          response.user.updateProfile({
             displayName: this.state.displayName
           })
           console.log('User registered successfully!')
@@ -36,8 +36,9 @@ export default class RegisterScreen extends Component {
             email: '', 
             password: ''
           })
+          // this.props.navigation.navigate('Intro')
         })
-        .catch(error => this.setState({ errorMessage: Alert.alert('Denied') }))
+        .catch(error => this.setState({ errorMessage: Alert.alert(error.message) }))
         
       }
     }

@@ -105,7 +105,7 @@ function SettingsStackScreen() {
       component={UserProfile} 
       options={{
         headerTintColor: 'salmon',
-        headerTitle: 'Sources',
+        headerTitle: 'My account',
         cardStyleInterpolator: CardStyleInterpolators.forScaleFromCenterAndroid 
       
       

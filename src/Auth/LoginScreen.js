@@ -37,7 +37,7 @@ export default class LoginScreen extends Component {
           })
           this.props.navigation.navigate('Home')
         })
-        .catch(error => this.setState({ errorMessage: Alert.alert('Denied')    }))
+        .catch(error => this.setState({ errorMessage: Alert.alert(error.message)    }))
           
       }
     }
