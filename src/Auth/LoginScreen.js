@@ -13,7 +13,6 @@ export default class LoginScreen extends Component {
       }
     }
 
-
     updateInputVal = (val, prop) => {
       const state = this.state;
       state[prop] = val;

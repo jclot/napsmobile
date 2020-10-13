@@ -36,7 +36,7 @@ export default class RegisterScreen extends Component {
             email: '', 
             password: ''
           })
-          // this.props.navigation.navigate('Intro')
+           this.props.navigation.navigate('Intro');
         })
         .catch(error => this.setState({ errorMessage: Alert.alert(error.message) }))
         
