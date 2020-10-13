@@ -1,7 +1,7 @@
 import React, { useState, useEffect, } from 'react';
-import { Text, View, TouchableOpacity, Vibration } from 'react-native';
+import { Text, View, TouchableOpacity, Vibration, StatusBar, SafeAreaView } from 'react-native';
 import { Camera } from 'expo-camera';
-
+import { useIsFocused } from '@react-navigation/native';
 import Ionicons from '../../node_modules/@expo/vector-icons/Ionicons.js';
 
 
@@ -13,7 +13,13 @@ export default function CameraScreen({ navigation }) {
   const [type, setType] = useState(Camera.Constants.Type.back);
   const [flash, setFlash] = useState(Camera.Constants.FlashMode.off);
   const [autoFocus, setAutoFocus] = useState(Camera.Constants.AutoFocus.off)
-  
+  const isFocused = useIsFocused();
+
+  const _focusAwareStatusBar = (props) => {
+
+    return isFocused ? <StatusBar {...props} /> : null;
+  }
+
   const _makeVibrate = () => {
 
     Vibration.vibrate([50]);
@@ -72,7 +78,9 @@ if (hasPermission === false) {
 
 
   return (
+  
     <View style={{ flex: 1 }}>
+      <_focusAwareStatusBar barStyle='light-content' />
       <Camera 
         flashMode={flash}
         style={{ flex: 1 }} type={type} ref={ref => {
@@ -114,7 +122,6 @@ if (hasPermission === false) {
 
             
           </TouchableOpacity>
-          
           <TouchableOpacity
             style={{
               

@@ -26,7 +26,6 @@ function Route() {
     <NavigationContainer >
     
       <Tab.Navigator
-      
         screenOptions={({ route }) => ({
           tabBarIcon: ({ focused, color, size }) => {
             let iconName;
@@ -63,7 +62,10 @@ function Route() {
           inactiveTintColor: 'gray',
           tabStyle: {
             paddingBottom: 5
+            
           },
+          
+          
           
           
         }}
