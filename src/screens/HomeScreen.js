@@ -1,5 +1,7 @@
 import * as React from 'react';
-import { AsyncStorage, Text, View, StyleSheet, ScrollView, TouchableOpacity, StatusBar, SafeAreaView} from 'react-native';
+import { Text, View, StyleSheet, ScrollView, TouchableOpacity} from 'react-native';
+import SwipeUpDown from 'react-native-swipe-up-down';
+
 
 function HomeScreen({ navigation }) {
 
@@ -16,8 +18,11 @@ function HomeScreen({ navigation }) {
     <Text style={styles.button_camera}>Go to Camera</Text>
     </TouchableOpacity>
     </View>
+    <View>
     
+    </View>
 </ScrollView>
+
 
 
 

@@ -1,9 +1,11 @@
 
 import React, {useEffect} from 'react';
-import { Text, View, StyleSheet, ScrollView, TouchableOpacity, ImageBackground, Image, Button} from 'react-native';
+import { Text, View, StyleSheet, ScrollView, TouchableOpacity, ImageBackground, Image, Button, ActivityIndicatorComponent} from 'react-native';
 import firebase from 'firebase'
 
 function InstructionsScreen({ navigation }) {
+
+
 
 
   useEffect(() => {
@@ -14,7 +16,9 @@ function InstructionsScreen({ navigation }) {
         return null;
       }
     });
+
   }, [])
+
 
   return (
 
