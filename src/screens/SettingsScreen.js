@@ -1,7 +1,7 @@
 import  React, { useState } from 'react';
 import { Text, View, Switch, StyleSheet, TouchableOpacity, ScrollView } from 'react-native';
 import Ionicons from '../../node_modules/@expo/vector-icons/Ionicons.js';
-
+// import Anchor from '../screen-screen/Anchor.js';
 
 function SettingScreen({ navigation }) {
 
@@ -24,6 +24,7 @@ function SettingScreen({ navigation }) {
 
   <View style={styles.separator}></View>
   <View style={styles.separator}></View>
+  
   <TouchableOpacity style={styles.card}
    onPress={() => navigation.navigate('Privacy Policy')}>
   <Text style={styles.card_content}>Privacy Policy</Text>
@@ -138,7 +139,7 @@ function SettingScreen({ navigation }) {
   <View style={styles.separator}></View>
   <View style={styles.separator}></View>
 
-  <TouchableOpacity style={styles.card}
+  {/* <TouchableOpacity style={styles.card}
   onPress={() => navigation.navigate('MyClothes')}>
   
 
@@ -148,7 +149,7 @@ function SettingScreen({ navigation }) {
     </View>
 
 
-  </TouchableOpacity>
+  </TouchableOpacity> */}
 
     <View style={styles.separator}></View>
     <View style={styles.separator}></View>
@@ -177,7 +178,7 @@ function SettingScreen({ navigation }) {
 
   <Text style={styles.Copyright}>Julian Clot © 2020 </Text>
 
-
+ 
   </ScrollView>
   );
 }
@@ -271,7 +272,7 @@ Copyright: {
         color: '#CECECE',
         fontSize: 14,
         textAlign: 'center',
-        marginTop: 50,
+        marginTop: 90,
 
 }
 
