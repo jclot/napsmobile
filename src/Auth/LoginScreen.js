@@ -77,7 +77,6 @@ export default class LoginScreen extends Component {
             secureTextEntry={true}
             placeholderTextColor="white"
             autoCorrect={true}
-            keyboardType='visible-password'
           />   
           <Button
             color="white"
