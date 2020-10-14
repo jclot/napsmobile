@@ -83,7 +83,6 @@ export default class LoginScreen extends Component {
             title="Log In"
             onPress={() => this.userLogin()}
           />   
-  
           <Text 
             style={styles.loginText}
             onPress={() => this.props.navigation.navigate('Register')}>

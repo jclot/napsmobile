@@ -7,7 +7,6 @@ function InstructionsScreen({ navigation }) {
 
 
 
-
   useEffect(() => {
     firebase.auth().onAuthStateChanged((user) => {
       if(user) {
