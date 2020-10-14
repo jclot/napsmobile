@@ -52,15 +52,15 @@ scrollEnabled={false}>
     </TouchableOpacity>
     <TouchableOpacity
           style={styles.loginScreenButton}
-          onPress={() => navigation.navigate('Register')}
+          onPress={() => navigation.navigate('Intro')}
           underlayColor='#fff'>
           <Text style={styles.loginText}>Sign Up</Text>
     </TouchableOpacity>
-    <Button 
+    {/* <Button 
       onPress={() => navigation.navigate('Home')}
       color="white"
       title="Skip for develop"
-    />
+    /> */}
     
     </View>
     <View style={styles.text_back_ens}>
