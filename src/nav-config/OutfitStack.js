@@ -23,7 +23,8 @@ function OutfitStackScreen() {
       options={{
         headerTintColor: 'salmon',
         headerTitle: 'Outfit Day',
-        cardStyleInterpolator:  CardStyleInterpolators.forVerticalIOS
+        cardStyleInterpolator:  CardStyleInterpolators.forVerticalIOS,
+        headerBackTitleVisible: false,
       
       }}
       />
@@ -35,7 +36,8 @@ function OutfitStackScreen() {
         headerTitle: '',
         headerLeft: null,
         headerShown: false,
-        cardStyleInterpolator: CardStyleInterpolators.forVerticalIOS
+        cardStyleInterpolator: CardStyleInterpolators.forVerticalIOS,
+        headerBackTitleVisible: false,
       
       }}
       />
@@ -47,7 +49,8 @@ function OutfitStackScreen() {
         headerTitle: '',
         headerLeft: null,
         headerShown: false,
-        cardStyleInterpolator: CardStyleInterpolators.forVerticalIOS
+        cardStyleInterpolator: CardStyleInterpolators.forVerticalIOS,
+        headerBackTitleVisible: false,
       
       }}
       />

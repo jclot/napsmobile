@@ -27,7 +27,8 @@ function SettingsStackScreen() {
       options={{
         headerTintColor: 'salmon',
         headerTitle: 'Settings',
-        cardStyleInterpolator: CardStyleInterpolators.forScaleFromCenterAndroid 
+        cardStyleInterpolator: CardStyleInterpolators.forScaleFromCenterAndroid,
+        headerBackTitleVisible: false,
         
       
       }}
@@ -38,7 +39,8 @@ function SettingsStackScreen() {
       options={{
         headerTintColor: 'salmon',
         headerTitle: 'Terms & Conditions',
-        cardStyleInterpolator: CardStyleInterpolators.forScaleFromCenterAndroid
+        cardStyleInterpolator: CardStyleInterpolators.forScaleFromCenterAndroid,
+        headerBackTitleVisible: false,
       
       }}
       />
@@ -48,7 +50,8 @@ function SettingsStackScreen() {
       options={{
         headerTintColor: 'salmon',
         headerTitle: 'Privacy Policy',
-        cardStyleInterpolator: CardStyleInterpolators.forScaleFromCenterAndroid
+        cardStyleInterpolator: CardStyleInterpolators.forScaleFromCenterAndroid,
+        headerBackTitleVisible: false,
       
       
       }}
@@ -59,7 +62,8 @@ function SettingsStackScreen() {
       options={{
         headerTintColor: 'salmon',
         headerTitle: 'Contact Me',
-        cardStyleInterpolator: CardStyleInterpolators.forScaleFromCenterAndroid 
+        cardStyleInterpolator: CardStyleInterpolators.forScaleFromCenterAndroid,
+        headerBackTitleVisible: false, 
       
       
       }}
@@ -70,7 +74,8 @@ function SettingsStackScreen() {
       options={{
         headerTintColor: 'salmon',
         headerTitle: 'My Clothes',
-        cardStyleInterpolator: CardStyleInterpolators.forScaleFromCenterAndroid 
+        cardStyleInterpolator: CardStyleInterpolators.forScaleFromCenterAndroid,
+        headerBackTitleVisible: false,
       
       
       }}
@@ -82,8 +87,8 @@ function SettingsStackScreen() {
       options={{
         headerTintColor: 'salmon',
         headerTitle: 'About Me',
-        cardStyleInterpolator: CardStyleInterpolators.forScaleFromCenterAndroid 
-      
+        cardStyleInterpolator: CardStyleInterpolators.forScaleFromCenterAndroid, 
+        headerBackTitleVisible: false,
       
       }}
       />
@@ -94,8 +99,8 @@ function SettingsStackScreen() {
       options={{
         headerTintColor: 'salmon',
         headerTitle: 'Sources',
-        cardStyleInterpolator: CardStyleInterpolators.forScaleFromCenterAndroid 
-      
+        cardStyleInterpolator: CardStyleInterpolators.forScaleFromCenterAndroid,
+        headerBackTitleVisible: false,
       
       }}
       />
@@ -106,8 +111,8 @@ function SettingsStackScreen() {
       options={{
         headerTintColor: 'salmon',
         headerTitle: 'My account',
-        cardStyleInterpolator: CardStyleInterpolators.forScaleFromCenterAndroid 
-      
+        cardStyleInterpolator: CardStyleInterpolators.forScaleFromCenterAndroid, 
+        headerBackTitleVisible: false,
       
       }}
       />

@@ -28,6 +28,7 @@ function InstructionsStackScreen() {
         headerTitle: 'Welcome',
         headerShown: false,
         cardStyleInterpolator: forFade,
+        headerBackTitleVisible: false,
       
       }}
       />
@@ -39,7 +40,8 @@ function InstructionsStackScreen() {
         headerTintColor: 'white',
         headerTitle: 'Log In',
         headerTransparent: true,
-        cardStyleInterpolator: forFade
+        cardStyleInterpolator: forFade,
+        headerBackTitleVisible: false,
       
       }}
       />
@@ -52,6 +54,7 @@ function InstructionsStackScreen() {
         headerTitle: 'Register',
         headerTransparent: true,
         cardStyleInterpolator: forFade,
+        headerBackTitleVisible: false,
       
       }}
       />
@@ -62,6 +65,7 @@ function InstructionsStackScreen() {
 
         headerTintColor: 'salmon',
         headerTitle: '',
+        headerBackTitleVisible: false,
         headerTransparent: true,
         gestureEnabled: false,
         cardStyleInterpolator: CardStyleInterpolators.forScaleFromCenterAndroid

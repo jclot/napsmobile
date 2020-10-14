@@ -23,7 +23,8 @@ function LibraryStackScreen() {
       options={{
         headerTintColor: 'salmon',
         headerTitle: 'Library',
-        cardStyleInterpolator: CardStyleInterpolators.forVerticalIOS
+        cardStyleInterpolator: CardStyleInterpolators.forVerticalIOS,
+        headerBackTitleVisible: false,
       }}
       />
       <Stack.Screen 
@@ -32,8 +33,8 @@ function LibraryStackScreen() {
       options={{
         headerTintColor: 'salmon',
         headerTitle: 'Edit',
-        cardStyleInterpolator: CardStyleInterpolators.forVerticalIOS
-      
+        cardStyleInterpolator: CardStyleInterpolators.forVerticalIOS,
+        headerBackTitleVisible: false,
       }}
       />
     </Stack.Navigator>

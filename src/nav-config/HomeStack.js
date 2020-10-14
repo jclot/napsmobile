@@ -22,7 +22,8 @@ function HomeStackScreen() {
 
         headerTintColor: 'salmon',
         headerTitle: 'Home',
-        cardStyleInterpolator: CardStyleInterpolators.forVerticalIOS
+        cardStyleInterpolator: CardStyleInterpolators.forVerticalIOS,
+        headerBackTitleVisible: false,
       
       }}
       />
