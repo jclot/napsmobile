@@ -6,8 +6,8 @@
     "slug": "napsmobile",
     "version": "1.1.0",
     "splash": {
-      "image": "./src/assets/splashscreen.png",
-      "resizeMode": "cover"
+      "image": "./src/assets/splashscreenanim.gif"
+      
     },
     "assetBundlePatterns": [
       "**/*"
