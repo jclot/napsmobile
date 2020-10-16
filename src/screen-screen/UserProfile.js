@@ -1,10 +1,17 @@
-import React, {useState} from 'react';
-import {Text, View, TouchableOpacity, StyleSheet, ScrollView, TextInput} from 'react-native';
+import React, {useState, useEffect} from 'react';
+import {Text, View, TouchableOpacity, StyleSheet, ScrollView, Image, Platform} from 'react-native';
 import firebase from 'firebase'
+import Avatar from 'react-native-interactive-avatar'
+
+import * as ImagePicker from 'expo-image-picker';
+
+
 
 function UserProfile({ navigation }) {
 
-  const [value, setValue] = useState('')
+
+
+  // const [value, setValue] = useState('')
 
   const user = firebase.auth().currentUser;
 
@@ -20,14 +27,51 @@ function UserProfile({ navigation }) {
 
     })
 
-
   }
+
+  let [selectedImage, setSelectedImage] =  useState(null);
+
+  let openImagePickerAsync = async () => {
+    let permissionResult = await ImagePicker.requestCameraRollPermissionsAsync();
+
+    if (permissionResult.granted === false) {
+      alert('Permission to access camera roll is required!');
+      return;
+    }
+
+    let pickerResult = await ImagePicker.launchImageLibraryAsync({
+      allowsEditing: true,
+      mediaTypes: ImagePicker.MediaTypeOptions.All,
+      videoExportPreset: ImagePicker.VideoExportPreset.MediumQuality
+    });
+    if (pickerResult.cancelled === true) {
+      return;
+    }
+
+    setSelectedImage({ localUri: pickerResult.uri });
+  };
+
+
+  
 
     return (
 
-    <ScrollView style={{flex: 1}}>
+    <ScrollView style={{flex: 1}} scrollEnabled={false}>
 
-      <View style={styles.card_back}>
+    
+        <View>
+         {selectedImage == null ? (<Image  source={require('../assets/ImageProfile.jpg')} style={{width: 100, height: 100, borderRadius: 400/ 2, alignSelf: 'center', marginBottom: 10, marginTop: 30}} />) : (<Image  source={{ uri: selectedImage.localUri }} style={{width: 100, height: 100, borderRadius: 400/ 2, alignSelf: 'center', marginBottom: 10, marginTop: 30}} />)}
+        </View>
+
+        <TouchableOpacity onPress={openImagePickerAsync} style={{alignSelf: 'center'}}>
+        <Text style={styles.icons_func}>Change</Text>
+        </TouchableOpacity>
+
+
+        <View style={styles.separator}></View>
+        <View style={styles.separator}></View>
+
+        <View style={styles.card_back}>
         <TouchableOpacity>
         <View style={styles.card}>
         <Text style={styles.card_content}>Name: {user.displayName} </Text>
@@ -39,7 +83,8 @@ function UserProfile({ navigation }) {
         </View>
         </TouchableOpacity>
       </View>
-    
+
+
   
       <View style={styles.card_back}>
         <TouchableOpacity style={styles.card}
@@ -81,6 +126,7 @@ const styles = StyleSheet.create({
       shadowOpacity: 0.3,
       shadowRadius: 1,
       borderRadius: 5,
+      margin: 10
       
    
     
@@ -91,7 +137,7 @@ const styles = StyleSheet.create({
       marginHorizontal: 15,
       marginVertical: 10,
       fontWeight: '500',
-      textAlign: 'center'
+      textAlign: 'left'
 
       
     },
@@ -108,6 +154,39 @@ const styles = StyleSheet.create({
       color: 'gray',
       
   },
+
+  card_title: {
+
+    textAlign: 'center',
+    color: 'black',
+    fontSize: 17,
+    fontWeight: 'bold',
+    marginTop: 20
+  
+  },
+  separator: {
+  
+    paddingTop: 5
+  
+  },
+
+  hr: {
+
+    borderBottomColor: 'black',
+    borderBottomWidth: 2.5,
+    borderRadius: 2 * 5,
+    paddingTop: 10,
+    width: 200,
+  
+  },
+
+  icons_func: {
+
+    color: 'black',
+    fontWeight: '500',
+    fontSize: 15
+
+  }
 
 });
 

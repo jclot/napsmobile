@@ -5,6 +5,7 @@ import Route from './src/nav-config/Route.js';
 
 export default function App({ navigation }) {
   
+  
   return (
     <>
     {/* <Weather /> */}
