@@ -1,6 +1,5 @@
 import React, {useState} from 'react';
 import {StatusBar, SafeAreaView, ScrollView, View, Text, Image, ImageBackground, StyleSheet, PixelRatio, Dimensions, TouchableOpacity} from 'react-native'
-import Ionicons from '../../node_modules/@expo/vector-icons/Ionicons.js'
 
 export default function IntroSlider({ navigation }) {
     
