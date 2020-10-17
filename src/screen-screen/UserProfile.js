@@ -136,7 +136,7 @@ const styles = StyleSheet.create({
       fontSize: 15,
       marginHorizontal: 15,
       marginVertical: 10,
-      fontWeight: '500',
+      fontWeight: '400',
       textAlign: 'left'
 
       
