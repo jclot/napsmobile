@@ -5,6 +5,8 @@ import { createStackNavigator, CardStyleInterpolators } from '@react-navigation/
 import InstructionsScreen from '../screens/InstructionsScreen.js';
 import LoginScreen from '../Auth/LoginScreen.js'
 import RegisterScreen from '../Auth/RegisterScreen.js';
+import ForgotPasswordScreen from '../screen-screen/ForgotPass.js';
+
 
 import IntroSlider from '../screen-screen/IntroSlider.js'
 
@@ -69,6 +71,19 @@ function InstructionsStackScreen() {
         headerTransparent: true,
         gestureEnabled: false,
         cardStyleInterpolator: CardStyleInterpolators.forScaleFromCenterAndroid
+        
+      }}
+      />
+      <Stack.Screen 
+      name="ForgotPassword" 
+      component={ForgotPasswordScreen} 
+      options={{
+
+        headerTintColor: 'white',
+        headerTitle: 'Forgot Password',
+        headerTransparent: true,
+        cardStyleInterpolator: forFade,
+        headerBackTitleVisible: false,
         
       }}
       />
