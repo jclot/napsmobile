@@ -87,7 +87,12 @@ export default class LoginScreen extends Component {
             style={styles.loginText}
             onPress={() => this.props.navigation.navigate('Register')}>
             Don't have account? Click here to Sign Up
-          </Text>                          
+          </Text>   
+          <Text 
+            style={styles.loginTextForgot}
+            onPress={() => this.props.navigation.navigate('ForgotPassword')}>
+            Forgot your password?
+          </Text>                         
         </View>
         </ScrollView>
         </KeyboardAvoidingView>
@@ -119,6 +124,13 @@ export default class LoginScreen extends Component {
     loginText: {
       color: 'white',
       marginTop: 25,
+      textAlign: 'center',
+      fontWeight: "500"
+    },
+
+    loginTextForgot: {
+      color: 'white',
+      marginTop: 18,
       textAlign: 'center',
       fontWeight: "500"
     },
