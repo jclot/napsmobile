@@ -101,7 +101,7 @@ if (hasPermission === false) {
 
           <TouchableOpacity 
           onPress={() => _toggleFlash()} 
-          onPressIn={_makeVibrate} 
+          // onPressIn={_makeVibrate} 
           style={{
                
               marginRight: 10,
@@ -155,7 +155,8 @@ if (hasPermission === false) {
 
             }}
             onPress={() => _toggleAutoFocus()}
-            onPressIn={_makeVibrate}>
+            // onPressIn={_makeVibrate}
+            >
             
             <Ionicons name={
               autoFocus === Camera.Constants.AutoFocus.on
