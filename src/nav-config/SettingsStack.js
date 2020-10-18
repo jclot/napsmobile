@@ -8,7 +8,11 @@ import ContactMe from '../screen-screen/ContactMe.js';
 import MyClothes from '../screen-screen/Clothes.js';
 import AboutMe from '../screen-screen/AboutMe.js'
 import Sources from '../screen-screen/Sources.js';
-import UserProfile from '../screen-screen/UserProfile.js'
+import UserProfile from '../screen-screen/UserProfile.js';
+
+import ChangePassword from '../screen-screen/ChangePass.js';
+import ChangeName from '../screen-screen/ChangeName.js';
+import ChangeMail from '../screen-screen/ChangeMail.js';
 
 const forFade = ({ current }) => ({
   cardStyle: {
@@ -41,6 +45,7 @@ function SettingsStackScreen() {
         headerTitle: 'Terms & Conditions',
         cardStyleInterpolator: CardStyleInterpolators.forScaleFromCenterAndroid,
         headerBackTitleVisible: false,
+        
       
       }}
       />
@@ -52,6 +57,7 @@ function SettingsStackScreen() {
         headerTitle: 'Privacy Policy',
         cardStyleInterpolator: CardStyleInterpolators.forScaleFromCenterAndroid,
         headerBackTitleVisible: false,
+     
       
       
       }}
@@ -64,6 +70,7 @@ function SettingsStackScreen() {
         headerTitle: 'Contact Me',
         cardStyleInterpolator: CardStyleInterpolators.forScaleFromCenterAndroid,
         headerBackTitleVisible: false, 
+    
       
       
       }}
@@ -76,6 +83,7 @@ function SettingsStackScreen() {
         headerTitle: 'My Clothes',
         cardStyleInterpolator: CardStyleInterpolators.forScaleFromCenterAndroid,
         headerBackTitleVisible: false,
+        
       
       
       }}
@@ -89,6 +97,7 @@ function SettingsStackScreen() {
         headerTitle: 'About Me',
         cardStyleInterpolator: CardStyleInterpolators.forScaleFromCenterAndroid, 
         headerBackTitleVisible: false,
+        
       
       }}
       />
@@ -102,6 +111,7 @@ function SettingsStackScreen() {
         cardStyleInterpolator: CardStyleInterpolators.forScaleFromCenterAndroid,
         headerBackTitleVisible: false,
       
+      
       }}
       />
 
@@ -113,6 +123,44 @@ function SettingsStackScreen() {
         headerTitle: 'My account',
         cardStyleInterpolator: CardStyleInterpolators.forScaleFromCenterAndroid, 
         headerBackTitleVisible: false,
+        
+      
+      }}
+      />
+
+    <Stack.Screen 
+      name="ChangePassword" 
+      component={ChangePassword} 
+      options={{
+        headerTintColor: 'salmon',
+        headerTitle: 'Change Password',
+        cardStyleInterpolator: CardStyleInterpolators.forScaleFromCenterAndroid, 
+        headerBackTitleVisible: false,
+        
+      
+      }}
+      />
+      <Stack.Screen 
+      name="ChangeName" 
+      component={ChangeName} 
+      options={{
+        headerTintColor: 'salmon',
+        headerTitle: 'Change Password',
+        cardStyleInterpolator: CardStyleInterpolators.forScaleFromCenterAndroid, 
+        headerBackTitleVisible: false,
+        
+      
+      }}
+      />
+      <Stack.Screen 
+      name="ChangeMail" 
+       component={ChangeMail} 
+      options={{
+        headerTintColor: 'salmon',
+        headerTitle: 'Change Password',
+        cardStyleInterpolator: CardStyleInterpolators.forScaleFromCenterAndroid, 
+        headerBackTitleVisible: false,
+        
       
       }}
       />
