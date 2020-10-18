@@ -9,6 +9,7 @@ function Terms() {
         source={{ uri: 'https://246637856756.netlify.app/#/' }} 
         startInLoadingState={true}
         sharedCookiesEnabled={true}
+        
         />
 
     );
