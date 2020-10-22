@@ -7724,7 +7724,7 @@ prop-types-extra@^1.1.0:
     react-is "^16.3.2"
     warning "^4.0.0"
 
-prop-types@15.7.2, prop-types@^15.5.10, prop-types@^15.5.4, prop-types@^15.5.8, prop-types@^15.6.0, prop-types@^15.6.1, prop-types@^15.6.2, prop-types@^15.7.2:
+prop-types@15.7.2, prop-types@^15.5.0, prop-types@^15.5.10, prop-types@^15.5.4, prop-types@^15.5.8, prop-types@^15.6.0, prop-types@^15.6.1, prop-types@^15.6.2, prop-types@^15.7.2:
   version "15.7.2"
   resolved "https://registry.yarnpkg.com/prop-types/-/prop-types-15.7.2.tgz#52c41e75b8c87e72b9d9360e0206b99dcbffa6c5"
   integrity sha512-8QQikdH7//R2vurIJSutZ1smHYTcLpRWEOlHnzcWHmBYrOGUysKwSsrC89BCiFj3CbrfJ/nXFdJepOVrY1GCHQ==
@@ -7981,12 +7981,25 @@ react-native-gesture-handler@^1.6.1:
     invariant "^2.2.4"
     prop-types "^15.7.2"
 
+react-native-image-picker@^0.26.7:
+  version "0.26.10"
+  resolved "https://registry.yarnpkg.com/react-native-image-picker/-/react-native-image-picker-0.26.10.tgz#0bb9ab928984948c67aee0b9e64216bee007a9fc"
+  integrity sha512-z6gAbru2E6SyGWm4ZTbiM9hPHZ5Tsl9kXGfRxW6YQXf9us7zybKoS7dKE1fQPsssv/OSvpPDKannJNncE+ATRA==
+
 react-native-input-validator@^1.0.10:
   version "1.0.10"
   resolved "https://registry.yarnpkg.com/react-native-input-validator/-/react-native-input-validator-1.0.10.tgz#af277b85acae48c4dc91e82e76004a00b76a0124"
   integrity sha512-nuv29H6JlYYeTW3TwUkMvJAQCbkUgznWyl3oc0GklrSKximXFq4jTDpV7q2bQ8if+2h3jqOMkyPobyGDtIHc9A==
   dependencies:
     validator "^13.0.0"
+
+react-native-interactive-avatar@^2.0.0:
+  version "2.0.0"
+  resolved "https://registry.yarnpkg.com/react-native-interactive-avatar/-/react-native-interactive-avatar-2.0.0.tgz#869d8697eb1f1bdbe766e98218ddc3e13a07e987"
+  integrity sha1-hp2Gl+sfG9vnZumCGN3D4ToH6Yc=
+  dependencies:
+    prop-types "^15.5.0"
+    react-native-image-picker "^0.26.7"
 
 react-native-iphone-x-helper@^1.0.3, react-native-iphone-x-helper@^1.2.1:
   version "1.2.1"

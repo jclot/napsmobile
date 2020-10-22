@@ -3,7 +3,7 @@ import { Text, View, TouchableOpacity, Vibration, StatusBar, SafeAreaView } from
 import { Camera } from 'expo-camera';
 import { useIsFocused } from '@react-navigation/native';
 import Ionicons from '../../node_modules/@expo/vector-icons/Ionicons.js';
-
+import * as MediaLibrary from 'expo-media-library';
 
 export default function CameraScreen({ navigation }) {
 
@@ -14,6 +14,7 @@ export default function CameraScreen({ navigation }) {
   const [flash, setFlash] = useState(Camera.Constants.FlashMode.off);
   const [autoFocus, setAutoFocus] = useState(Camera.Constants.AutoFocus.off)
   const isFocused = useIsFocused();
+ 
 
   const _focusAwareStatusBar = (props) => {
 
@@ -25,6 +26,8 @@ export default function CameraScreen({ navigation }) {
     Vibration.vibrate([50]);
 
   }
+
+  
 
 useEffect(() => {
     (async () => {
@@ -74,6 +77,12 @@ if (hasPermission === false) {
         : Camera.Constants.AutoFocus.off
     );
   };
+
+  const _saveToLibrary = () => {
+
+    MediaLibrary.saveToLibraryAsync(cameraRef.uri);
+
+  }
 
 
 
@@ -171,11 +180,11 @@ if (hasPermission === false) {
 
           <TouchableOpacity style={{alignSelf: 'center',}} onPress={async() => {
             if(cameraRef){
-              this.photo = await cameraRef.takePictureAsync();
+              const photo = await cameraRef.takePictureAsync();
               console.log('photo', photo);
               
             } 
-          }}>
+          }} onPressIn={() => _saveToLibrary()}>
           
             <View style={{ 
                borderWidth: 2.5,

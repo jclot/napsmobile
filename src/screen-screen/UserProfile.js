@@ -57,26 +57,28 @@ function UserProfile({ navigation }) {
       return;
     }
 
-    setSelectedImage({ localUri: pickerResult.uri });
+    setSelectedImage({ photoURL: pickerResult.uri });
     
     
   };
 
-  // const photoURl = () => {
+  // const photoURl = async () => {
 
-  //   user.updateProfile({
+  //   await user.updateProfile({
 
   //     photoURL: selectedImage.localUri
 
   //   }).then(function() {
 
   //     alert('Change photo successfully!');
+      
 
   //   }).catch(function(err){
 
   //     alert(err);
       
   //   })
+
 
 
   // }
@@ -88,11 +90,11 @@ function UserProfile({ navigation }) {
     <ScrollView style={{flex: 1}} scrollEnabled={false}>
 
     
-        {/* <View>
+        <View>
          {selectedImage == null 
          ? ( <TouchableOpacity onPress={openImagePickerAsync}><Image  source={require('../assets/ImageProfile.jpg')} style={{width: 100, height: 100, borderRadius: 400/ 2, alignSelf: 'center', marginBottom: 10, marginTop: 30}} /></TouchableOpacity>) 
-         : (<TouchableOpacity onPress={openImagePickerAsync}><Image  source={{ uri: selectedImage.localUri }} style={{width: 100, height: 100, borderRadius: 400/ 2, alignSelf: 'center', marginBottom: 10, marginTop: 30}} /></TouchableOpacity>)}
-        </View> */}
+         : (<TouchableOpacity onPress={openImagePickerAsync}><Image  source={{ uri: selectedImage.photoURL }} style={{width: 100, height: 100, borderRadius: 400/ 2, alignSelf: 'center', marginBottom: 10, marginTop: 30}} /></TouchableOpacity>)}
+        </View>
 
         {/* <TouchableOpacity onPress={openImagePickerAsync} style={{alignSelf: 'center'}}>
         <Text style={styles.icons_func}>Change</Text>
@@ -295,14 +297,14 @@ const styles = StyleSheet.create({
 
   special_cards: {
 
-    marginTop: 280
+    marginTop: 135
 
   },
 
   card_content_user_name: {
 
     fontWeight: '500',
-    fontSize: 20,
+    fontSize: 18,
     textAlign: 'center',
     alignSelf: 'center'
 
