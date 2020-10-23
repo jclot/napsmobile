@@ -1,29 +1,35 @@
-import React from 'react';
-import { Text, View, StyleSheet, TouchableOpacity, ScrollView, Image, FlatList } from 'react-native';
-import { FlatGrid } from 'react-native-super-grid';
-import Ionicons from '../../node_modules/@expo/vector-icons/Ionicons.js'
-import categories from '../data/shoes.js'
-
-
+import React, {useEffect, useState} from 'react';
+import { Text, View, StyleSheet, TouchableOpacity, ScrollView, Image, FlatList, List } from 'react-native';
 
 
 function LibraryScreen({ navigation }) {
-  
+
+  // const [title, setTitle] = useState([]);
 
 
-const [photos, setPhotos] = React.useState([]);
-  
+  // useEffect(() => {
+    
+  //   fetch('https://raw.githubusercontent.com/openfootball/football.json/master/2020/br.1.clubs.json')
+  //     .then((response) => response.json())
+  //     .then((json) => setTitle(json.clubs))
+  //     .catch((error) => console.error(error))
+
+  // }, [])
 
 
   return (
-
-  
    
+  <ScrollView>
 
-  <ScrollView>  
+  {/* <Text>{title.name}</Text> */}
 
-      
-
+  {/* <FlatList 
+    data={title}
+    keyExtractor={({ id }, index) => id}
+    renderItem={({item}) => (
+      <View style={styles.card}><Text style={styles.card_content}>{item.name}, {item.code}, {item.country}</Text></View>
+    )}
+  /> */}
 
 
   <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
@@ -103,6 +109,30 @@ const styles = StyleSheet.create({
     color: "salmon",
     textAlign: "center"
 
+},
+card: {
+  backgroundColor: '#fff',
+  shadowOffset: { width: 1, height: 1 },
+  shadowColor: '#333',
+  shadowOpacity: 0.3,
+  shadowRadius: 1,
+  marginHorizontal: 4,
+  marginVertical: 6,  
+  flex: 1,
+  flexDirection: 'row',
+  alignItems: 'center',
+  justifyContent: 'flex-start',
+  borderRadius: 5
+
+},
+
+card_content: {
+
+  fontSize: 14,
+  marginHorizontal: 15,
+  marginVertical: 10,
+  fontWeight: '400'
+  
 },
 });
 export default LibraryScreen;

@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, Button, TouchableOpacity, ScrollView, StyleSheet, TextInput} from 'react-native'
+import { View, Text, Button, TouchableOpacity, ScrollView, StyleSheet, TextInput, ImageBackground} from 'react-native'
 import firebase from 'firebase'
 
 
@@ -25,6 +25,9 @@ function ChangePassword() {
 
 return (
     
+
+
+
     <ScrollView scrollEnabled={false} keyboardShouldPersistTaps='handled'>
     
     <View style={styles.text_input_back}>
@@ -59,7 +62,7 @@ return (
      </View> 
 
      </ScrollView>
-
+ 
     );
 
 }
@@ -117,10 +120,9 @@ const styles = StyleSheet.create({
         color: "salmon",
         textAlign: "center"
 
-        
+      },
 
-      }
-
+    
 
 
 })
