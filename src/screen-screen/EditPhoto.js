@@ -7,10 +7,9 @@ function EditPhoto() {
     return (
 
         
-    <ScrollView >
+    <ScrollView>
         <View>
         <Text style={styles.edit}>Edit</Text>
-        
         </View>
     </ScrollView>
 

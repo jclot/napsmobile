@@ -17,6 +17,7 @@ const Stack = createStackNavigator();
 function OutfitStackScreen() {
   return (
     <Stack.Navigator>
+    
       <Stack.Screen 
       name="Outfit Day" 
       component={OutfitScreen} 
@@ -28,6 +29,8 @@ function OutfitStackScreen() {
       
       }}
       />
+
+
       <Stack.Screen 
       name="Outfit Form" 
       component={OutfitForm} 
@@ -41,6 +44,8 @@ function OutfitStackScreen() {
       
       }}
       />
+
+
       <Stack.Screen 
       name="Image Importing" 
       component={ImageImporting} 
@@ -54,6 +59,8 @@ function OutfitStackScreen() {
       
       }}
       />
+
+      
     </Stack.Navigator>
   );
 }

@@ -108,6 +108,8 @@ if (hasPermission === false) {
 
           }}>
 
+          {/* Toggle the flash button */}
+
           <TouchableOpacity 
           onPress={() => _toggleFlash()} 
           // onPressIn={_makeVibrate} 
@@ -131,6 +133,9 @@ if (hasPermission === false) {
 
             
           </TouchableOpacity>
+
+          {/* Front, Back button */}
+
           <TouchableOpacity
             style={{
               
@@ -151,7 +156,10 @@ if (hasPermission === false) {
             name="ios-reverse-camera" 
             size={45} 
             color="salmon" />
+
           </TouchableOpacity>
+
+          {/* AutoFocus button */}
 
           <TouchableOpacity
             style={{
@@ -174,9 +182,10 @@ if (hasPermission === false) {
             } 
              size={45} 
              color="salmon" />
+
           </TouchableOpacity>
 
-
+          {/* take picture button */}
 
           <TouchableOpacity style={{alignSelf: 'center',}} onPress={async() => {
             if(cameraRef){
@@ -208,11 +217,8 @@ if (hasPermission === false) {
               </View>
             </View>
           </TouchableOpacity>
-          
         </View>
-      
       </Camera>
-      
     </View>
   );
 }

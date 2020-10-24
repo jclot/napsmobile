@@ -31,7 +31,7 @@ return (
     <ScrollView scrollEnabled={false} keyboardShouldPersistTaps='handled'>
     
     <View style={styles.text_input_back}>
-    <Text style={styles.title_outfit_form}>Change Password</Text>
+      <Text style={styles.title_outfit_form}>Change Password</Text>
     <View style={styles.hr}></View>
 
 
@@ -52,16 +52,17 @@ return (
      secureTextEntry={true}
      />
 
+     {/* Change password of the user button */}
 
-        <View style={styles.done_button}>
-         <TouchableOpacity onPress={() => userPassUpdate(value)}>
-         <Text style={styles.done_button}>Done</Text>
-         </TouchableOpacity>
-         </View>
+      <View style={styles.done_button}>
+        <TouchableOpacity onPress={() => userPassUpdate(value)}>
+            <Text style={styles.done_button}>Done</Text>
+        </TouchableOpacity>
+      </View>
         
-     </View> 
+    </View> 
 
-     </ScrollView>
+    </ScrollView>
  
     );
 
@@ -84,7 +85,7 @@ const styles = StyleSheet.create({
 
     text_input_back: {
 
-        paddingTop: 100
+        paddingTop: 250
 
     },
 
@@ -113,6 +114,7 @@ const styles = StyleSheet.create({
         marginBottom: 20
       
       },
+
       done_button: {
 
         paddingTop: 10,

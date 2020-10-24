@@ -25,6 +25,8 @@ const Stack = createStackNavigator();
 function SettingsStackScreen() {
   return (
     <Stack.Navigator>
+
+
       <Stack.Screen 
       name="Settings" 
       component={SettingsScreen} 
@@ -33,6 +35,7 @@ function SettingsStackScreen() {
         headerTitle: 'Settings',
         cardStyleInterpolator: CardStyleInterpolators.forScaleFromCenterAndroid,
         headerBackTitleVisible: false,
+
         
       
       }}
@@ -115,7 +118,7 @@ function SettingsStackScreen() {
       }}
       />
 
-    <Stack.Screen 
+      <Stack.Screen 
       name="UserProfile" 
       component={UserProfile} 
       options={{
@@ -128,7 +131,7 @@ function SettingsStackScreen() {
       }}
       />
 
-    <Stack.Screen 
+      <Stack.Screen 
       name="ChangePassword" 
       component={ChangePassword} 
       options={{
@@ -145,7 +148,7 @@ function SettingsStackScreen() {
       component={ChangeName} 
       options={{
         headerTintColor: 'salmon',
-        headerTitle: 'Change Password',
+        headerTitle: 'Change Name',
         cardStyleInterpolator: CardStyleInterpolators.forScaleFromCenterAndroid, 
         headerBackTitleVisible: false,
         
@@ -157,7 +160,7 @@ function SettingsStackScreen() {
        component={ChangeMail} 
       options={{
         headerTintColor: 'salmon',
-        headerTitle: 'Change Password',
+        headerTitle: 'Change E-mail',
         cardStyleInterpolator: CardStyleInterpolators.forScaleFromCenterAndroid, 
         headerBackTitleVisible: false,
         

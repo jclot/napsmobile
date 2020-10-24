@@ -1,5 +1,5 @@
 import  React, { useState } from 'react';
-import { Text, View, Switch, StyleSheet, TouchableOpacity, ScrollView } from 'react-native';
+import { Text, View, Switch, StyleSheet, TouchableOpacity, ScrollView, TextInput } from 'react-native';
 import Ionicons from '../../node_modules/@expo/vector-icons/Ionicons.js';
 // import Anchor from '../screen-screen/Anchor.js';
 
@@ -11,98 +11,113 @@ function SettingScreen({ navigation }) {
 
   return (
 
+    
+
   <ScrollView style={styles.card_back} scrollEnabled={false}>
 
+{/* <View>
+    <TextInput
+    style={styles.text_input}
+    placeholder= 'Search'
+    placeholderTextColor= 'black' />
+    
+  </View> */}
 
+  {/* <View style={styles.separator}></View>
+  <View style={styles.separator}></View>
+  <View style={styles.separator}></View>
+  <View style={styles.separator}></View> */}
 {/* About Naps */}
 
   <Text style={styles.card_title}>About Naps</Text>
-  <View style={{ alignSelf: 'center'}}>
-  <View style={styles.hr}></View>
-  </View>
+    <View style={{ alignSelf: 'center'}}>
+      <View style={styles.hr}></View>
+        </View>
 
-
-  <View style={styles.separator}></View>
-  <View style={styles.separator}></View>
+              <View style={styles.separator}></View>
+              <View style={styles.separator}></View>
   
   <TouchableOpacity style={styles.card}
-   onPress={() => navigation.navigate('Privacy Policy')}>
-  <Text style={styles.card_content}>Privacy Policy</Text>
-  <View style={{paddingLeft: 250}}>
-    <Ionicons name="ios-arrow-forward" size={24} color="salmon" />
-    </View>
+    onPress={() => navigation.navigate('Privacy Policy')}>
+        <Text style={styles.card_content}>Privacy Policy</Text>
+            <View style={{paddingLeft: 250}}>
+                <Ionicons name="ios-arrow-forward" size={24} color="salmon" />
+            </View>
   </TouchableOpacity>
 
 
-  <View style={styles.separator}></View>
-  <View style={styles.separator}></View>
-  <TouchableOpacity style={styles.card}
-  onPress={() => navigation.navigate('Terms & Conditions')}>
-  <Text style={styles.card_content}>Terms & Conditions</Text>
-  <View style={{paddingLeft: 213}}>
-    <Ionicons name="ios-arrow-forward" size={24} color="salmon" />
-    </View>
-  </TouchableOpacity>
-  <View style={styles.separator}></View>
-  <View style={styles.separator}></View>
+              <View style={styles.separator}></View>
+              <View style={styles.separator}></View>
 
 
   <TouchableOpacity style={styles.card}
-  onPress={() => navigation.navigate('Sources')}>
-  <Text style={styles.card_content}>Sources</Text>
-  <View style={{paddingLeft: 287}}>
-    <Ionicons name="ios-arrow-forward" size={24} color="salmon" />
-    </View>
+    onPress={() => navigation.navigate('Terms & Conditions')}>
+        <Text style={styles.card_content}>Terms & Conditions</Text>
+        <View style={{paddingLeft: 213}}>
+          <Ionicons name="ios-arrow-forward" size={24} color="salmon" />
+        </View>
   </TouchableOpacity>
-  <View style={styles.separator}></View>
 
+
+            <View style={styles.separator}></View>
+            <View style={styles.separator}></View>
+
+
+  <TouchableOpacity style={styles.card}
+      onPress={() => navigation.navigate('Sources')}>
+        <Text style={styles.card_content}>Sources</Text>
+        <View style={{paddingLeft: 287}}>
+          <Ionicons name="ios-arrow-forward" size={24} color="salmon" />
+        </View>
+  </TouchableOpacity>
+
+
+  <View style={styles.separator}></View>
 
 
 {/* About Me */}
 
 
   <Text style={styles.card_title}>About Me</Text>
-  <View style={{ alignSelf: 'center'}}>
-  <View style={styles.hr}></View>
+    <View style={{ alignSelf: 'center'}}>
+      <View style={styles.hr}></View>
   </View>
 
   <View style={styles.separator}></View>
   <View style={styles.separator}></View>
+
+
   <TouchableOpacity style={styles.card}
-  onPress={() => navigation.navigate('Contact Me')}>
-  
-
-  <Text style={styles.card_content}>Contact Me </Text>
-  <View style={{paddingLeft: 260}}>
-    <Ionicons name="ios-arrow-forward" size={24} color="salmon" />
-    </View>
-
-
+      onPress={() => navigation.navigate('Contact Me')}>
+        <Text style={styles.card_content}>Contact Me </Text>
+        <View style={{paddingLeft: 260}}>
+          <Ionicons name="ios-arrow-forward" size={24} color="salmon" />
+        </View>
   </TouchableOpacity>
+
 
   <View style={styles.separator}></View>
   <View style={styles.separator}></View>
 
 
-  <TouchableOpacity style={styles.card} onPress={() => navigation.navigate('About Me')}>
-
-  <Text style={styles.card_content}>About Me</Text>
-  <View style={{paddingLeft: 275}}>
-    <Ionicons name="ios-arrow-forward" size={24} color="salmon" />
-    </View>
-
+  <TouchableOpacity style={styles.card} 
+    onPress={() => navigation.navigate('About Me')}>
+      <Text style={styles.card_content}>About Me</Text>
+      <View style={{paddingLeft: 275}}>
+        <Ionicons name="ios-arrow-forward" size={24} color="salmon" />
+      </View>
   </TouchableOpacity>
-
-
 
 
 {/* App Settings */}
 
 
-<View style={styles.separator}></View>
+  <View style={styles.separator}></View>
+
+
   <Text style={styles.card_title}>App Settings</Text>
-  <View style={{ alignSelf: 'center'}}>
-  <View style={styles.hr}></View>
+    <View style={{ alignSelf: 'center'}}>
+    <View style={styles.hr}></View>
   </View>
 
   <View style={styles.separator}></View>
@@ -110,7 +125,7 @@ function SettingScreen({ navigation }) {
 
   <View style={styles.card}>
     <Text style={styles.card_content_app}>Dark/Light mode</Text>
-    <View style={{paddingLeft: 155}}>
+  <View style={{paddingLeft: 155}}>
     
     <Switch
         trackColor={{ false: "#767577", true: "salmon" }}
@@ -124,6 +139,7 @@ function SettingScreen({ navigation }) {
       </View>
       </View>
 
+
     <View style={styles.separator}></View>
    
 
@@ -136,8 +152,6 @@ function SettingScreen({ navigation }) {
   <View style={styles.hr}></View>
   </View>
 
-  <View style={styles.separator}></View>
-  <View style={styles.separator}></View>
 
   {/* <TouchableOpacity style={styles.card}
   onPress={() => navigation.navigate('MyClothes')}>
@@ -154,17 +168,15 @@ function SettingScreen({ navigation }) {
     <View style={styles.separator}></View>
     <View style={styles.separator}></View>
 
+    {/* My Account */}
+
     <TouchableOpacity style={styles.card}
-  onPress={() => navigation.navigate('UserProfile')}>
-  
-
-  <Text style={styles.card_content}>My Account</Text>
-  <View style={{paddingLeft: 260}}>
-    <Ionicons name="ios-arrow-forward" size={24} color="salmon" />
-    </View>
-
-
-  </TouchableOpacity>
+        onPress={() => navigation.navigate('UserProfile')}>
+          <Text style={styles.card_content}>My Account</Text>     
+          <View style={{paddingLeft: 260}}>
+            <Ionicons name="ios-arrow-forward" size={24} color="salmon" />
+          </View>
+    </TouchableOpacity>
 
 
   {/* <View>
@@ -175,9 +187,6 @@ function SettingScreen({ navigation }) {
 
   </View> */}
   
-
-  <Text style={styles.Copyright}>Julian Clot © 2020 </Text>
-
  
   </ScrollView>
   );
@@ -227,20 +236,19 @@ card_title: {
   textAlign: 'center',
   color: 'black',
   fontSize: 17,
-  fontWeight: 'bold'
+  fontWeight: 'bold',
+  
 
 },
 separator: {
 
-  paddingTop: 5
+  paddingTop: 10
 
 },
 switch: {
 
   marginLeft: 50,
   
-  
-
 },
 hr: {
 
@@ -267,14 +275,29 @@ arrow_forward: {
 
 // }
 
-Copyright: {
+// Copyright: {
 
-        color: '#CECECE',
-        fontSize: 14,
-        textAlign: 'center',
-        marginTop: 90,
+//         color: '#CECECE',
+//         fontSize: 13,
+//         textAlign: 'center',
+//         marginTop: 60,
 
-}
+// },
+
+text_input: {
+
+  borderColor: 'black',
+  borderWidth: 2,
+  height: 40,
+  marginTop: 10,
+  marginLeft: 20,
+  marginRight: 20,
+  fontSize: 16,
+  borderRadius: 10,
+  textAlign: 'center',
+  color: 'black',
+  
+},
 
 
 });

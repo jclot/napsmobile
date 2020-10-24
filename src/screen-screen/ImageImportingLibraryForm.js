@@ -41,28 +41,38 @@ export default class ImageImporting extends React.Component {
 
   render() {
     const { image } = this.state;
+
     const { navigation } = this.props;
 
     return (
       <ScrollView>
   
-      <View style={{  alignSelf: 'center', marginTop: 60, flex: 1, flexDirection: 'row', alignItems: 'center', }}>
+    <View style={{  alignSelf: 'center', marginTop: 60, flex: 1, flexDirection: 'row', alignItems: 'center', }}>
        
+      {/* import the image from library button */}
+
         <Button 
         title="Pick an image" 
         color='salmon'
         onPress={this._pickImage} />
+        
+        
         <View style={{paddingLeft: 200}}></View>
+
+      {/* done button and redirect to outfit day screen */}
+
         <Button 
         title="Done"
         color='salmon'
         onPress={() => {navigation.navigate('Outfit Day')}}
         />
 
-      </View>
+    </View>
+
       <View style={{alignSelf: 'center'}}>
-      {image && <Image source={{ uri: image }} style={{ width: 300, height: 300, alignSelf: 'center', borderRadius: 10, marginTop: 150 }} />}
+        {image && <Image source={{ uri: image }} style={{ width: 300, height: 300, alignSelf: 'center', borderRadius: 10, marginTop: 150 }} />}
       </View>
+
       </ScrollView>
     );
   }

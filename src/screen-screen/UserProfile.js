@@ -79,8 +79,6 @@ function UserProfile({ navigation }) {
       
   //   })
 
-
-
   // }
 
 
@@ -105,87 +103,85 @@ function UserProfile({ navigation }) {
         <View style={styles.separator}></View>
 
         <View style={styles.card_back}>
-        
         <View style={{marginBottom: 20}}> 
 
+        {/* display the user name */}
+
         <View style={[styles.card, styles.card_content_user_name]}>
-        <View style={{marginLeft: 20}}>
-        <Ionicons name="ios-contact" size={30} color="salmon" />
-        </View>
-        <Text style={[styles.card_content, styles.card_content_user_name]}>{user.displayName}</Text>
+          <View style={{marginLeft: 20}}>
+            <Ionicons name="ios-contact" size={30} color="salmon" />
+          </View>
+            <Text style={[styles.card_content, styles.card_content_user_name]}>{user.displayName}</Text>
         </View>
         
-
-
+        {/* display the user email */}
         
         <View style={[styles.card, styles.card_content_user_name]}>
-        <View style={{marginLeft: 20}}>
-        <Ionicons name="ios-at" size={30} color="salmon" />
-        </View>
-        <Text style={[styles.card_content, styles.card_content_user_name]}>{user.email}</Text>
+          <View style={{marginLeft: 20}}>
+            <Ionicons name="ios-at" size={30} color="salmon" />
+          </View>
+            <Text style={[styles.card_content, styles.card_content_user_name]}>{user.email}</Text>
+          </View>
         </View>
 
-        </View>
-
-
+        {/* redirect to change the password */}
 
         <TouchableOpacity style={styles.card}
-        onPress={() => navigation.navigate('ChangePassword')}>
-  
-        <Text style={styles.card_content}>Change Password</Text>
-        <View style={{paddingLeft: 225}}>
-        <Ionicons name="ios-arrow-forward" size={24} color="salmon" />
-        </View>
-
+            onPress={() => navigation.navigate('ChangePassword')}>
+              <Text style={styles.card_content}>Change Password</Text>
+                <View style={{paddingLeft: 225}}>
+                  <Ionicons name="ios-arrow-forward" size={24} color="salmon" />
+                </View>
         </TouchableOpacity>
 
-
+        {/* redirect to change the user name */}
 
         <TouchableOpacity style={styles.card}
-        onPress={() => navigation.navigate('ChangeName')}>
-
-        <Text style={styles.card_content}>Change Name</Text>
-        <View style={{paddingLeft: 250}}>
-        <Ionicons name="ios-arrow-forward" size={24} color="salmon" />
-        </View>
+            onPress={() => navigation.navigate('ChangeName')}>
+              <Text style={styles.card_content}>Change Name</Text>
+                <View style={{paddingLeft: 250}}>
+                  <Ionicons name="ios-arrow-forward" size={24} color="salmon" />
+                </View>
         </TouchableOpacity>
 
-
+        {/* redirect to change the mail */}
 
         <TouchableOpacity style={styles.card}
-        onPress={() => navigation.navigate('ChangeMail')}>
-
-        <Text style={styles.card_content}>Change Mail</Text>
-        <View style={{paddingLeft: 260}}>
-        <Ionicons name="ios-arrow-forward" size={24} color="salmon" />
-        </View>
+            onPress={() => navigation.navigate('ChangeMail')}>
+              <Text style={styles.card_content}>Change Mail</Text>
+                <View style={{paddingLeft: 261}}>
+                  <Ionicons name="ios-arrow-forward" size={24} color="salmon" />
+                </View>
         </TouchableOpacity>
-        </View>
 
+        </View>
 
       <View style={styles.special_cards}>
       <View style={styles.card_back}>
-        <TouchableOpacity style={styles.card}
-        onPress={() => {firebase.auth().signOut(); navigation.navigate('InstructionsScreen');}}>
-        <Text style={styles.card_content}>Log out</Text>
-        <View style={{paddingLeft: 290}}>
-        <Ionicons name="ios-arrow-forward" size={24} color="salmon" />
-        </View>
-        </TouchableOpacity>
 
+        {/* Log Out the user of the session */}
 
         <TouchableOpacity style={styles.card}
-        onPress={() => {deleteUser(); navigation.navigate('InstructionsScreen');}}>
-        <Text style={styles.card_content}>Delete User</Text>
-        <View style={{paddingLeft: 263}}>
-        <Ionicons name="ios-arrow-forward" size={24} color="salmon" />
-        </View>
+            onPress={() => {firebase.auth().signOut(); navigation.navigate('InstructionsScreen');}}>
+              <Text style={styles.card_content}>Log out</Text>
+                <View style={{paddingLeft: 290}}>
+                  <Ionicons name="ios-arrow-forward" size={24} color="salmon" />
+                </View>
         </TouchableOpacity>
+
+        {/* Delete totally the user */}
+
+        <TouchableOpacity style={styles.card}
+            onPress={() => {deleteUser(); navigation.navigate('InstructionsScreen');}}>
+              <Text style={styles.card_content}>Delete User</Text>
+                <View style={{paddingLeft: 263}}>
+                  <Ionicons name="ios-arrow-forward" size={24} color="salmon" />
+                </View>
+        </TouchableOpacity>
+
       </View>
       </View>
         
-
-
     </ScrollView>     
 
     );
@@ -215,9 +211,8 @@ const styles = StyleSheet.create({
     justifyContent: 'flex-start',
     borderRadius: 5,
   
-    
-  
   },
+
   card_content: {
   
     fontSize: 14,
@@ -226,6 +221,7 @@ const styles = StyleSheet.create({
     fontWeight: '400'
     
   },
+
   card_content_app: {
   
     fontSize: 14,
@@ -233,6 +229,7 @@ const styles = StyleSheet.create({
     marginVertical: 10,
     fontWeight: '400',
   },
+
   card_title: {
   
     textAlign: 'center',
@@ -241,11 +238,13 @@ const styles = StyleSheet.create({
     fontWeight: 'bold'
   
   },
+
   separator: {
   
     paddingTop: 5
   
   },
+
   switch: {
   
     marginLeft: 50,
@@ -253,6 +252,7 @@ const styles = StyleSheet.create({
     
   
   },
+
   hr: {
   
     borderBottomColor: 'black',
@@ -262,6 +262,7 @@ const styles = StyleSheet.create({
     width: 150,
   
   },
+
   arrow_forward: {
   
     textAlign: 'right'

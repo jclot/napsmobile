@@ -9,15 +9,19 @@ export default function IntroSlider({ navigation }) {
     return (
       <>
       <ImageBackground source={require('../assets/WhiteBG3.png')} style={styles.image} fadeDuration={10000}>
-        <StatusBar  />
+          
+          <StatusBar  />
+
         <SafeAreaView style={{ flex: 1 }}>
+
           <ScrollView
             style={{ flex: 1, marginTop: 30 }}
             horizontal={true}
             scrollEventThrottle={16}
-            pagingEnabled={true}
-          >
+            pagingEnabled={true}>
+
             <View style={{ width, height }}>
+
             <Image source={require('../assets/unDraw/undraw_shopping_eii3.png')} style={styles.imageStyle} />
               <View style={styles.wrapper}>
                 <Text style={styles.header}>Welcome to Napspho</Text>
@@ -25,6 +29,8 @@ export default function IntroSlider({ navigation }) {
               </View>
               {/* <Image source={require('../assets/unDraw/undraw_girl_just_wanna_have_fun_9d5u.png')} style={styles.imageStyle} /> */}
             </View>
+
+
             <View style={{ width, height }}>
               <Image
                 source={require('../assets/unDraw/undraw_web_shopping_dd4l.png')}
@@ -39,6 +45,8 @@ export default function IntroSlider({ navigation }) {
                 style={styles.imageStyle}
               /> */}
             </View>
+
+
             <View style={{ width, height }}>
               <Image
                 source={require('../assets/unDraw/undraw_window_shopping_b96y.png')}
@@ -50,6 +58,8 @@ export default function IntroSlider({ navigation }) {
                 <Text style={styles.paragraph}>If you need more help or want to report a problem in the app please go to our website.</Text>
               </View>
             </View>
+
+
             <View style={{ width, height }}><Image
                 source={require('../assets/unDraw/undraw_mobile_encryption_cl5q.png')}
                 style={styles.imageStyle}
@@ -61,7 +71,9 @@ export default function IntroSlider({ navigation }) {
                 <Text style={styles.paragraph}>Thank you for watching the slides. {"\n"}{"\n"} <Text style={{fontWeight: 'bold'}}>Click the title "Finish" to Sign Up and start.</Text></Text>
               </View>
             </View>
-          </ScrollView>
+
+
+        </ScrollView>
         </SafeAreaView>
         </ImageBackground>
       </>
@@ -70,24 +82,32 @@ export default function IntroSlider({ navigation }) {
 
   
   const styles = StyleSheet.create({
+
     imageStyle: {
+      
       height: PixelRatio.getPixelSizeForLayoutSize(170),
       width: '100%',
       marginTop: 20
     },
+
     wrapper: {
+
       justifyContent: 'center',
       alignItems: 'center',
       marginVertical: 30,
       color: 'black'
     },
+
     header: {
+
       fontSize: 30,
       fontWeight: '800',
       marginBottom: 20,
       color: 'tomato'
     },
+
     paragraph: {
+
       fontSize: 17,
       color: 'salmon',
       fontWeight: "600",
@@ -95,12 +115,16 @@ export default function IntroSlider({ navigation }) {
       marginRight: 15,
       textAlign: 'center',
     },
+
     image: {
-    flex: 1
+
+      flex: 1
+
     },
+
     login_icon: {
 
-        marginTop: 25
+      marginTop: 25
 
     }
   });

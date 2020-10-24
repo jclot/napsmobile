@@ -53,12 +53,13 @@ return (
      keyboardType='email-address'
      />
 
+     {/* change the user mail button */}
 
-        <View style={styles.done_button}>
-         <TouchableOpacity onPress={() => updateMail(value)}>
-         <Text style={styles.done_button}>Done</Text>
-         </TouchableOpacity>
-         </View>
+    <View style={styles.done_button}>
+        <TouchableOpacity onPress={() => updateMail(value)}>
+            <Text style={styles.done_button}>Done</Text>
+        </TouchableOpacity>
+    </View>
         
      </View> 
 
@@ -85,7 +86,7 @@ const styles = StyleSheet.create({
 
     text_input_back: {
 
-        paddingTop: 100
+        paddingTop: 250
 
     },
 

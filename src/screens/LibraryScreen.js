@@ -56,45 +56,54 @@ const styles = StyleSheet.create({
     marginTop: 10,
     flex: 1,
   },
+  
   itemContainer: {
     justifyContent: 'flex-end',
     borderRadius: 5,
     padding: 10,
     height: 150,
   },
+
   itemName: {
     fontSize: 16,
     color: '#fff',
     fontWeight: '600',
   },
+
   itemCode: {
     fontWeight: '600',
     fontSize: 12,
     color: '#fff',
   },
+
   container: {
     paddingTop: 50,
   },
+
   tinyLogo: {
     width: 170,
     height: 130,
     borderRadius: 10
   },
+
   logo: {
     width: 66,
     height: 58,
   },
+
   md_photos: {
 
    alignSelf: 'flex-start'
     
   },
+
   close_circle: {
 
     marginBottom: 80,
     alignSelf: 'flex-end'
 
   },
+
   home_text: {
 
     color: '#CECECE',

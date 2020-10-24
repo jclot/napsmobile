@@ -8,14 +8,20 @@ import RNPickerSelect from 'react-native-picker-select';
 function OutfitForm({ navigation }) {
 
     const [value] = useState();
+
     const [value2] = useState();
+
     const [ ageInput, setAgeInput ] = useState('');
+
     const [ ageInput2, setAgeInput2 ] = useState('');
+
     const [ pickerInput, setPickerInput] = useState('');
+
     const [ pickerInput2, setPickerInput2] = useState('');
+
     const DismissKeyboard = ({ children }) => (
         <TouchableWithoutFeedback 
-        onPress={() => Keyboard.dismiss()}> {children}
+            onPress={() => Keyboard.dismiss()}> {children}
         </TouchableWithoutFeedback>
         );
 
@@ -47,12 +53,12 @@ function OutfitForm({ navigation }) {
 
     }
 
-    const placeholder = {
+    // const placeholder = {
 
-    label: 'What are you going to do today?',
-    value: null
+    // label: 'What are you going to do today?',
+    // value: null
 
-    }
+    // }
     
 
     return (
@@ -91,6 +97,7 @@ function OutfitForm({ navigation }) {
             style={pickerSelectStyles}         
             />
 
+
           <RNPickerSelect
             onValueChange={(value) => setPickerInput2(value)}
             items={[
@@ -117,16 +124,17 @@ function OutfitForm({ navigation }) {
 
         <View style={styles.done_button}>
             <TouchableOpacity 
-            onPress={checkInput}>
-            <Text style={styles.done_button}>Done</Text>
+                onPress={checkInput}>
+                    <Text style={styles.done_button}>Done</Text>
             </TouchableOpacity>
             <TouchableOpacity 
-            onPress={() => {navigation.navigate('Image Importing')}}>
-            <Text style={styles.done_button}>Skip for develop</Text>
+                onPress={() => {navigation.navigate('Image Importing')}}>
+                    <Text style={styles.done_button}>Skip for develop</Text>
             </TouchableOpacity>
-            </View>
+
+        </View>
            
-        </View> 
+    </View> 
 
         </ScrollView>
        
@@ -180,6 +188,7 @@ const styles = StyleSheet.create({
         marginBottom: 20
       
       },
+      
       done_button: {
 
         paddingTop: 10,
@@ -187,7 +196,6 @@ const styles = StyleSheet.create({
         color: "salmon",
         textAlign: "center"
 
-        
 
       }
 

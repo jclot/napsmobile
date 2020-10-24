@@ -15,6 +15,7 @@ const Stack = createStackNavigator();
 function HomeStackScreen() {
   return (
     <Stack.Navigator>
+
       <Stack.Screen 
       name="Home" 
       component={HomeScreen} 
@@ -27,20 +28,11 @@ function HomeStackScreen() {
       
       }}
       />
+
     </Stack.Navigator>
   );
 }
 
 
-const styles = StyleSheet.create({
-
-  Logo: {
-
-    
-
-  }
-  
-
-})
 
 export default HomeStackScreen;

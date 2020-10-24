@@ -34,6 +34,8 @@ function InstructionsStackScreen() {
       
       }}
       />
+
+
       <Stack.Screen 
       name="Login" 
       component={LoginScreen} 
@@ -47,6 +49,8 @@ function InstructionsStackScreen() {
       
       }}
       />
+
+
       <Stack.Screen 
       name="Register" 
       component={RegisterScreen} 
@@ -60,6 +64,8 @@ function InstructionsStackScreen() {
       
       }}
       />
+
+
       <Stack.Screen 
       name="Intro" 
       component={IntroSlider} 
@@ -74,6 +80,8 @@ function InstructionsStackScreen() {
         
       }}
       />
+
+      
       <Stack.Screen 
       name="ForgotPassword" 
       component={ForgotPasswordScreen} 

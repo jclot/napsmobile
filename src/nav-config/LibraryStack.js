@@ -17,6 +17,7 @@ const Stack = createStackNavigator();
 function LibraryStackScreen() {
   return (
     <Stack.Navigator>
+    
       <Stack.Screen 
       name="Library" 
       component={LibraryScreen} 
@@ -27,6 +28,8 @@ function LibraryStackScreen() {
         headerBackTitleVisible: false,
       }}
       />
+
+
       <Stack.Screen 
       name="Edit" 
       component={EditPhoto} 
@@ -37,6 +40,8 @@ function LibraryStackScreen() {
         headerBackTitleVisible: false,
       }}
       />
+
+
     </Stack.Navigator>
   );
 }

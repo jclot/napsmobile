@@ -34,27 +34,35 @@ scrollEnabled={false}>
         <Image 
           source={require('../assets/Nwnw.png')}
         />
-      </Text>
-      <View style={styles.hr}></View>
+        </Text>
+        <View style={styles.hr}></View>
     </View>
+
     <Text style={styles.text_p}>
       Look at yourself with the best clothing trends.
     </Text>
    
     <View style={styles.button_back}>
     
+    {/*redirect to login */}
+
     <TouchableOpacity
           style={styles.loginScreenButton}
           onPress={() => navigation.navigate('Login')}
           underlayColor='#fff'>
           <Text style={styles.loginText}>Login</Text>
     </TouchableOpacity>
+
+    {/* Redirect to the intro and then register */}
+
     <TouchableOpacity
           style={styles.loginScreenButton}
           onPress={() => navigation.navigate('Intro')}
           underlayColor='#fff'>
           <Text style={styles.loginText}>Sign Up</Text>
     </TouchableOpacity>
+
+
     {/* <Button 
       onPress={() => navigation.navigate('Home')}
       color="white"
@@ -62,12 +70,14 @@ scrollEnabled={false}>
     /> */}
     
     </View>
+
+
     <View style={styles.text_back_ens}>
       <Text style={styles.text_ens}>    
-      "You can get what you want if you dress for it."
-      {"\n"}
-      {"\n"}
-      -Edith Head
+        "You can get what you want if you dress for it."
+        {"\n"}
+        {"\n"}
+        -Edith Head
       </Text>
     </View>
     
@@ -153,6 +163,7 @@ const styles = StyleSheet.create({
     borderWidth: 2,
     borderColor: '#fff'
   },
+
   loginText:{
       color:'#fff',
       textAlign:'center',

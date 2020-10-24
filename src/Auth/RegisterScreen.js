@@ -47,19 +47,19 @@ export default class RegisterScreen extends Component {
          
       return (
         
-        <ImageBackground source={require('../assets/LnScreen.jpg')} style={styles.image} fadeDuration={10000}>
-<KeyboardAvoidingView 
-        behavior={Platform.OS === "ios" ? "padding" : "height"}
-        style={styles.KeyboardAvoidingView}
-      >
+    <ImageBackground source={require('../assets/LnScreen.jpg')} style={styles.image} fadeDuration={10000}>
+    <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : "height"} style={styles.KeyboardAvoidingView}>
     <ScrollView style={styles.container} keyboardShouldPersistTaps='handled'>
-        <View style={styles.container}>  
-        <View style={styles.title_back}>
+    <View style={styles.container}>  
+     
+      <View style={styles.title_back}>
+
         <Text style={styles.text_title}>
-        Sign Up
-      </Text>
-      <View View style={styles.hr}></View>
-        </View> 
+          Sign Up
+        </Text>
+          <View View style={styles.hr}></View>
+
+      </View> 
 
           <TextInput
             style={styles.inputStyle}
@@ -68,7 +68,9 @@ export default class RegisterScreen extends Component {
             onChangeText={(val) => this.updateInputVal(val, 'displayName')}
             placeholderTextColor="white"
             autoCorrect={true}
-          />      
+          /> 
+
+
           <TextInput
             style={styles.inputStyle}
             placeholder="Email"
@@ -78,6 +80,8 @@ export default class RegisterScreen extends Component {
             autoCorrect={true}
             keyboardType='email-address'
           />
+
+
           <TextInput
             style={styles.inputStyle}
             placeholder="Password"
@@ -88,7 +92,10 @@ export default class RegisterScreen extends Component {
             placeholderTextColor="white"
             autoCorrect={true}
             keyboardType='visible-password'
-          />   
+          /> 
+
+          {/* Register button, redirect to home */}
+
           <Button
             color="white"
             title="Sign Up"
@@ -111,6 +118,7 @@ export default class RegisterScreen extends Component {
   }
   
   const styles = StyleSheet.create({
+
     container: {
       flex: 1,
       display: "flex",
@@ -181,7 +189,8 @@ export default class RegisterScreen extends Component {
       
       },
 
-      KeyboardAvoidingView: {
-        flex: 1
+    KeyboardAvoidingView: {
+      flex: 1
       }
+
   });

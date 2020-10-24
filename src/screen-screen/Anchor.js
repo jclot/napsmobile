@@ -7,6 +7,9 @@ const handlePress = (href) => {
   }
   
   const Anchor = (props) => (
+
+    // redirect to website
+
     <Text {...props} style={{color: '#1559b7'}} onPress={() => handlePress(props.href)}>
       {props.children}
     </Text>

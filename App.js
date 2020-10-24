@@ -7,10 +7,10 @@ export default function App({ navigation }) {
   
   
   return (
-    <>
-    {/* <Weather /> */}
-   <Route />
-   </>
+  <>
+      {/* <Weather /> */}
+      <Route />
+  </>
 
   );
 }

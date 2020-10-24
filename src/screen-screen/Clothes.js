@@ -7,10 +7,9 @@ function MyClothes({ navigation }) {
     return (
 
         <View>
-        <Text>
-            Hi
-        </Text>
-        
+            <Text>
+                Hi
+            </Text>
         </View>
 
 

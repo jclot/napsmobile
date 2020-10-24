@@ -25,8 +25,9 @@ function ForgotPasswordScreen() {
 
     return (
 
-        <ImageBackground source={require('../assets/LnScreen.jpg')} style={styles.image} fadeDuration={10000}>
-    <ScrollView style={styles.container} scrollEnabled={false}>
+      <ImageBackground source={require('../assets/LnScreen.jpg')} style={styles.image} fadeDuration={10000}>
+    
+          <ScrollView style={styles.container} scrollEnabled={false}>
     
         <View style={styles.container}>
         {/* <TextInput
@@ -37,12 +38,15 @@ function ForgotPasswordScreen() {
             placeholderTextColor="white"
             autoCorrect={true}
           />       */}
-          <View style={styles.title_back}>
-        <Text style={styles.text_title}>
-        Forgot Password
-      </Text>
-      <View View style={styles.hr}></View>
+
+        <View style={styles.title_back}>
+              <Text style={styles.text_title}>
+                Forgot Password
+              </Text>
+            <View View style={styles.hr}></View>
         </View> 
+
+
           <TextInput
             style={styles.inputStyle}
             placeholder="Email"
@@ -52,11 +56,15 @@ function ForgotPasswordScreen() {
             autoCorrect={true}
             keyboardType='email-address'
           />
+
+          {/* forgot pass button and send email to the user */}
+
           <Button
             color="white"
             title="Send Email"
             onPress={() => forgotPass(email)}
           /> 
+
           {/* <TextInput
             style={styles.inputStyle}
             placeholder="Password"
@@ -68,10 +76,12 @@ function ForgotPasswordScreen() {
             autoCorrect={true}
             keyboardType='visible-password'
           />  */}
+          
         </View>
 
 
-    </ScrollView>
+        </ScrollView>
+
     </ImageBackground>    
     );
 
@@ -122,6 +132,7 @@ const styles = StyleSheet.create({
         textAlign: "center"
     
         },
+
         hr: {
     
         borderBottomColor: 'white',

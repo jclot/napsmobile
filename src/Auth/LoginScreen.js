@@ -47,18 +47,26 @@ export default class LoginScreen extends Component {
           
       return (
 
-        <ImageBackground source={require('../assets/LnScreen.jpg')} style={styles.image} fadeDuration={10000}>
+    <ImageBackground source={require('../assets/LnScreen.jpg')} style={styles.image} fadeDuration={10000}>
+    
     <KeyboardAvoidingView
     behavior={Platform.OS === "ios" ? "padding" : "height" }
     style={styles.KeyboardAvoidingView}>
+    
+    
     <ScrollView style={styles.container} scrollEnabled={false} keyboardShouldPersistTaps='handled'>
-        <View style={styles.container}> 
-        <View style={styles.title_back}>
+    <View style={styles.container}> 
+
+      <View style={styles.title_back}>
+
         <Text style={styles.text_title}>
-        Log In
-      </Text>
-      <View View style={styles.hr}></View>
-        </View> 
+          Log In
+        </Text>
+          <View View style={styles.hr}></View>
+
+      </View> 
+
+
           <TextInput
             style={styles.inputStyle}
             placeholder="Email"
@@ -68,6 +76,8 @@ export default class LoginScreen extends Component {
             autoCorrect={true}
             keyboardType='email-address'
           />
+
+
           <TextInput
             style={styles.inputStyle}
             placeholder="Password"
@@ -78,30 +88,38 @@ export default class LoginScreen extends Component {
             placeholderTextColor="white"
             autoCorrect={true}
           />   
+
+          {/* Log In button, redirect to Home */}
+
           <Button
             color="white"
             title="Log In"
             onPress={() => this.userLogin()}
-          />   
+          />  
+
+
           <Text 
             style={styles.loginText}
             onPress={() => this.props.navigation.navigate('Register')}>
             Don't have account? Click here to Sign Up
-          </Text>   
+          </Text>  
+
           <Text 
             style={styles.loginTextForgot}
             onPress={() => this.props.navigation.navigate('ForgotPassword')}>
             Forgot your password?
-          </Text>                         
-        </View>
-        </ScrollView>
-        </KeyboardAvoidingView>
-        </ImageBackground>
+          </Text> 
+
+    </View>
+    </ScrollView>
+    </KeyboardAvoidingView>
+    </ImageBackground>
       );
     }
   }
   
   const styles = StyleSheet.create({
+
     container: {
       flex: 1,
       display: "flex",
@@ -167,6 +185,7 @@ export default class LoginScreen extends Component {
     textAlign: "center"
 
     },
+
     hr: {
 
     borderBottomColor: 'white',
@@ -177,9 +196,10 @@ export default class LoginScreen extends Component {
     alignSelf: 'center',
     marginBottom: 20
       
-      },
+    },
 
-      KeyboardAvoidingView: {
-        flex: 1
-      }
+    KeyboardAvoidingView: {
+      flex: 1
+    }
+
   });

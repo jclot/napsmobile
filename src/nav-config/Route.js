@@ -59,6 +59,7 @@ function Route() {
             return <Ionicons name={iconName} size={size} color={color} />;
           },
         })}
+
         tabBarOptions={{
           activeTintColor: 'salmon',
           inactiveTintColor: 'gray',
@@ -74,11 +75,18 @@ function Route() {
       >
     
         <Tab.Screen name="InstructionsScreen" component={InstructionsStackScreen} options={({ route }) => ({tabBarButton: () => null, tabBarVisible: false }) }/>
+        
         <Tab.Screen name="Home" component={HomeStackScreen} />
+
         <Tab.Screen name="Camera" component={CameraScreen} />
+
         <Tab.Screen name="Library" component={LibraryStackScreen} />
-        <Tab.Screen name="Outfit Day" component={OutfitStackScreen} />
+
+        {/* <Tab.Screen name="Outfit Day" component={OutfitStackScreen} /> */}
+
         <Tab.Screen name="Settings" component={SettingsStackScreen} />
+
+
       </Tab.Navigator>
        <StatusBar barStyle="dark-content" backgroundColor="#ecf0f1" />
     </NavigationContainer>

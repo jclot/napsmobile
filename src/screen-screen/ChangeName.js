@@ -53,12 +53,13 @@ return (
      placeholder={'Enter the new name'}
      />
 
+     {/* change the username of the user button */}
 
-        <View style={styles.done_button}>
-         <TouchableOpacity onPress={() => userChangeName(value)}>
-         <Text style={styles.done_button}>Done</Text>
-         </TouchableOpacity>
-         </View>
+    <View style={styles.done_button}>
+    <TouchableOpacity onPress={() => userChangeName(value)}>
+       <Text style={styles.done_button}>Done</Text>
+    </TouchableOpacity>
+    </View>
         
      </View> 
 
@@ -85,7 +86,7 @@ const styles = StyleSheet.create({
 
     text_input_back: {
 
-        paddingTop: 100
+        paddingTop: 250
 
     },
 
@@ -114,16 +115,13 @@ const styles = StyleSheet.create({
         marginBottom: 20
       
       },
-      done_button: {
 
-        paddingTop: 10,
-        fontSize: 18,
-        color: "salmon",
-        textAlign: "center"
-
-        
-
-      }
+    done_button: {
+      paddingTop: 10,
+      fontSize: 18,
+      color: "salmon",
+      textAlign: "center"  
+    }
 
 
 
