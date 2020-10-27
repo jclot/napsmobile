@@ -13,7 +13,8 @@
       "**/*"
     ],
     "ios": {
-      "bundleIdentifier": "com.itzjuli.napsmobile"
+      "bundleIdentifier": "com.itzjuli.napsmobile",
+      "userInterfaceStyle": "automatic"
     }
   }
 }
