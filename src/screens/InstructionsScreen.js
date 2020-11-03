@@ -6,8 +6,6 @@ import firebase from 'firebase'
 function InstructionsScreen({ navigation }) {
 
 
-
-  useEffect(() => {
     firebase.auth().onAuthStateChanged((user) => {
       if(user) {
         return navigation.navigate('Home');
@@ -16,7 +14,6 @@ function InstructionsScreen({ navigation }) {
       }
     });
 
-  }, [])
 
 
   return (

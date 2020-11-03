@@ -109,7 +109,7 @@ const styles = StyleSheet.create({
     color: '#CECECE',
     fontSize: 13,
     textAlign: 'center',
-    marginTop: 350,
+    marginTop: 420,
     paddingBottom: 25
 },
   button_camera: {

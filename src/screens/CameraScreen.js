@@ -116,7 +116,7 @@ if (hasPermission === false) {
           style={{
                
               marginRight: 10,
-              marginBottom: 450,
+              marginBottom: 500,
               alignSelf: 'flex-end'
             }}>
             
@@ -204,7 +204,7 @@ if (hasPermission === false) {
                display: 'flex',
                justifyContent: 'center',
                alignItems: 'center',
-               marginBottom: 100,
+               marginBottom: 130,
                color: 'salmon'}}
             >
               <View style={{

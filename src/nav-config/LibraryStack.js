@@ -26,6 +26,13 @@ function LibraryStackScreen() {
         headerTitle: 'Library',
         cardStyleInterpolator: CardStyleInterpolators.forVerticalIOS,
         headerBackTitleVisible: false,
+        headerShown: true,
+        headerTransparent: true,
+        headerTitleStyle: {
+
+        fontSize: 20
+
+        },
       }}
       />
 
@@ -38,6 +45,8 @@ function LibraryStackScreen() {
         headerTitle: 'Edit',
         cardStyleInterpolator: CardStyleInterpolators.forVerticalIOS,
         headerBackTitleVisible: false,
+        headerShown: true,
+        headerTransparent: true
       }}
       />
 

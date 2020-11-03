@@ -198,7 +198,7 @@ const styles = StyleSheet.create({
 
 card_back: {
 
-  paddingTop: 20,
+  paddingTop: 120,
 },
   
 card: {

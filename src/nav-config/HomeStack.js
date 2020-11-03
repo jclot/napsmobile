@@ -20,12 +20,17 @@ function HomeStackScreen() {
       name="Home" 
       component={HomeScreen} 
       options={{
-
         headerTintColor: 'salmon',
         headerTitle: 'Home',
         cardStyleInterpolator: CardStyleInterpolators.forVerticalIOS,
         headerBackTitleVisible: false,
-      
+        headerShown: true,
+        headerTransparent: true,
+        headerTitleStyle: {
+
+          fontSize: 20
+
+        },
       }}
       />
 

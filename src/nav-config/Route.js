@@ -3,6 +3,7 @@ import { StatusBar } from 'react-native';
 
 import { NavigationContainer, DarkTheme  } from '@react-navigation/native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs';
 
 
 import CameraScreen from '../screens/CameraScreen.js';
@@ -13,6 +14,7 @@ import OutfitStackScreen from './OutfitStack.js';
 import InstructionsStackScreen from './InstructionsStack.js'
 
 import Ionicons from '../../node_modules/@expo/vector-icons/Ionicons.js';
+import AntDesign from '../../node_modules/@expo/vector-icons/AntDesign.js';
 
 
 
@@ -25,29 +27,30 @@ function Route() {
 
   return (
 
-    <NavigationContainer >
+    <NavigationContainer>
     
       <Tab.Navigator
+        
         screenOptions={({ route }) => ({
           tabBarIcon: ({ focused, color, size }) => {
             let iconName;
 
             if (route.name === 'Home') {
               iconName = focused
-                ? 'ios-information-circle'
-                : 'ios-information-circle-outline';
+                ? 'home'
+                : 'home';
             } else if (route.name === 'Settings') {
               iconName = focused 
-                ? 'ios-list-box' 
-                : 'ios-list';
+                ? 'setting' 
+                : 'setting';
             } else if (route.name === 'Camera') {
               iconName = focused 
-                ? 'ios-camera' 
-                : 'ios-camera';
+                ? 'camerao' 
+                : 'camerao';
             } else if (route.name === 'Library') {
               iconName = focused 
-                ? 'ios-albums' 
-                : 'ios-albums';
+                ? 'picture' 
+                : 'picture';
             } else if (route.name === 'Outfit Day') {
               iconName = focused
               ? 'ios-today'
@@ -56,19 +59,29 @@ function Route() {
             } 
       
             // You can return any component that you like here!
-            return <Ionicons name={iconName} size={size} color={color} />;
+            return <AntDesign name={iconName} size={28} color={color} />;
           },
         })}
 
         tabBarOptions={{
           activeTintColor: 'salmon',
           inactiveTintColor: 'gray',
-          tabStyle: {
-            paddingBottom: 5
-            
+          showLabel: false,
+          labelStyle: {
+
+            fontSize: 12,
+            fontFamily: 'Arial',
+
           },
-          
-          
+          style: {
+
+          backgroundColor:'transparent',
+          borderTopWidth: 0,
+          position: 'absolute',
+          elevation: 0,
+          marginBottom: 7,
+
+          }
           
           
         }}

@@ -26,6 +26,8 @@ function OutfitStackScreen() {
         headerTitle: 'Outfit Day',
         cardStyleInterpolator:  CardStyleInterpolators.forVerticalIOS,
         headerBackTitleVisible: false,
+        headerShown: true,
+        headerTransparent: true
       
       }}
       />
@@ -41,6 +43,7 @@ function OutfitStackScreen() {
         headerShown: false,
         cardStyleInterpolator: CardStyleInterpolators.forVerticalIOS,
         headerBackTitleVisible: false,
+        
       
       }}
       />
