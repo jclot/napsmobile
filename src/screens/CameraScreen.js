@@ -108,16 +108,20 @@ if (hasPermission === false) {
 
           }}>
 
+          <View style={{backgroundColor: 'black', justifyContent: 'flex-end', marginTop: 800, borderTopEndRadius: 20, borderTopStartRadius: 20}}>
+
           {/* Toggle the flash button */}
 
+          
           <TouchableOpacity 
           onPress={() => _toggleFlash()} 
           // onPressIn={_makeVibrate} 
           style={{
                
-              marginRight: 10,
-              marginBottom: 500,
-              alignSelf: 'flex-end'
+              marginLeft: 80,
+              marginBottom: 10,
+              alignSelf: 'center'
+             
             }}>
             
             <Ionicons 
@@ -218,7 +222,8 @@ if (hasPermission === false) {
             </View>
           </TouchableOpacity>
         </View>
-      </Camera>
-    </View>
+       </View>
+     </Camera>
+   </View>
   );
-}
+} 
