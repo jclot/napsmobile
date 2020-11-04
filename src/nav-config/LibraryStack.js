@@ -1,5 +1,7 @@
 import * as React from 'react';
-
+import { TouchableOpacity, StyleSheet, View } from 'react-native'
+import Ionicons from '../../node_modules/@expo/vector-icons/Ionicons.js';
+import AntDesign from '../../node_modules/@expo/vector-icons/AntDesign.js';
 import { createStackNavigator, CardStyleInterpolators } from '@react-navigation/stack';
 
 import LibraryScreen from '../screens/LibraryScreen';
@@ -30,9 +32,27 @@ function LibraryStackScreen() {
         headerTransparent: true,
         headerTitleStyle: {
 
-        fontSize: 20
+        fontSize: 24
 
         },
+        headerRight: ()  => (
+
+          <TouchableOpacity>
+          <View style={styles.search_icon}>
+          <AntDesign name="search1" size={24} color="salmon" />
+          </View>
+          </TouchableOpacity>
+        ),
+
+        headerLeft: () => (
+
+          <TouchableOpacity onPress={() => navigation.navigate('Settings', { screen: 'UserProfile' })}>
+          <View style={styles.profile_icon}>
+          <AntDesign name="infocirlceo" size={24} color="salmon" />
+          </View>
+          </TouchableOpacity>
+
+        )
       }}
       />
 
@@ -54,5 +74,22 @@ function LibraryStackScreen() {
     </Stack.Navigator>
   );
 }
+
+const styles = StyleSheet.create({
+
+  search_icon: {
+
+    marginRight: 20
+
+  },
+
+  profile_icon: {
+
+    marginLeft: 20
+
+  }
+
+
+})
 
 export default LibraryStackScreen;

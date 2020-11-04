@@ -1,5 +1,9 @@
 import * as React from 'react';
 import { createStackNavigator, CardStyleInterpolators } from '@react-navigation/stack';
+import { TouchableOpacity, StyleSheet, View } from 'react-native'
+import Ionicons from '../../node_modules/@expo/vector-icons/Ionicons.js';
+import AntDesign from '../../node_modules/@expo/vector-icons/AntDesign.js';
+
 
 import SettingsScreen from '../screens/SettingsScreen.js';
 import Terms from '../screen-screen/TermsContent.js';
@@ -38,10 +42,19 @@ function SettingsStackScreen() {
         headerShown: true,
         headerTransparent: true,
         headerTitleStyle: {
+        
+        fontSize: 24
+        },
+        headerRight: () => (
 
-fontSize: 20
+          <TouchableOpacity>
+          <View style={styles.search_icon}>
+          <AntDesign name="search1" size={24} color="salmon" />
+          </View>
+          </TouchableOpacity>
 
-},
+        )
+
         
       
       }}
@@ -129,7 +142,6 @@ fontSize: 20
         headerTitle: 'My account',
         cardStyleInterpolator: CardStyleInterpolators.forScaleFromCenterAndroid, 
         headerBackTitleVisible: false,
-
       
       }}
       />
@@ -172,5 +184,15 @@ fontSize: 20
     </Stack.Navigator>
   );
 }
+
+const styles = StyleSheet.create({
+
+  search_icon: {
+
+    marginRight: 20
+
+  },
+
+})
 
 export default SettingsStackScreen;
