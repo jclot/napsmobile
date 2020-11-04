@@ -235,7 +235,7 @@ card_title: {
 
   textAlign: 'center',
   color: 'black',
-  fontSize: 17,
+  fontSize: 15,
   fontWeight: 'bold',
   
 
@@ -256,7 +256,7 @@ hr: {
   borderBottomWidth: 2,
   borderRadius: 10,
   paddingTop: 10,
-  width: 150,
+  width: 130,
 
 },
 arrow_forward: {
