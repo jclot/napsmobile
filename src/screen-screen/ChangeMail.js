@@ -7,7 +7,7 @@ function ChangeMail() {
 
     const user = firebase.auth().currentUser;
 
-    const [value, setValue] = React.useState('')
+    const [value, setValue] = React.useState(' ')
 
     const updateMail = () => {
 
@@ -49,8 +49,9 @@ return (
      style={styles.text_input}
      onChangeText={setValue}
      value={value}
-     placeholder={'Enter the new mail'}
      keyboardType='email-address'
+     placeholder="Enter your new E-mail"
+     placeholderTextColor="gray"
      />
 
      {/* change the user mail button */}

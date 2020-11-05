@@ -46,7 +46,7 @@ function HomeStackScreen({ navigation }) {
 
           <TouchableOpacity onPress={() => navigation.navigate('Settings')}>
           <View style={styles.profile_icon}>
-            <AntDesign name="user" size={24} color="salmon" />
+            <AntDesign name="setting" size={24} color="salmon" />
           </View>
           </TouchableOpacity>
 

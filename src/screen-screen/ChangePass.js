@@ -48,8 +48,9 @@ return (
      style={styles.text_input}
      onChangeText={setValue}
      value={value}
-     placeholder={'Enter the new password'}
      secureTextEntry={true}
+     placeholder="Enter your new password"
+     placeholderTextColor="gray"
      />
 
      {/* Change password of the user button */}

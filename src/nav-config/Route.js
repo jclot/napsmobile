@@ -1,10 +1,10 @@
-import React, {useState,useEffect} from 'react';
+import React from 'react';
 import { StatusBar } from 'react-native';
 
-import { NavigationContainer, DarkTheme  } from '@react-navigation/native';
+import { NavigationContainer, DefaultTheme, DarkTheme  } from '@react-navigation/native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs';
-
+import { AppearanceProvider, useColorScheme } from 'react-native-appearance';
 
 import CameraScreen from '../screens/CameraScreen.js';
 import HomeStackScreen from './HomeStack.js';
@@ -21,13 +21,30 @@ import AntDesign from '../../node_modules/@expo/vector-icons/AntDesign.js';
 const Tab = createBottomTabNavigator();
 
 
-
 function Route() {
   
+  // const scheme = useColorScheme();
+
+  // const MyDarkTheme = {
+
+  //   dark: true,
+  //   colors: {
+
+  //     primary: "#9933FF",
+  //     background: "#000023",
+  //     card: "#000028",
+  //     text: "#ffffff",
+  //     border: "#000028"
+
+  //   }
+
+  // }
 
   return (
 
-    <NavigationContainer>
+  <AppearanceProvider>
+  {/* theme={scheme === "dark" ? MyDarkTheme : DefaultTheme} */}
+    <NavigationContainer >
     
       <Tab.Navigator
         
@@ -103,6 +120,7 @@ function Route() {
       </Tab.Navigator>
        <StatusBar barStyle="dark-content" backgroundColor="#ecf0f1" />
     </NavigationContainer>
+    </AppearanceProvider>
   
     
   

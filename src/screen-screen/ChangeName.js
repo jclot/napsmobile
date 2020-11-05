@@ -50,7 +50,9 @@ return (
      style={styles.text_input}
      onChangeText={setValue}
      value={value}
-     placeholder={'Enter the new name'}
+     placeholder="Enter your new username"
+     placeholderTextColor="gray"
+     
      />
 
      {/* change the username of the user button */}

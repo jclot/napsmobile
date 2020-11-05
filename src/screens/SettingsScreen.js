@@ -112,10 +112,10 @@ function SettingScreen({ navigation }) {
 {/* App Settings */}
 
 
-  <View style={styles.separator}></View>
+  {/* <View style={styles.separator}></View> */}
 
 
-  <Text style={styles.card_title}>App Settings</Text>
+  {/* <Text style={styles.card_title}>App Settings</Text>
     <View style={{ alignSelf: 'center'}}>
     <View style={styles.hr}></View>
   </View>
@@ -137,7 +137,7 @@ function SettingScreen({ navigation }) {
       />
       
       </View>
-      </View>
+      </View> */}
 
 
     <View style={styles.separator}></View>

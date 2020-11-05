@@ -2470,6 +2470,11 @@
     opencollective-postinstall "^2.0.1"
     superstruct "^0.6.2"
 
+"@react-native-firebase/firestore@^7.9.1":
+  version "7.9.1"
+  resolved "https://registry.yarnpkg.com/@react-native-firebase/firestore/-/firestore-7.9.1.tgz#8b2013d77b4272b2bd9542f72ce7376d5e7f55c8"
+  integrity sha512-uibVaDa8v7fX5Jw59+FPt9auXrB96LGu3csfS5ybMtq52gkRWDvHbK8OMNLDwoyh8klACzioe+3O+WXY5z7m3Q==
+
 "@react-native-firebase/ml-vision@^7.4.11":
   version "7.4.11"
   resolved "https://registry.yarnpkg.com/@react-native-firebase/ml-vision/-/ml-vision-7.4.11.tgz#fc69c9636fc0f5b6ad3514a286b9151681b13754"
@@ -2494,6 +2499,18 @@
     query-string "^6.13.6"
     react-is "^16.13.0"
     use-subscription "^1.5.0"
+
+"@react-navigation/material-bottom-tabs@^5.3.2":
+  version "5.3.6"
+  resolved "https://registry.yarnpkg.com/@react-navigation/material-bottom-tabs/-/material-bottom-tabs-5.3.6.tgz#39a449d0d17ab7a582d4f90ff5b7b6944b7f140f"
+  integrity sha512-LqdcS9EQwKdra5QrXm/axtbug84a2a5UzYCHayZo4DIKZkgYVwxQw8AtKw8Zq/ZeNCzkl95QLwB5mGnMoC8SJA==
+
+"@react-navigation/material-top-tabs@^5.3.4":
+  version "5.3.6"
+  resolved "https://registry.yarnpkg.com/@react-navigation/material-top-tabs/-/material-top-tabs-5.3.6.tgz#d13b1b6d999d7d0fc6ecac936f217bb1b2f51078"
+  integrity sha512-LYsH/jZsaIausnF+l6Cnl0YlHNcWwkdncxjiIcdndrd0BbBuTj84najzELrISyGPLbB0nr/e5HhDI5NjoecdYw==
+  dependencies:
+    color "^3.1.3"
 
 "@react-navigation/native@^5.8.0":
   version "5.8.0"
@@ -10367,6 +10384,11 @@ react-native-swipe-up-down@^1.0.7:
   version "1.0.7"
   resolved "https://registry.npmjs.org/react-native-swipe-up-down/-/react-native-swipe-up-down-1.0.7.tgz"
   integrity sha512-8j3mo+ukZBLRfQNz5N/TXLG7hTKTT8fg/2HkWWJ9umRzPz2kDthxzIkntp9QRPVh7h/sRymkhZdtLY3axdO2Zw==
+
+react-native-tab-view@^2.15.2:
+  version "2.15.2"
+  resolved "https://registry.yarnpkg.com/react-native-tab-view/-/react-native-tab-view-2.15.2.tgz#4bc7832d33a119306614efee667509672a7ee64e"
+  integrity sha512-2hxLkBnZtEKFDyfvNO5EUywhy3f/EiLOBO8SWqKj4BMBTO0QwnybaPE5MVF00Fhz+VA4+h/iI40Dkrrtq70dGg==
 
 react-native-unimodules@~0.11.0:
   version "0.11.0"

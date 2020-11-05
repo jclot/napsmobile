@@ -2,9 +2,11 @@ import React, { Component } from 'react';
 import { StyleSheet, Text, View, TextInput, Button, Alert,  ImageBackground, ScrollView, KeyboardAvoidingView } from 'react-native';
 import firebase from './firebase.js';
 
+
 export default class LoginScreen extends Component {
 
   
+
     constructor() {
       super();
       this.state = { 

@@ -112,15 +112,17 @@ if (hasPermission === false) {
 
           {/* Toggle the flash button */}
 
+          <View style={{backgroundColor: 'rgba(32, 32, 32, 0.45)', alignSelf: 'center', marginLeft: 100, borderRadius: 10, paddingBottom: 10, paddingTop: 10, paddingRight: 5, paddingLeft: 5}}>
           
           <TouchableOpacity 
           onPress={() => _toggleFlash()} 
           // onPressIn={_makeVibrate} 
           style={{
                
-              marginLeft: 80,
-              marginBottom: 10,
-              alignSelf: 'center'
+              
+              marginBottom: 20,
+              alignSelf: 'flex-end',
+              marginRight: 7
              
             }}>
             
@@ -130,7 +132,7 @@ if (hasPermission === false) {
               ? "ios-flash"
               : "ios-flash-off"
             } 
-            size={45} 
+            size={40} 
             color="salmon" 
 
             />
@@ -144,7 +146,9 @@ if (hasPermission === false) {
             style={{
               
               alignSelf: 'flex-end',
-              marginRight: 150
+              marginRight: 3
+              
+              
 
             }}
             onPress={() => {
@@ -158,7 +162,7 @@ if (hasPermission === false) {
             
             <Ionicons 
             name="ios-reverse-camera" 
-            size={45} 
+            size={40} 
             color="salmon" />
 
           </TouchableOpacity>
@@ -170,8 +174,7 @@ if (hasPermission === false) {
               
               
               alignSelf: 'flex-end',
-              marginRight: 148,
-              marginTop: 10
+              marginTop: 20
               
 
             }}
@@ -184,10 +187,11 @@ if (hasPermission === false) {
               ? "ios-eye"
               : "ios-eye-off"
             } 
-             size={45} 
+             size={40} 
              color="salmon" />
 
           </TouchableOpacity>
+          </View>
 
           {/* take picture button */}
 
@@ -197,7 +201,7 @@ if (hasPermission === false) {
               console.log('photo', photo);
               
             } 
-          }} onPressIn={() => _saveToLibrary()}>
+          }}>
           
             <View style={{ 
                borderWidth: 2.5,
@@ -208,7 +212,7 @@ if (hasPermission === false) {
                display: 'flex',
                justifyContent: 'center',
                alignItems: 'center',
-               marginBottom: 130,
+               marginBottom: 150,
                color: 'salmon'}}
             >
               <View style={{

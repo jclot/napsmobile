@@ -4,7 +4,6 @@ import firebase from 'firebase'
 import Avatar from 'react-native-interactive-avatar'
 import Ionicons from '../../node_modules/@expo/vector-icons/Ionicons.js';
 
-
 import * as ImagePicker from 'expo-image-picker';
 
 
@@ -16,6 +15,7 @@ function UserProfile({ navigation }) {
   // const [value, setValue] = useState('')
 
   const user = firebase.auth().currentUser;
+
 
   
 
@@ -88,7 +88,7 @@ function UserProfile({ navigation }) {
     <ScrollView style={{flex: 1}} scrollEnabled={false}>
 
     
-        <View>
+        <View style={{alignSelf: 'center'}}>
          {selectedImage == null 
          ? ( <TouchableOpacity onPress={openImagePickerAsync}><Image  source={require('../assets/ImageProfile.jpg')} style={{width: 100, height: 100, borderRadius: 400/ 2, alignSelf: 'center', marginBottom: 10, marginTop: 30}} /></TouchableOpacity>) 
          : (<TouchableOpacity onPress={openImagePickerAsync}><Image  source={{ uri: selectedImage.photoURL }} style={{width: 100, height: 100, borderRadius: 400/ 2, alignSelf: 'center', marginBottom: 10, marginTop: 30}} /></TouchableOpacity>)}
