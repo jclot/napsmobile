@@ -65,8 +65,9 @@ function LibraryStackScreen() {
         headerTitle: 'Edit',
         cardStyleInterpolator: CardStyleInterpolators.forVerticalIOS,
         headerBackTitleVisible: false,
-        headerShown: true,
-        headerTransparent: true
+        headerShown: false,
+        headerTransparent: true,
+        
       }}
       />
 
