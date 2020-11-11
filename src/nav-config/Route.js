@@ -110,7 +110,7 @@ function Route() {
 
         <Tab.Screen name="Camera" component={CameraScreen} />
 
-        <Tab.Screen name="Library" component={LibraryStackScreen} />
+        <Tab.Screen name="Library" component={LibraryStackScreen} options={({ route }) => ({tabBarButton: () => null, tabBarVisible: false }) }/>
 
         {/* <Tab.Screen name="Outfit Day" component={OutfitStackScreen} /> */}
 
