@@ -1,9 +1,11 @@
 import React, { useState, useEffect, } from 'react';
-import { Text, View, TouchableOpacity, Vibration, StatusBar, SafeAreaView } from 'react-native';
+import { Text, View, TouchableOpacity, Vibration, StatusBar, SafeAreaView, ImageBackground, Button } from 'react-native';
 import { Camera } from 'expo-camera';
 import { useIsFocused } from '@react-navigation/native';
 import Ionicons from '../../node_modules/@expo/vector-icons/Ionicons.js';
-import * as MediaLibrary from 'expo-media-library';
+import { reloadAsync } from 'expo-updates';
+
+
 
 export default function CameraScreen({ navigation }) {
 
@@ -13,18 +15,83 @@ export default function CameraScreen({ navigation }) {
   const [type, setType] = useState(Camera.Constants.Type.back);
   const [flash, setFlash] = useState(Camera.Constants.FlashMode.off);
   const [autoFocus, setAutoFocus] = useState(Camera.Constants.AutoFocus.off)
+  const [previewVisible, setPreviewVisible] = useState(false)
+  const [capturedImage, setCapturedImage] = useState(null)
   const isFocused = useIsFocused();
+  let photo;
  
-
   const _focusAwareStatusBar = (props) => {
 
     return isFocused ? <StatusBar {...props} /> : null;
+  }
+
+  const __retakePicture = () => {
+    setCapturedImage(null)
+    setPreviewVisible(false)
+   
+  }
+
+  const __savePicture = () => {
+
+    setCapturedImage(null)
+    setPreviewVisible(false)
+    navigation.navigate('Home');
+
+
   }
 
   const _makeVibrate = () => {
 
     Vibration.vibrate([50]);
 
+  }
+
+  // const _getPhoto = () => {
+
+  //   photo.uri
+
+
+  // }
+
+  const CameraPreview = ({photo}) => {
+    console.log('sdsfds', photo)
+    return (
+      <View
+        style={{
+          backgroundColor: 'transparent',
+          flex: 1,
+          width: '100%',
+          height: '100%'
+        }}
+      >
+      
+      
+        <ImageBackground
+          source={{uri: photo && photo.uri}}
+          style={{
+            flex: 1
+          }}
+        >
+
+        <View style={{position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, justifyContent: 'center', alignItems: 'flex-start', marginBottom: 750, marginLeft: 20, }}>
+        <TouchableOpacity onPress={() => __retakePicture()}>
+        <Text style={{fontSize: 20, color: 'salmon', padding: 5, backgroundColor: 'black'}}>Re-take</Text>
+        </TouchableOpacity>
+        </View>
+        
+        
+        <View style={{position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, justifyContent: 'center', alignItems: 'flex-start', marginBottom: 750, marginLeft: 350}}>
+        <TouchableOpacity onPress={() => __savePicture()}>
+        <Text style={{fontSize: 20, color: 'salmon', backgroundColor: 'black', padding: 5}}>Save</Text>
+        </TouchableOpacity>
+        </View>
+        
+
+        </ImageBackground>
+        
+       
+      </View>
+    )
   }
 
   
@@ -78,11 +145,6 @@ if (hasPermission === false) {
     );
   };
 
-  const _saveToLibrary = () => {
-
-    MediaLibrary.saveToLibraryAsync(cameraRef.uri);
-
-  }
 
 
 
@@ -90,6 +152,9 @@ if (hasPermission === false) {
   
     <View style={{ flex: 1 }}>
       <_focusAwareStatusBar barStyle='light-content' />
+      {previewVisible && capturedImage ? (
+            <CameraPreview photo={capturedImage}  />
+          ) : (
       <Camera 
         flashMode={flash}
         style={{ flex: 1 }} type={type} ref={ref => {
@@ -197,8 +262,12 @@ if (hasPermission === false) {
 
           <TouchableOpacity style={{alignSelf: 'center',}} onPress={async() => {
             if(cameraRef){
-              const photo = await cameraRef.takePictureAsync();
+              photo = await cameraRef.takePictureAsync();
+              // photo = MediaLibrary.saveToLibraryAsync(photo.uri)
               console.log('photo', photo);
+              // navigation.navigate('Library', { screen: 'Edit'});
+              setPreviewVisible(true)
+              setCapturedImage(photo)
               
             } 
           }}>
@@ -228,6 +297,7 @@ if (hasPermission === false) {
         </View>
        </View>
      </Camera>
+        )}
    </View>
   );
 } 
