@@ -3,6 +3,7 @@ import {Text, View, TouchableOpacity, StyleSheet, ScrollView, Image, Platform} f
 import firebase from 'firebase'
 import Avatar from 'react-native-interactive-avatar'
 import Ionicons from '../../node_modules/@expo/vector-icons/Ionicons.js';
+import AsyncStorage from '@react-native-community/async-storage';
 
 import * as ImagePicker from 'expo-image-picker';
 
@@ -15,7 +16,7 @@ function UserProfile({ navigation }) {
   // const [value, setValue] = useState('')
 
   const user = firebase.auth().currentUser;
-
+  let profilePic;
 
   
 
@@ -35,6 +36,7 @@ function UserProfile({ navigation }) {
 
 
   const [selectedImage, setSelectedImage] =  useState(null);
+
 
   const openImagePickerAsync = async () => {
     const permissionResult = await ImagePicker.requestCameraRollPermissionsAsync();
@@ -58,9 +60,16 @@ function UserProfile({ navigation }) {
     }
 
     setSelectedImage({ photoURL: pickerResult.uri });
-    
-    
+    AsyncStorage.setItem("profilePic", JSON.stringify(selectedImage.photoURL))
+
   };
+
+  const saveImageData = async () => {
+
+   const profilePic = await AsyncStorage.getItem("profilePic")
+
+
+  }
 
   // const photoURl = async () => {
 
@@ -85,13 +94,13 @@ function UserProfile({ navigation }) {
 
     return (
 
-    <ScrollView style={{flex: 1}} scrollEnabled={false}>
+    <ScrollView style={{flex: 1, marginTop: 80}} scrollEnabled={false}>
 
     
         <View style={{alignSelf: 'center'}}>
          {selectedImage == null 
          ? ( <TouchableOpacity onPress={openImagePickerAsync}><Image  source={require('../assets/ImageProfile.jpg')} style={{width: 100, height: 100, borderRadius: 400/ 2, alignSelf: 'center', marginBottom: 10, marginTop: 30}} /></TouchableOpacity>) 
-         : (<TouchableOpacity onPress={openImagePickerAsync}><Image  source={{ uri: selectedImage.photoURL }} style={{width: 100, height: 100, borderRadius: 400/ 2, alignSelf: 'center', marginBottom: 10, marginTop: 30}} /></TouchableOpacity>)}
+         : (<TouchableOpacity onPress={openImagePickerAsync}><Image source={{ uri: selectedImage.photoURL }} style={{width: 100, height: 100, borderRadius: 400/ 2, alignSelf: 'center', marginBottom: 10, marginTop: 30}} /></TouchableOpacity>)}
         </View>
 
         {/* <TouchableOpacity onPress={openImagePickerAsync} style={{alignSelf: 'center'}}>
