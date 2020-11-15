@@ -7,7 +7,7 @@ function ChangeMail() {
 
     const user = firebase.auth().currentUser;
 
-    const [value, setValue] = React.useState(' ')
+    const [value, setValue] = React.useState("")
 
     const updateMail = () => {
 
@@ -29,7 +29,7 @@ function ChangeMail() {
 
 return (
     
-    <ScrollView scrollEnabled={false} keyboardShouldPersistTaps='handled'>
+    <ScrollView scrollEnabled={false} keyboardShouldPersistTaps='handled' style={{marginTop: 90}}>
     
     <View style={styles.text_input_back}>
     <Text style={styles.title_outfit_form}>Change Mail</Text>
@@ -118,10 +118,11 @@ const styles = StyleSheet.create({
       },
       done_button: {
 
-        paddingTop: 10,
+        marginTop: 10,
         fontSize: 18,
         color: "salmon",
-        textAlign: "center"
+        textAlign: "center",
+        alignSelf: "center"
 
         
 
