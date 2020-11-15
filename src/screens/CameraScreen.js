@@ -1,9 +1,9 @@
 import React, { useState, useEffect, } from 'react';
-import { Text, View, TouchableOpacity, Vibration, StatusBar, SafeAreaView, ImageBackground, Button } from 'react-native';
+import { Text, View, TouchableOpacity, Vibration, StatusBar, SafeAreaView, ImageBackground, Button, Modal, TouchableHighlight, StyleSheet } from 'react-native';
 import { Camera } from 'expo-camera';
 import { useIsFocused } from '@react-navigation/native';
 import Ionicons from '../../node_modules/@expo/vector-icons/Ionicons.js';
-import { reloadAsync } from 'expo-updates';
+
 
 
 
@@ -11,12 +11,13 @@ export default function CameraScreen({ navigation }) {
 
 
   const [hasPermission, setHasPermission] = useState(null);
-  const [cameraRef, setCameraRef] = useState(null)
+  const [cameraRef, setCameraRef] = useState(null);
   const [type, setType] = useState(Camera.Constants.Type.back);
   const [flash, setFlash] = useState(Camera.Constants.FlashMode.off);
-  const [autoFocus, setAutoFocus] = useState(Camera.Constants.AutoFocus.off)
-  const [previewVisible, setPreviewVisible] = useState(false)
-  const [capturedImage, setCapturedImage] = useState(null)
+  const [autoFocus, setAutoFocus] = useState(Camera.Constants.AutoFocus.off);
+  const [previewVisible, setPreviewVisible] = useState(false);
+  const [capturedImage, setCapturedImage] = useState(null);
+  const [modalVisible, setModalVisible] = useState(false);
   const isFocused = useIsFocused();
   let photo;
  
@@ -40,9 +41,9 @@ export default function CameraScreen({ navigation }) {
 
   }
 
-  const _makeVibrate = () => {
+  const _makeVibrate = (val) => {
 
-    Vibration.vibrate([50]);
+    Vibration.vibrate([val]);
 
   }
 
@@ -56,41 +57,47 @@ export default function CameraScreen({ navigation }) {
   const CameraPreview = ({photo}) => {
     console.log('sdsfds', photo)
     return (
+
+     
       <View
         style={{
-          backgroundColor: 'transparent',
+          backgroundColor: 'black',
           flex: 1,
-          width: '100%',
-          height: '100%'
+         
+          
         }}
       >
+
       
       
         <ImageBackground
           source={{uri: photo && photo.uri}}
           style={{
-            flex: 1
+            flex: 1,
           }}
         >
 
-        <View style={{position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, justifyContent: 'center', alignItems: 'flex-start', marginBottom: 750, marginLeft: 20, }}>
-        <TouchableOpacity onPress={() => __retakePicture()}>
-        <Text style={{fontSize: 20, color: 'salmon', padding: 5, backgroundColor: 'black'}}>Re-take</Text>
+        
+        <View style={{position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, justifyContent: 'center', alignItems: 'flex-start', marginBottom: 650, marginLeft: 20 }}>
+        <TouchableOpacity onPress={() => __retakePicture()} style={{backgroundColor: 'rgba(32, 32, 32, 0.45)', borderRadius: 10, padding: 10}}>
+        <Ionicons name="md-camera" size={28} color="salmon" />
         </TouchableOpacity>
         </View>
         
         
-        <View style={{position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, justifyContent: 'center', alignItems: 'flex-start', marginBottom: 750, marginLeft: 350}}>
-        <TouchableOpacity onPress={() => __savePicture()}>
-        <Text style={{fontSize: 20, color: 'salmon', backgroundColor: 'black', padding: 5}}>Save</Text>
+        <View style={{position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, justifyContent: 'center', alignItems: 'flex-start', marginBottom: 650, marginLeft: 350}}>
+        <TouchableOpacity onPress={() => __savePicture()} style={{backgroundColor: 'rgba(32, 32, 32, 0.45)', borderRadius: 10, padding: 10}}>
+        <Ionicons name="ios-add-circle" size={28} color="salmon" />
         </TouchableOpacity>
         </View>
+        
         
 
         </ImageBackground>
         
-       
+        <View style={{justifyContent: 'flex-end', marginBottom: 90, borderRadius: 10000000}}></View>  
       </View>
+      
     )
   }
 
@@ -179,6 +186,31 @@ if (hasPermission === false) {
 
           <View style={{backgroundColor: 'rgba(32, 32, 32, 0.45)', alignSelf: 'center', marginLeft: 100, borderRadius: 10, paddingBottom: 10, paddingTop: 10, paddingRight: 5, paddingLeft: 5}}>
           
+          <Modal
+        animationType="slide"
+        transparent={true}
+        visible={modalVisible}
+        onRequestClose={() => {
+          Alert.alert("Modal has been closed.");
+        }}
+      >
+        <View style={styles.centeredView}>
+          <View style={styles.modalView}>
+            <Text style={styles.modalText}>Hello World!</Text>
+
+            <TouchableOpacity
+              style={{ ...styles.openButton, backgroundColor: "salmon" }}
+              onPress={() => {
+                setModalVisible(!modalVisible);
+              }}
+            >
+              <Text style={styles.textStyle}>Hide Modal</Text>
+            </TouchableOpacity>
+          </View>
+        </View>
+      </Modal>
+
+
           <TouchableOpacity 
           onPress={() => _toggleFlash()} 
           // onPressIn={_makeVibrate} 
@@ -260,7 +292,7 @@ if (hasPermission === false) {
 
           {/* take picture button */}
 
-          <TouchableOpacity style={{alignSelf: 'center',}} onPress={async() => {
+          <TouchableOpacity style={{alignSelf: 'center', marginBottom: 150}} onPress={async() => {
             if(cameraRef){
               photo = await cameraRef.takePictureAsync();
               // photo = MediaLibrary.saveToLibraryAsync(photo.uri)
@@ -270,7 +302,7 @@ if (hasPermission === false) {
               setCapturedImage(photo)
               
             } 
-          }}>
+          }} onLongPress={() => {setModalVisible(true), _makeVibrate(50)} }>
           
             <View style={{ 
                borderWidth: 2.5,
@@ -281,7 +313,6 @@ if (hasPermission === false) {
                display: 'flex',
                justifyContent: 'center',
                alignItems: 'center',
-               marginBottom: 150,
                color: 'salmon'}}
             >
               <View style={{
@@ -301,3 +332,45 @@ if (hasPermission === false) {
    </View>
   );
 } 
+
+
+const styles = StyleSheet.create({
+
+  centeredView: {
+    
+    marginTop: 50
+  },
+  modalView: {
+    margin: 20,
+    backgroundColor: "rgba(32, 32, 32, 0.45)",
+    borderRadius: 20,
+    padding: 25,
+    alignItems: "center",
+    shadowColor: "#000",
+    shadowOffset: {
+      width: 0,
+      height: 2
+    },
+    shadowOpacity: 0.25,
+    shadowRadius: 3.84,
+    elevation: 5
+  },
+  openButton: {
+    
+    borderRadius: 20,
+    padding: 10,
+    elevation: 2
+  },
+  textStyle: {
+    color: "white",
+    fontWeight: "bold",
+    textAlign: "center"
+  },
+  modalText: {
+    marginBottom: 15,
+    textAlign: "center",
+    color: "white"
+  }
+
+
+})
