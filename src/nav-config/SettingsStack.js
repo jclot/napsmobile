@@ -90,6 +90,7 @@ function SettingsStackScreen() {
         headerTitle: 'Contact Me',
         cardStyleInterpolator: CardStyleInterpolators.forScaleFromCenterAndroid,
         headerBackTitleVisible: false, 
+        headerTransparent: true,
       
       
       }}
@@ -142,6 +143,7 @@ function SettingsStackScreen() {
         headerTitle: 'My account',
         cardStyleInterpolator: CardStyleInterpolators.forScaleFromCenterAndroid, 
         headerBackTitleVisible: false,
+        headerTransparent: true,
       
       }}
       />
@@ -154,6 +156,7 @@ function SettingsStackScreen() {
         headerTitle: 'Change Password',
         cardStyleInterpolator: CardStyleInterpolators.forScaleFromCenterAndroid, 
         headerBackTitleVisible: false,
+        headerTransparent: true,
 
       
       }}
@@ -166,6 +169,7 @@ function SettingsStackScreen() {
         headerTitle: 'Change Name',
         cardStyleInterpolator: CardStyleInterpolators.forScaleFromCenterAndroid, 
         headerBackTitleVisible: false,
+        headerTransparent: true,
       
       
       }}
@@ -178,6 +182,7 @@ function SettingsStackScreen() {
         headerTitle: 'Change E-mail',
         cardStyleInterpolator: CardStyleInterpolators.forScaleFromCenterAndroid, 
         headerBackTitleVisible: false,
+        headerTransparent: true,
             
       }}
       />
