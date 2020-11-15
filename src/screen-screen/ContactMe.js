@@ -6,7 +6,7 @@ function ContactMe() {
 
     return (
 
-        <View>
+        <View style={{marginTop: 100}}>
 
         <Text style={{textAlign: 'center'}}>
             {"\n"}
