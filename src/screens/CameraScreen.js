@@ -1,5 +1,5 @@
 import React, { useState, useEffect, } from 'react';
-import { Text, View, TouchableOpacity, Vibration, StatusBar, SafeAreaView, ImageBackground, Button, Modal, TouchableHighlight, StyleSheet } from 'react-native';
+import { Text, View, TouchableOpacity, Vibration, StatusBar, SafeAreaView, ImageBackground, Button, Modal, TouchableHighlight, StyleSheet, FlatList } from 'react-native';
 import { Camera } from 'expo-camera';
 import { useIsFocused } from '@react-navigation/native';
 import Ionicons from '../../node_modules/@expo/vector-icons/Ionicons.js';
@@ -19,7 +19,20 @@ export default function CameraScreen({ navigation }) {
   const [capturedImage, setCapturedImage] = useState(null);
   const [modalVisible, setModalVisible] = useState(false);
   const isFocused = useIsFocused();
+  const [ data, setData ] = useState([]);
   let photo;
+
+  useEffect(() => {
+
+    fetch("https://raw.githubusercontent.com/Stupidism/goat-sneakers/master/api.json")
+    .then((response) => response.json())
+    .then((json) => setData(json.sneakers))
+    .catch((error) => console.error(error))
+    .finally(() => setLoading(false));
+
+
+  }, [])
+
  
   const _focusAwareStatusBar = (props) => {
 
@@ -196,7 +209,14 @@ if (hasPermission === false) {
       >
         <View style={styles.centeredView}>
           <View style={styles.modalView}>
-            <Text style={styles.modalText}>Hello World!</Text>
+        
+          {/* <FlatList
+          data={data}
+          keyExtractor={({ id }, index) => id}
+          renderItem={({ item }) => (
+            <Text style>{item.brand_name}, {item.category}</Text>
+          )}
+        /> */}
 
             <TouchableOpacity
               style={{ ...styles.openButton, backgroundColor: "salmon" }}
