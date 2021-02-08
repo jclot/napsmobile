@@ -2,14 +2,14 @@ import React, {useState} from 'react';
 import {StatusBar, SafeAreaView, ScrollView, View, Text, Image, ImageBackground, StyleSheet, PixelRatio, Dimensions, TouchableOpacity} from 'react-native'
 
 export default function IntroSlider({ navigation }) {
-    
+
     const { width, height } = Dimensions.get('window');
 
 
     return (
       <>
       <ImageBackground source={require('../assets/WhiteBG3.png')} style={styles.image} fadeDuration={10000}>
-          
+
           <StatusBar  />
 
         <SafeAreaView style={{ flex: 1 }}>
@@ -52,10 +52,10 @@ export default function IntroSlider({ navigation }) {
                 source={require('../assets/unDraw/undraw_window_shopping_b96y.png')}
                 style={styles.imageStyle}
               />
-          
+
               <View style={styles.wrapper}>
                 <Text style={styles.header}>Help & Info</Text>
-                <Text style={styles.paragraph}>If you need more help or want to report a problem in the app please go to our website.</Text>
+                <Text style={styles.paragraph}>If you need more help visit our website.</Text>
               </View>
             </View>
 
@@ -68,7 +68,7 @@ export default function IntroSlider({ navigation }) {
               <TouchableOpacity onPress={() => navigation.navigate('Register')}>
                 <Text style={styles.header}>Finish!</Text>
                 </TouchableOpacity>
-                <Text style={styles.paragraph}>Thank you for watching the slides. {"\n"}{"\n"} <Text style={{fontWeight: 'bold'}}>Click the title "Finish" to Sign Up and start.</Text></Text>
+                <Text style={styles.paragraph}>Thank you for watching the slides. {"\n"}{"\n"} <Text style={{fontWeight: 'bold'}}>Click the "Finish" to Sign Up and start.</Text></Text>
               </View>
             </View>
 
@@ -80,14 +80,14 @@ export default function IntroSlider({ navigation }) {
     );
   };
 
-  
+
   const styles = StyleSheet.create({
 
     imageStyle: {
-      
-      height: PixelRatio.getPixelSizeForLayoutSize(170),
+
+      height: PixelRatio.getPixelSizeForLayoutSize(140),
       width: '100%',
-      marginTop: 20
+      marginTop: 100
     },
 
     wrapper: {
@@ -95,7 +95,7 @@ export default function IntroSlider({ navigation }) {
       justifyContent: 'center',
       alignItems: 'center',
       marginVertical: 30,
-      color: 'black'
+      color: 'salmon'
     },
 
     header: {
@@ -103,7 +103,7 @@ export default function IntroSlider({ navigation }) {
       fontSize: 30,
       fontWeight: '800',
       marginBottom: 20,
-      color: 'tomato'
+      color: 'salmon'
     },
 
     paragraph: {
