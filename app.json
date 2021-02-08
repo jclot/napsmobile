@@ -9,6 +9,7 @@
       "image": "./src/assets/splashscreenanim.gif"
       
     },
+    "orientation": "portrait", 
     "assetBundlePatterns": [
       "**/*"
     ],
