@@ -3,46 +3,76 @@ import { View, Text, Button, TouchableOpacity, ScrollView, StyleSheet, TextInput
 import firebase from 'firebase'
 
 
-function ChangePassword() {
+export default function ChangePassword() {
 
     const user = firebase.auth().currentUser;
 
     const [value, setValue] = React.useState('')
+    const [newPass, setNewPass] = React.useState('')
+
+    const userVerifyOldPass = () => {
+
+        user.reauthenticateWithCredential(newPass).then(function() {
+
+            alert('Succefully old password.')
+
+        }).catch(function(err) {
+
+            alert(err)
+
+        })
+
+    }
 
     const userPassUpdate = () => {
 
+        if(!userVerifyOldPass && value === '') {
+
+            alert('That is not your old password.')
+
+        } else {
         user.updatePassword(value).then(function() {
-    
-          alert("Succefully update the password!"); 
-    
+
+          alert("Succefully update the password!");
+
         }).catch(function(err) {
-    
+
           alert(err);
-    
+
         });
-    
+
       }
+}
 
 return (
-    
 
 
 
-    <ScrollView scrollEnabled={false} keyboardShouldPersistTaps='handled' style={{marginTop: 90}}>
-    
+
+    <ScrollView scrollEnabled={false} keyboardShouldPersistTaps='handled' style={{marginTop: 85}}>
+
     <View style={styles.text_input_back}>
       <Text style={styles.title_outfit_form}>Change Password</Text>
     <View style={styles.hr}></View>
 
 
- 
+
      {/* <TextInput
      style={styles.text_input}
     //  onChangeText={ (value) => setAgeInput(value )}
     //  value={value}
      placeholder={'Enter your age'}
      /> */}
- 
+
+     <TextInput
+     style={styles.text_input}
+     onChangeText={setNewPass}
+     value={newPass}
+     secureTextEntry={true}
+     placeholder="Enter your old password"
+     placeholderTextColor="gray"
+     />
+
 
      <TextInput
      style={styles.text_input}
@@ -60,11 +90,11 @@ return (
             <Text style={styles.done_button}>Done</Text>
         </TouchableOpacity>
       </View>
-        
-    </View> 
+
+    </View>
 
     </ScrollView>
- 
+
     );
 
 }
@@ -81,7 +111,7 @@ const styles = StyleSheet.create({
         borderRadius: 10,
         textAlign: 'center',
         color: 'gray',
-        
+
     },
 
     text_input_back: {
@@ -100,7 +130,7 @@ const styles = StyleSheet.create({
        fontSize: 25,
        fontWeight: 'bold',
        textAlign: 'center',
-   
+
 
     },
 
@@ -113,7 +143,7 @@ const styles = StyleSheet.create({
         width: 250,
         alignSelf: 'center',
         marginBottom: 20
-      
+
       },
 
       done_button: {
@@ -126,10 +156,9 @@ const styles = StyleSheet.create({
 
       },
 
-    
+
 
 
 })
 
 
-export default ChangePassword;
