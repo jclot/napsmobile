@@ -3,22 +3,22 @@ import { StyleSheet, View, Text, TextInput, Alert, ScrollView, ImageBackground, 
 import firebase from '../Auth/firebase.js'
 
 export default class RegisterScreen extends Component {
-  
+
     constructor() {
       super();
-      this.state = { 
+      this.state = {
         displayName: '',
-        email: '', 
+        email: '',
         password: '',
       }
     }
-  
+
     updateInputVal = (val, prop) => {
       const state = this.state;
       state[prop] = val;
       this.setState(state);
     }
-  
+
     registerUser = () => {
       if(this.state.email === '' && this.state.password === '') {
         Alert.alert('Enter details to signup!')
@@ -33,25 +33,25 @@ export default class RegisterScreen extends Component {
           console.log('User registered successfully!')
           this.setState({
             displayName: '',
-            email: '', 
+            email: '',
             password: ''
           })
            this.props.navigation.navigate('Intro');
         })
         .catch(error => this.setState({ errorMessage: Alert.alert(error.message) }))
-        
+
       }
     }
-  
+
     render() {
-         
+
       return (
-        
+
     <ImageBackground source={require('../assets/LnScreen.jpg')} style={styles.image} fadeDuration={10000}>
     <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : "height"} style={styles.KeyboardAvoidingView}>
     <ScrollView style={styles.container} keyboardShouldPersistTaps='handled'>
-    <View style={styles.container}>  
-     
+    <View style={styles.container}>
+
       <View style={styles.title_back}>
 
         <Text style={styles.text_title}>
@@ -59,7 +59,7 @@ export default class RegisterScreen extends Component {
         </Text>
           <View View style={styles.hr}></View>
 
-      </View> 
+      </View>
 
           <TextInput
             style={styles.inputStyle}
@@ -68,7 +68,7 @@ export default class RegisterScreen extends Component {
             onChangeText={(val) => this.updateInputVal(val, 'displayName')}
             placeholderTextColor="white"
             autoCorrect={true}
-          /> 
+          />
 
 
           <TextInput
@@ -92,7 +92,7 @@ export default class RegisterScreen extends Component {
             placeholderTextColor="white"
             autoCorrect={true}
             keyboardType='visible-password'
-          /> 
+          />
 
           {/* Register button, redirect to home */}
 
@@ -101,22 +101,22 @@ export default class RegisterScreen extends Component {
             title="Sign Up"
             onPress={() => this.registerUser()}
           />
-  
-          <Text 
+
+          <Text
             style={styles.loginText}
             onPress={() => this.props.navigation.navigate('Login')}>
             Already Registered? Click here to Log In
           </Text>
-                                    
+
         </View>
         </ScrollView>
         </KeyboardAvoidingView>
         </ImageBackground>
-        
+
       );
     }
   }
-  
+
   const styles = StyleSheet.create({
 
     container: {
@@ -124,19 +124,20 @@ export default class RegisterScreen extends Component {
       display: "flex",
       flexDirection: "column",
       marginTop: 135
-  
+
     },
     inputStyle: {
         borderColor: 'white',
         borderWidth: 2,
         height: 40,
-        margin: 20,
+        margin: 13,
         fontSize: 16,
         borderRadius: 10,
         textAlign: 'center',
         color: 'white',
-        
-      
+        width: 350,
+        alignSelf: 'center'
+
     },
     loginText: {
       color: 'white',
@@ -167,7 +168,7 @@ export default class RegisterScreen extends Component {
     alignSelf: 'center'
 
     },
-    
+
 
     text_title: {
 
@@ -186,7 +187,7 @@ export default class RegisterScreen extends Component {
     width: 200,
     alignSelf: 'center',
     marginBottom: 20
-      
+
       },
 
     KeyboardAvoidingView: {

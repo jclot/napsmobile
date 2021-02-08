@@ -5,12 +5,12 @@ import firebase from './firebase.js';
 
 export default class LoginScreen extends Component {
 
-  
+
 
     constructor() {
       super();
-      this.state = { 
-        email: '', 
+      this.state = {
+        email: '',
         password: '',
       }
     }
@@ -20,12 +20,12 @@ export default class LoginScreen extends Component {
       state[prop] = val;
       this.setState(state);
     }
-  
+
     userLogin = () => {
       if(this.state.email === '' && this.state.password === '') {
         Alert.alert('Enter details to signin!')
       } else {
-        
+
         firebase
         .auth()
         .signInWithEmailAndPassword(this.state.email, this.state.password)
@@ -33,31 +33,31 @@ export default class LoginScreen extends Component {
           console.log(res)
           console.log('User logged-in successfully!')
           this.setState({
-            email: '', 
+            email: '',
             password: ''
           })
           this.props.navigation.navigate('Home')
         })
         .catch(error => this.setState({ errorMessage: Alert.alert(error.message)    }))
-          
+
       }
     }
 
 
     render() {
-      
-          
+
+
       return (
 
     <ImageBackground source={require('../assets/LnScreen.jpg')} style={styles.image} fadeDuration={10000}>
-    
+
     <KeyboardAvoidingView
     behavior={Platform.OS === "ios" ? "padding" : "height" }
     style={styles.KeyboardAvoidingView}>
-    
-    
+
+
     <ScrollView style={styles.container} scrollEnabled={false} keyboardShouldPersistTaps='handled'>
-    <View style={styles.container}> 
+    <View style={styles.container}>
 
       <View style={styles.title_back}>
 
@@ -66,7 +66,7 @@ export default class LoginScreen extends Component {
         </Text>
           <View View style={styles.hr}></View>
 
-      </View> 
+      </View>
 
 
           <TextInput
@@ -89,7 +89,7 @@ export default class LoginScreen extends Component {
             secureTextEntry={true}
             placeholderTextColor="white"
             autoCorrect={true}
-          />   
+          />
 
           {/* Log In button, redirect to Home */}
 
@@ -97,20 +97,20 @@ export default class LoginScreen extends Component {
             color="white"
             title="Log In"
             onPress={() => this.userLogin()}
-          />  
+          />
 
 
-          <Text 
+          <Text
             style={styles.loginText}
             onPress={() => this.props.navigation.navigate('Register')}>
             Don't have account? Click here to Sign Up
-          </Text>  
+          </Text>
 
-          <Text 
+          <Text
             style={styles.loginTextForgot}
             onPress={() => this.props.navigation.navigate('ForgotPassword')}>
             Forgot your password?
-          </Text> 
+          </Text>
 
     </View>
     </ScrollView>
@@ -119,7 +119,7 @@ export default class LoginScreen extends Component {
       );
     }
   }
-  
+
   const styles = StyleSheet.create({
 
     container: {
@@ -127,19 +127,21 @@ export default class LoginScreen extends Component {
       display: "flex",
       flexDirection: "column",
       marginTop: 135
-  
+
     },
     inputStyle: {
         borderColor: 'white',
         borderWidth: 2,
         height: 40,
-        margin: 20,
+        margin: 13,
         fontSize: 16,
         borderRadius: 10,
         textAlign: 'center',
         color: 'white',
-        
-      
+        width: 350,
+        alignSelf: 'center'
+
+
     },
     loginText: {
       color: 'white',
@@ -177,7 +179,7 @@ export default class LoginScreen extends Component {
     alignSelf: 'center'
 
     },
-    
+
 
     text_title: {
 
@@ -197,7 +199,7 @@ export default class LoginScreen extends Component {
     width: 200,
     alignSelf: 'center',
     marginBottom: 20
-      
+
     },
 
     KeyboardAvoidingView: {
