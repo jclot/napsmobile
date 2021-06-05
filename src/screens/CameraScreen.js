@@ -1,9 +1,9 @@
 import React, { useState, useEffect, } from 'react';
-import { Text, View, TouchableOpacity, Vibration, StatusBar, SafeAreaView, ImageBackground, Button, Modal, TouchableHighlight, StyleSheet, FlatList } from 'react-native';
+import { Text, View, TouchableOpacity, Vibration, StatusBar, ImageBackground,  Modal, StyleSheet, Image } from 'react-native';
 import { Camera } from 'expo-camera';
 import { useIsFocused } from '@react-navigation/native';
 import Ionicons from '../../node_modules/@expo/vector-icons/Ionicons.js';
-
+import { FlatGrid } from 'react-native-super-grid';
 
 
 
@@ -19,27 +19,30 @@ export default function CameraScreen({ navigation }) {
   const [capturedImage, setCapturedImage] = useState(null);
   const [modalVisible, setModalVisible] = useState(false);
   const isFocused = useIsFocused();
-  const [ data, setData ] = useState([]);
-  const [whiteBalance, setWhiteBalance] = useState(Camera.Constants.WhiteBalance.auto);
+  // const [whiteBalance, setWhiteBalance] = useState(Camera.Constants.WhiteBalance.auto);
+  const [data, setData] = useState([]);
 
-    let photo;
-
-  useEffect(() => {
-
-    fetch("https://raw.githubusercontent.com/Stupidism/goat-sneakers/master/api.json")
-    .then((response) => response.json())
-    .then((json) => setData(json.sneakers))
-    .catch((error) => console.error(error))
-
-
-  }, [])
-
+  let photo;
 
   const _focusAwareStatusBar = (props) => {
 
     return isFocused ? <StatusBar {...props} /> : null;
   }
+  // --------------------------------- https://rapidapi.com/tg4-solutions-tg4-solutions-default/api/v1-sneakers/
+  useEffect(() => {
+    fetch("https://v1-sneakers.p.rapidapi.com/v1/sneakers?limit=10", {
+	"method": "GET",
+	"headers": {
+		"x-rapidapi-key": "ec330d7808msh762f529b919d1d2p125113jsnad58cbb7864f",
+		"x-rapidapi-host": "v1-sneakers.p.rapidapi.com"
+	}
+})
+  .then((response) => response.json())
+  .then((json) => setData(json))
+  .catch((error) => console.error(error))
+  }, []);
 
+  // ---------------------------------
   const __retakePicture = () => {
     setCapturedImage(null)
     setPreviewVisible(false)
@@ -193,26 +196,35 @@ if (hasPermission === false) {
         visible={modalVisible}
         onRequestClose={() => {
           Alert.alert("Modal has been closed.");
-        }}
-      >
+        }}>
         <View style={styles.centeredView}>
           <View style={styles.modalView}>
 
-          {/* <FlatList
-          data={data}
-          keyExtractor={({ id }, index) => id}
-          renderItem={({ item }) => (
-            <Text style>{item.brand_name}, {item.category}</Text>
-          )}
-        /> */}
+             <FlatGrid 
+             horizontal
+             itemDimension={20}
+             data={data.results}
+             style={styles.gridView}
+             spacing={80}
+             renderItem={({ item }) => (
+              <View style={[styles.itemContainer, { backgroundColor: 'salmon' }]}>
+              <Text style={styles.itemName}>{item.title}</Text>
+              <Text style={styles.itemCode}>{item.shoe}</Text>
+              <Image 
+              style={styles.imageShoes}
+              source={{uri: item.media.thumbUrl}}
+              />
+              </View>
+             )}
+             />
 
             <TouchableOpacity
-              style={{ ...styles.openButton, backgroundColor: "salmon" }}
+              style={{ ...styles.openButton, backgroundColor: "salmon", marginTop: 10 }}
               onPress={() => {
                 setModalVisible(!modalVisible);
               }}
             >
-              <Text style={styles.textStyle}>Hide</Text>
+              <Text style={styles.textStyle}>Close</Text>
             </TouchableOpacity>
           </View>
         </View>
@@ -352,7 +364,7 @@ const styles = StyleSheet.create({
     margin: 20,
     backgroundColor: "rgba(32, 32, 32, 0.45)",
     borderRadius: 20,
-    padding: 25,
+    padding: 20,
     alignItems: "center",
     shadowColor: "#000",
     shadowOffset: {
@@ -372,12 +384,44 @@ const styles = StyleSheet.create({
   textStyle: {
     color: "white",
     fontWeight: "bold",
-    textAlign: "center"
+    textAlign: "center",
   },
   modalText: {
     marginBottom: 15,
     textAlign: "center",
     color: "white"
+  },
+  textStyleList: {
+    color: "white",
+    fontWeight: "bold",
+    textAlign: "center",
+    backgroundColor: "salmon"
+  },
+  gridView: {
+    margin: 0 
+    // flex: 1,
+  },
+  itemContainer: {
+    justifyContent: 'flex-end',
+    borderRadius: 6,
+    padding: 15,
+    
+  },
+  itemName: {
+    fontSize: 16,
+    color: '#fff',
+    fontWeight: '800',
+  },
+  itemCode: {
+    fontWeight: '600',
+    fontSize: 12,
+    color: '#fff',
+    marginTop: 10
+  },
+  imageShoes: {
+    width: 100,
+    height: 100,
+    resizeMode: 'contain'
   }
 
 

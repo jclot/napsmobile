@@ -152,7 +152,7 @@ function UserProfile({ navigation }) {
         <TouchableOpacity style={styles.card}
             onPress={() => navigation.navigate('ChangePassword')}>
               <Text style={styles.card_content}>Change Password</Text>
-                <View style={{paddingLeft: 225}}>
+                <View style={{paddingLeft: 235}}>
                   <Ionicons name="ios-arrow-forward" size={24} color="salmon" />
                 </View>
         </TouchableOpacity>
@@ -162,7 +162,7 @@ function UserProfile({ navigation }) {
         <TouchableOpacity style={styles.card}
             onPress={() => navigation.navigate('ChangeName')}>
               <Text style={styles.card_content}>Change Name</Text>
-                <View style={{paddingLeft: 250}}>
+                <View style={{paddingLeft: 260}}>
                   <Ionicons name="ios-arrow-forward" size={24} color="salmon" />
                 </View>
         </TouchableOpacity>
@@ -172,7 +172,7 @@ function UserProfile({ navigation }) {
         <TouchableOpacity style={styles.card}
             onPress={() => navigation.navigate('ChangeMail')}>
               <Text style={styles.card_content}>Change Mail</Text>
-                <View style={{paddingLeft: 261}}>
+                <View style={{paddingLeft: 271}}>
                   <Ionicons name="ios-arrow-forward" size={24} color="salmon" />
                 </View>
         </TouchableOpacity>
@@ -187,7 +187,7 @@ function UserProfile({ navigation }) {
         <TouchableOpacity style={styles.card}
             onPress={() => {firebase.auth().signOut(); navigation.navigate('InstructionsScreen');}}>
               <Text style={styles.card_content}>Log out</Text>
-                <View style={{paddingLeft: 290}}>
+                <View style={{paddingLeft: 300}}>
                   <Ionicons name="ios-arrow-forward" size={24} color="salmon" />
                 </View>
         </TouchableOpacity>
@@ -197,7 +197,7 @@ function UserProfile({ navigation }) {
         <TouchableOpacity style={styles.card}
             onPress={() => deleteUser()}>
               <Text style={styles.card_content}>Delete User</Text>
-                <View style={{paddingLeft: 263}}>
+                <View style={{paddingLeft: 273}}>
                   <Ionicons name="ios-arrow-forward" size={24} color="salmon" />
                 </View>
         </TouchableOpacity>
