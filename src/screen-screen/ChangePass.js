@@ -8,30 +8,14 @@ export default function ChangePassword() {
     const user = firebase.auth().currentUser;
 
     const [value, setValue] = React.useState('')
-    const [newPass, setNewPass] = React.useState('')
-
-    const userVerifyOldPass = () => {
-
-        user.reauthenticateWithCredential(newPass).then(function() {
-
-            alert('Succefully old password.')
-
-        }).catch(function(err) {
-
-            alert(err)
-
-        })
-
-    }
 
     const userPassUpdate = () => {
 
-        if(!userVerifyOldPass && value === '') {
-
-            alert('That is not your old password.')
-
+        if(user.emailVerified === false){
+            alert('First verified your email to change your password.')
         } else {
-        user.updatePassword(value).then(function() {
+
+       user.updatePassword(value).then(function() {
 
           alert("Succefully update the password!");
 
@@ -41,8 +25,7 @@ export default function ChangePassword() {
 
         });
 
-      }
-}
+}}
 
 return (
 
@@ -63,16 +46,6 @@ return (
     //  value={value}
      placeholder={'Enter your age'}
      /> */}
-
-     <TextInput
-     style={styles.text_input}
-     onChangeText={setNewPass}
-     value={newPass}
-     secureTextEntry={true}
-     placeholder="Enter your old password"
-     placeholderTextColor="gray"
-     />
-
 
      <TextInput
      style={styles.text_input}
@@ -106,11 +79,13 @@ const styles = StyleSheet.create({
         borderColor: 'salmon',
         borderWidth: 2,
         height: 40,
-        margin: 20,
+        margin: 13,
         fontSize: 16,
         borderRadius: 10,
         textAlign: 'center',
         color: 'gray',
+        width: 350,
+        alignSelf: 'center'
 
     },
 

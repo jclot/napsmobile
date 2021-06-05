@@ -5,7 +5,7 @@ import firebase from 'firebase'
 function ForgotPasswordScreen() {
 
     const [email, setEmail] = React.useState()
-    
+
     const forgotPass = (email) => {
 
         firebase
@@ -19,16 +19,16 @@ function ForgotPasswordScreen() {
 
             alert(err);
 
-        }) 
+        })
 
     }
 
     return (
 
       <ImageBackground source={require('../assets/LnScreen.jpg')} style={styles.image} fadeDuration={10000}>
-    
+
           <ScrollView style={styles.container} scrollEnabled={false}>
-    
+
         <View style={styles.container}>
         {/* <TextInput
             style={styles.inputStyle}
@@ -44,7 +44,7 @@ function ForgotPasswordScreen() {
                 Forgot Password
               </Text>
             <View View style={styles.hr}></View>
-        </View> 
+        </View>
 
 
           <TextInput
@@ -63,7 +63,7 @@ function ForgotPasswordScreen() {
             color="white"
             title="Send Email"
             onPress={() => forgotPass(email)}
-          /> 
+          />
 
           {/* <TextInput
             style={styles.inputStyle}
@@ -76,13 +76,13 @@ function ForgotPasswordScreen() {
             autoCorrect={true}
             keyboardType='visible-password'
           />  */}
-          
+
         </View>
 
 
         </ScrollView>
 
-    </ImageBackground>    
+    </ImageBackground>
     );
 
 }
@@ -100,13 +100,15 @@ const styles = StyleSheet.create({
         borderColor: 'white',
         borderWidth: 2,
         height: 40,
-        margin: 20,
+        margin: 13,
         fontSize: 16,
         borderRadius: 10,
         textAlign: 'center',
         color: 'white',
-        
-    
+        width: 350,
+        alignSelf: 'center'
+
+
         },
 
         container: {
@@ -114,27 +116,27 @@ const styles = StyleSheet.create({
         display: "flex",
         flexDirection: "column",
         marginTop: 135
-    
+
         },
 
         title_back: {
 
         alignSelf: 'center'
-    
+
         },
-        
-    
+
+
         text_title: {
-    
+
         fontSize: 30,
         color: 'white',
         fontWeight: "600",
         textAlign: "center"
-    
+
         },
 
         hr: {
-    
+
         borderBottomColor: 'white',
         borderBottomWidth: 4,
         borderRadius: 20,
@@ -142,7 +144,7 @@ const styles = StyleSheet.create({
         width: 200,
         alignSelf: 'center',
         marginBottom: 20
-          
+
           },
 
 })

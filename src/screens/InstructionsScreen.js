@@ -28,7 +28,7 @@ scrollEnabled={false}>
     <View style={styles.title_back}>
       <Text style={styles.text_title}>
         Welcome to Napspho
-        <Image 
+        <Image
           source={require('../assets/Nwnw.png')}
         />
         </Text>
@@ -38,9 +38,9 @@ scrollEnabled={false}>
     <Text style={styles.text_p}>
       Look at yourself with the best clothing trends.
     </Text>
-   
+
     <View style={styles.button_back}>
-    
+
     {/*redirect to login */}
 
     <TouchableOpacity
@@ -60,27 +60,27 @@ scrollEnabled={false}>
     </TouchableOpacity>
 
 
-    {/* <Button 
+    {/* <Button
       onPress={() => navigation.navigate('Home')}
       color="white"
       title="Skip for develop"
     /> */}
-    
+
     </View>
 
 
     <View style={styles.text_back_ens}>
-      <Text style={styles.text_ens}>    
+      <Text style={styles.text_ens}>
         "You can get what you want if you dress for it."
         {"\n"}
         {"\n"}
         -Edith Head
       </Text>
     </View>
-    
-    
 
-    
+
+
+
 </ScrollView>
 </ImageBackground>
 
@@ -94,28 +94,28 @@ const styles = StyleSheet.create({
 
 
   image: {
-    flex: 1,  
+    flex: 1,
   },
- 
+
 
   iconsright: {
 
-    
+
     marginTop: 800,
     marginRight: 10,
     marginLeft: 285
-    
+
   },
 
   iconsleft: {
 
     marginLeft: 10,
     marginTop: 800,
-  
+
   },
 
   flex: {
-    
+
     flexDirection: 'row'
 
   },
@@ -173,15 +173,15 @@ const styles = StyleSheet.create({
   button_back: {
 
     marginTop: 100,
-    
+
   },
 
   image_logo_back: {
 
     alignSelf: 'center',
     marginTop: 50,
-    
-    
+
+
 
   },
 
@@ -194,20 +194,20 @@ const styles = StyleSheet.create({
     width: 300,
     alignSelf: 'center',
     marginBottom: 20
-  
+
   },
 
   text_back_ens: {
 
     alignSelf: 'center',
     marginTop: 90,
-    
+
 
   },
 
   text_ens: {
 
-    
+
     textAlign: "center",
     color: "white",
     fontWeight: "600",

@@ -8,7 +8,7 @@ function HomeScreen({ navigation }) {
   return (
 
 
-<ScrollView>  
+<ScrollView>
 
     <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
     <Text style={styles.home_text}>To start viewing your edited photos here, start by taking a picture of yourself and editing it in library.</Text>
@@ -40,7 +40,7 @@ const styles = StyleSheet.create({
         marginLeft: 10,
         marginRight: 10,
     },
-    
+
     button_camera: {
 
         fontSize: 13,
@@ -48,7 +48,7 @@ const styles = StyleSheet.create({
         textAlign: "center"
 
     },
- 
+
 
 })
 

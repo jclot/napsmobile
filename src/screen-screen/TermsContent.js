@@ -5,11 +5,11 @@ function Terms() {
 
     return (
 
-      <WebView 
-        source={{ uri: 'https://246637856756.netlify.app/#/' }} 
+      <WebView
+        source={{ uri: 'https://246637856756.netlify.app/#/' }}
         startInLoadingState={true}
         sharedCookiesEnabled={true}
-        style={{marginBottom: 100}}
+        style={{marginBottom: 100, borderBottomLeftRadius: 50, borderBottomRightRadius: 50}}
         />
 
     );

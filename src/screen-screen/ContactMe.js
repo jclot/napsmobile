@@ -10,9 +10,6 @@ function ContactMe() {
 
         <Text style={{textAlign: 'center'}}>
             {"\n"}
-            <Text style={{ fontSize: 25, fontWeight: 'bold', textAlign: 'center'}}>Contact Me</Text>
-            {"\n"}
-            {"\n"}
             If you want to contact me, press the button below that will redirect to your phone's email application.
         </Text>
 
@@ -21,7 +18,7 @@ function ContactMe() {
         <TouchableOpacity onPress={() => Linking.openURL('mailto:napspho@gmail.com?subject=Your Title&body=What you want to say me?')} style={styles.card}>
             <Text style={styles.mailto}>napspho@gmail.com</Text>
         </TouchableOpacity>
-        
+
         </View>
 
 
@@ -34,7 +31,7 @@ const styles = StyleSheet.create({
 
     mailto: {
 
-  
+
         fontSize: 15,
         color: "salmon",
         textAlign: "center",
@@ -48,10 +45,10 @@ const styles = StyleSheet.create({
         shadowOpacity: 0.3,
         shadowRadius: 1,
         marginHorizontal: 50,
-        marginVertical: 6,  
+        marginVertical: 6,
         borderRadius: 5,
         marginTop: 20
-      
+
       },
 
 

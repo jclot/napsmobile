@@ -18,9 +18,9 @@ function HomeStackScreen({ navigation }) {
   return (
     <Stack.Navigator>
 
-      <Stack.Screen 
-      name="Home" 
-      component={HomeScreen} 
+      <Stack.Screen
+      name="Home"
+      component={HomeScreen}
       options={{
         headerTintColor: 'salmon',
         headerTitle: 'Home',
@@ -62,13 +62,14 @@ const styles = StyleSheet.create({
 
     search_icon: {
 
-      marginRight: 20
+      marginRight: 20,
+
 
     },
 
     profile_icon: {
 
-      marginLeft: 20
+      marginLeft: 20,
 
     }
 

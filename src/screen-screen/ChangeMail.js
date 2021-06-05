@@ -8,8 +8,6 @@ function ChangeMail() {
     const user = firebase.auth().currentUser;
 
     const [value, setValue] = React.useState("")
-    const [oldPass, setOldPass] = React.useState("")
-    const [oldMail, setOldMail] = React.useState("")
 
     const updateMail = () => {
 
@@ -23,15 +21,12 @@ function ChangeMail() {
             alert(err);
 
         })
-
-
-
     }
 
 
 return (
 
-    <ScrollView scrollEnabled={false} keyboardShouldPersistTaps='handled' style={{marginTop: 50}}>
+    <ScrollView scrollEnabled={false} keyboardShouldPersistTaps='handled' style={{marginTop: 100}}>
 
     <View style={styles.text_input_back}>
     <Text style={styles.title_outfit_form}>Change Mail</Text>
@@ -56,28 +51,7 @@ return (
      placeholderTextColor="gray"
      />
 
-     <TextInput
-     style={styles.text_input}
-     onChangeText={setOldPass}
-     value={oldPass}
-     placeholder="Enter your old password."
-     placeholderTextColor="gray"
-     />
-
-     <TextInput
-     style={styles.text_input}
-     onChangeText={setOldMail}
-     value={oldMail}
-     keyboardType='email-address'
-     placeholder="Enter your old E-mail"
-     placeholderTextColor="gray"
-     />
-
-
-
-
-
-     {/* change the user mail button */}
+         {/* change the user mail button */}
 
     <View style={styles.done_button}>
         <TouchableOpacity onPress={() => updateMail(value)}>
@@ -100,11 +74,13 @@ const styles = StyleSheet.create({
         borderColor: 'salmon',
         borderWidth: 2,
         height: 40,
-        margin: 20,
+        margin: 13,
         fontSize: 16,
         borderRadius: 10,
         textAlign: 'center',
         color: 'gray',
+        width: 350,
+        alignSelf: 'center'
 
     },
 

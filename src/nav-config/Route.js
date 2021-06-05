@@ -22,7 +22,7 @@ const Tab = createBottomTabNavigator();
 
 
 function Route() {
-  
+
   // const scheme = useColorScheme();
 
   // const MyDarkTheme = {
@@ -45,9 +45,9 @@ function Route() {
   <AppearanceProvider>
   {/* theme={scheme === "dark" ? MyDarkTheme : DefaultTheme} */}
     <NavigationContainer >
-    
+
       <Tab.Navigator
-        
+
         screenOptions={({ route }) => ({
           tabBarIcon: ({ focused, color, size }) => {
             let iconName;
@@ -57,24 +57,24 @@ function Route() {
                 ? 'home'
                 : 'home';
             } else if (route.name === 'Settings') {
-              iconName = focused 
-                ? 'setting' 
+              iconName = focused
+                ? 'setting'
                 : 'setting';
             } else if (route.name === 'Camera') {
-              iconName = focused 
-                ? 'camerao' 
+              iconName = focused
+                ? 'camerao'
                 : 'camerao';
             } else if (route.name === 'Library') {
-              iconName = focused 
-                ? 'picture' 
+              iconName = focused
+                ? 'picture'
                 : 'picture';
             } else if (route.name === 'Outfit Day') {
               iconName = focused
               ? 'ios-today'
               : 'ios-today';
-              
-            } 
-      
+
+            }
+
             // You can return any component that you like here!
             return <AntDesign name={iconName} size={28} color={color} />;
           },
@@ -99,13 +99,13 @@ function Route() {
           marginBottom: 7,
 
           }
-          
-          
+
+
         }}
       >
-    
+
         <Tab.Screen name="InstructionsScreen" component={InstructionsStackScreen} options={({ route }) => ({tabBarButton: () => null, tabBarVisible: false }) }/>
-        
+
         <Tab.Screen name="Home" component={HomeStackScreen} />
 
         <Tab.Screen name="Camera" component={CameraScreen} />
@@ -121,10 +121,10 @@ function Route() {
        <StatusBar barStyle="dark-content" backgroundColor="#ecf0f1" />
     </NavigationContainer>
     </AppearanceProvider>
-  
-    
-  
-  
+
+
+
+
   );
 }
 

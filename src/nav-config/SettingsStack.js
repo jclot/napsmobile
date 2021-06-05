@@ -17,6 +17,7 @@ import UserProfile from '../screen-screen/UserProfile.js';
 import ChangePassword from '../screen-screen/ChangePass.js';
 import ChangeName from '../screen-screen/ChangeName.js';
 import ChangeMail from '../screen-screen/ChangeMail.js';
+import LoginScreenVerify from '../Auth/LoginScreenVerify.js';
 
 const forFade = ({ current }) => ({
   cardStyle: {
@@ -31,9 +32,9 @@ function SettingsStackScreen() {
     <Stack.Navigator>
 
 
-      <Stack.Screen 
-      name="Settings" 
-      component={SettingsScreen} 
+      <Stack.Screen
+      name="Settings"
+      component={SettingsScreen}
       options={{
         headerTintColor: 'salmon',
         headerTitle: 'Settings',
@@ -42,7 +43,7 @@ function SettingsStackScreen() {
         headerShown: true,
         headerTransparent: true,
         headerTitleStyle: {
-        
+
         fontSize: 24
         },
         headerRight: () => (
@@ -55,135 +56,145 @@ function SettingsStackScreen() {
 
         )
 
-        
-      
+
+
       }}
       />
-      <Stack.Screen 
-      name="Terms & Conditions" 
-      component={Terms} 
+      <Stack.Screen
+      name="Terms & Conditions"
+      component={Terms}
       options={{
         headerTintColor: 'salmon',
         headerTitle: 'Terms & Conditions',
         cardStyleInterpolator: CardStyleInterpolators.forScaleFromCenterAndroid,
         headerBackTitleVisible: false,
-       
+
       }}
       />
-      <Stack.Screen 
-      name="Privacy Policy" 
-      component={PrivacyPolicy} 
+      <Stack.Screen
+      name="Privacy Policy"
+      component={PrivacyPolicy}
       options={{
         headerTintColor: 'salmon',
         headerTitle: 'Privacy Policy',
         cardStyleInterpolator: CardStyleInterpolators.forScaleFromCenterAndroid,
         headerBackTitleVisible: false,
-        
-      
+
+
       }}
       />
-      <Stack.Screen 
-      name="Contact Me" 
-      component={ContactMe} 
+      <Stack.Screen
+      name="Contact Me"
+      component={ContactMe}
       options={{
         headerTintColor: 'salmon',
         headerTitle: 'Contact Me',
         cardStyleInterpolator: CardStyleInterpolators.forScaleFromCenterAndroid,
-        headerBackTitleVisible: false, 
+        headerBackTitleVisible: false,
         headerTransparent: true,
-      
-      
+
+
       }}
       />
-      <Stack.Screen 
-      name="MyClothes" 
-      component={MyClothes} 
+      <Stack.Screen
+      name="MyClothes"
+      component={MyClothes}
       options={{
         headerTintColor: 'salmon',
         headerTitle: 'My Clothes',
         cardStyleInterpolator: CardStyleInterpolators.forScaleFromCenterAndroid,
         headerBackTitleVisible: false,
-      
-      
-      
+
+
+
       }}
       />
 
-      <Stack.Screen 
-      name="About Me" 
-      component={AboutMe} 
+      <Stack.Screen
+      name="About Me"
+      component={AboutMe}
       options={{
         headerTintColor: 'salmon',
         headerTitle: 'About Me',
-        cardStyleInterpolator: CardStyleInterpolators.forScaleFromCenterAndroid, 
+        cardStyleInterpolator: CardStyleInterpolators.forScaleFromCenterAndroid,
         headerBackTitleVisible: false,
-        
-      
+        headerTransparent: true
+
       }}
       />
 
-      <Stack.Screen 
-      name="Sources" 
-      component={Sources} 
+      <Stack.Screen
+      name="Sources"
+      component={Sources}
       options={{
         headerTintColor: 'salmon',
         headerTitle: 'Sources',
         cardStyleInterpolator: CardStyleInterpolators.forScaleFromCenterAndroid,
         headerBackTitleVisible: false,
 
-      
+
       }}
       />
+      <Stack.Screen
+        name="LoginScreenVerify"
+        component={LoginScreenVerify}
+      options={{
+            headerTintColor: 'salmon',
+            headerTitle: 'Re-Authenticate',
+            headerBackTitleVisible: false,
+            headerTransparent: true
 
-      <Stack.Screen 
-      name="UserProfile" 
-      component={UserProfile} 
+      }}
+      />
+      <Stack.Screen
+      name="UserProfile"
+      component={UserProfile}
       options={{
         headerTintColor: 'salmon',
         headerTitle: 'My account',
-        cardStyleInterpolator: CardStyleInterpolators.forScaleFromCenterAndroid, 
+        cardStyleInterpolator: CardStyleInterpolators.forScaleFromCenterAndroid,
         headerBackTitleVisible: false,
         headerTransparent: true,
-      
+
       }}
       />
 
-      <Stack.Screen 
-      name="ChangePassword" 
-      component={ChangePassword} 
+      <Stack.Screen
+      name="ChangePassword"
+      component={ChangePassword}
       options={{
         headerTintColor: 'salmon',
         headerTitle: 'Change Password',
-        cardStyleInterpolator: CardStyleInterpolators.forScaleFromCenterAndroid, 
+        cardStyleInterpolator: CardStyleInterpolators.forScaleFromCenterAndroid,
         headerBackTitleVisible: false,
         headerTransparent: true,
 
-      
+
       }}
       />
-      <Stack.Screen 
-      name="ChangeName" 
-      component={ChangeName} 
+      <Stack.Screen
+      name="ChangeName"
+      component={ChangeName}
       options={{
         headerTintColor: 'salmon',
         headerTitle: 'Change Name',
-        cardStyleInterpolator: CardStyleInterpolators.forScaleFromCenterAndroid, 
+        cardStyleInterpolator: CardStyleInterpolators.forScaleFromCenterAndroid,
         headerBackTitleVisible: false,
         headerTransparent: true,
-      
-      
+
+
       }}
       />
-      <Stack.Screen 
-      name="ChangeMail" 
-       component={ChangeMail} 
+      <Stack.Screen
+      name="ChangeMail"
+       component={ChangeMail}
       options={{
         headerTintColor: 'salmon',
         headerTitle: 'Change E-mail',
-        cardStyleInterpolator: CardStyleInterpolators.forScaleFromCenterAndroid, 
+        cardStyleInterpolator: CardStyleInterpolators.forScaleFromCenterAndroid,
         headerBackTitleVisible: false,
         headerTransparent: true,
-            
+
       }}
       />
     </Stack.Navigator>

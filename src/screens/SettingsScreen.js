@@ -2,16 +2,14 @@ import  React, { useState } from 'react';
 import { Text, View, Switch, StyleSheet, TouchableOpacity, ScrollView, TextInput } from 'react-native';
 import Ionicons from '../../node_modules/@expo/vector-icons/Ionicons.js';
 // import Anchor from '../screen-screen/Anchor.js';
+import firebase from 'firebase';
 
 function SettingScreen({ navigation }) {
 
   const [isEnabled, setIsEnabled] = useState(false);
   const toggleSwitch = () => setIsEnabled(previousState => !previousState);
-  
 
   return (
-
-    
 
   <ScrollView style={styles.card_back} scrollEnabled={false}>
 
@@ -20,7 +18,7 @@ function SettingScreen({ navigation }) {
     style={styles.text_input}
     placeholder= 'Search'
     placeholderTextColor= 'black' />
-    
+
   </View> */}
 
   {/* <View style={styles.separator}></View>
@@ -36,11 +34,14 @@ function SettingScreen({ navigation }) {
 
               <View style={styles.separator}></View>
               <View style={styles.separator}></View>
-  
+
   <TouchableOpacity style={styles.card}
     onPress={() => navigation.navigate('Privacy Policy')}>
+            <View style={{paddingLeft: 10}}>
+                 <Ionicons name="ios-checkmark-circle" size={22} color="salmon" />
+            </View>
         <Text style={styles.card_content}>Privacy Policy</Text>
-            <View style={{paddingLeft: 250}}>
+            <View style={{paddingLeft: 235}}>
                 <Ionicons name="ios-arrow-forward" size={24} color="salmon" />
             </View>
   </TouchableOpacity>
@@ -52,8 +53,11 @@ function SettingScreen({ navigation }) {
 
   <TouchableOpacity style={styles.card}
     onPress={() => navigation.navigate('Terms & Conditions')}>
-        <Text style={styles.card_content}>Terms & Conditions</Text>
-        <View style={{paddingLeft: 213}}>
+        <View style={{paddingLeft: 10}}>
+                 <Ionicons name="ios-briefcase" size={22} color="salmon" />
+        </View>
+    <Text style={styles.card_content}>Terms & Conditions</Text>
+        <View style={{paddingLeft: 198}}>
           <Ionicons name="ios-arrow-forward" size={24} color="salmon" />
         </View>
   </TouchableOpacity>
@@ -65,8 +69,11 @@ function SettingScreen({ navigation }) {
 
   <TouchableOpacity style={styles.card}
       onPress={() => navigation.navigate('Sources')}>
-        <Text style={styles.card_content}>Sources</Text>
-        <View style={{paddingLeft: 287}}>
+        <View style={{paddingLeft: 10}}>
+                 <Ionicons name="ios-link" size={22} color="salmon" />
+        </View>
+    <Text style={styles.card_content}>Sources</Text>
+        <View style={{paddingLeft: 272}}>
           <Ionicons name="ios-arrow-forward" size={24} color="salmon" />
         </View>
   </TouchableOpacity>
@@ -89,8 +96,11 @@ function SettingScreen({ navigation }) {
 
   <TouchableOpacity style={styles.card}
       onPress={() => navigation.navigate('Contact Me')}>
-        <Text style={styles.card_content}>Contact Me </Text>
-        <View style={{paddingLeft: 260}}>
+        <View style={{paddingLeft: 10}}>
+                 <Ionicons name="ios-mail" size={22} color="salmon" />
+        </View>
+    <Text style={styles.card_content}>Contact Me </Text>
+        <View style={{paddingLeft: 245}}>
           <Ionicons name="ios-arrow-forward" size={24} color="salmon" />
         </View>
   </TouchableOpacity>
@@ -100,10 +110,13 @@ function SettingScreen({ navigation }) {
   <View style={styles.separator}></View>
 
 
-  <TouchableOpacity style={styles.card} 
+  <TouchableOpacity style={styles.card}
     onPress={() => navigation.navigate('About Me')}>
-      <Text style={styles.card_content}>About Me</Text>
-      <View style={{paddingLeft: 275}}>
+        <View style={{paddingLeft: 10}}>
+                 <Ionicons name="ios-information-circle" size={22} color="salmon" />
+        </View>
+    <Text style={styles.card_content}>About Me</Text>
+      <View style={{paddingLeft: 260}}>
         <Ionicons name="ios-arrow-forward" size={24} color="salmon" />
       </View>
   </TouchableOpacity>
@@ -126,7 +139,7 @@ function SettingScreen({ navigation }) {
   <View style={styles.card}>
     <Text style={styles.card_content_app}>Dark/Light mode</Text>
   <View style={{paddingLeft: 155}}>
-    
+
     <Switch
         trackColor={{ false: "#767577", true: "salmon" }}
         thumbColor={isEnabled ? "white" : "#f4f3f4"}
@@ -135,13 +148,13 @@ function SettingScreen({ navigation }) {
         value={isEnabled}
         style={styles.switch}
       />
-      
+
       </View>
       </View> */}
 
 
     <View style={styles.separator}></View>
-   
+
 
 
 {/* Profile  */}
@@ -155,7 +168,7 @@ function SettingScreen({ navigation }) {
 
   {/* <TouchableOpacity style={styles.card}
   onPress={() => navigation.navigate('MyClothes')}>
-  
+
 
   <Text style={styles.card_content}>My Clothes </Text>
   <View style={{paddingLeft: 260}}>
@@ -172,22 +185,25 @@ function SettingScreen({ navigation }) {
 
     <TouchableOpacity style={styles.card}
         onPress={() => navigation.navigate('UserProfile')}>
-          <Text style={styles.card_content}>My Account</Text>     
-          <View style={{paddingLeft: 260}}>
+         <View style={{paddingLeft: 10}}>
+                 <Ionicons name="ios-person" size={22} color="salmon" />
+        </View>
+    <Text style={styles.card_content}>My Account</Text>
+          <View style={{paddingLeft: 245}}>
             <Ionicons name="ios-arrow-forward" size={24} color="salmon" />
           </View>
     </TouchableOpacity>
 
 
   {/* <View>
-    <Image 
+    <Image
     style={styles.setting_illustration}
     source={require('../assets/unDraw/undraw_Online_shopping_re_k1sv.png')}
     />
 
   </View> */}
-  
- 
+
+
   </ScrollView>
   );
 }
@@ -200,7 +216,7 @@ card_back: {
 
   paddingTop: 120,
 },
-  
+
 card: {
   backgroundColor: '#fff',
   shadowOffset: { width: 1, height: 1 },
@@ -208,7 +224,7 @@ card: {
   shadowOpacity: 0.3,
   shadowRadius: 1,
   marginHorizontal: 4,
-  marginVertical: 6,  
+  marginVertical: 6,
   flex: 1,
   flexDirection: 'row',
   alignItems: 'center',
@@ -222,7 +238,7 @@ card_content: {
   marginHorizontal: 15,
   marginVertical: 10,
   fontWeight: '400'
-  
+
 },
 card_content_app: {
 
@@ -237,7 +253,7 @@ card_title: {
   color: 'black',
   fontSize: 15,
   fontWeight: 'bold',
-  
+
 
 },
 separator: {
@@ -248,7 +264,7 @@ separator: {
 switch: {
 
   marginLeft: 50,
-  
+
 },
 hr: {
 
@@ -296,7 +312,7 @@ text_input: {
   borderRadius: 10,
   textAlign: 'center',
   color: 'black',
-  
+
 },
 
 

@@ -10,41 +10,44 @@ function ChangeName() {
     const [value, setValue] = React.useState('')
 
     const userChangeName =  () => {
-        
+
+        if(user.emailVerified === false) {
+            alert('First verified your email to change your username.')
+        } else {
         user.updateProfile({
         displayName: value
     }).then(function(){
-        
-        
+
+
         alert('Successfully change the name');
-        
-        
+
+
     }).catch(function(err){
 
         alert(err);
 
     })
-}
+}}
 
-   
+
 
 return (
-    
+
     <ScrollView scrollEnabled={false} keyboardShouldPersistTaps='handled' style={{marginTop: 90}}>
-    
+
     <View style={styles.text_input_back}>
     <Text style={styles.title_outfit_form}>Change Name</Text>
     <View style={styles.hr}></View>
 
 
- 
+
      {/* <TextInput
      style={styles.text_input}
     //  onChangeText={ (value) => setAgeInput(value )}
     //  value={value}
      placeholder={'Enter your age'}
      /> */}
- 
+
 
      <TextInput
      style={styles.text_input}
@@ -52,7 +55,7 @@ return (
      value={value}
      placeholder="Enter your new username"
      placeholderTextColor="gray"
-     
+
      />
 
      {/* change the username of the user button */}
@@ -62,8 +65,8 @@ return (
        <Text style={styles.done_button}>Done</Text>
     </TouchableOpacity>
     </View>
-        
-     </View> 
+
+     </View>
 
      </ScrollView>
 
@@ -78,12 +81,14 @@ const styles = StyleSheet.create({
         borderColor: 'salmon',
         borderWidth: 2,
         height: 40,
-        margin: 20,
+        margin: 13,
         fontSize: 16,
         borderRadius: 10,
         textAlign: 'center',
         color: 'gray',
-        
+        width: 350,
+        alignSelf: 'center'
+
     },
 
     text_input_back: {
@@ -102,7 +107,7 @@ const styles = StyleSheet.create({
        fontSize: 25,
        fontWeight: 'bold',
        textAlign: 'center',
-   
+
 
     },
 
@@ -115,14 +120,14 @@ const styles = StyleSheet.create({
         width: 250,
         alignSelf: 'center',
         marginBottom: 20
-      
+
       },
 
     done_button: {
       marginTop: 10,
       fontSize: 18,
       color: "salmon",
-      textAlign: "center",  
+      textAlign: "center",
       alignSelf: "center",
     }
 
