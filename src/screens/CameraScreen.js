@@ -4,9 +4,7 @@ import { Camera } from 'expo-camera';
 import { useIsFocused } from '@react-navigation/native';
 import Ionicons from '../../node_modules/@expo/vector-icons/Ionicons.js';
 import { FlatGrid } from 'react-native-super-grid';
-
-
-
+import { BlurView } from 'expo-blur';
 export default function CameraScreen({ navigation }) {
 
 
@@ -18,8 +16,9 @@ export default function CameraScreen({ navigation }) {
   const [previewVisible, setPreviewVisible] = useState(false);
   const [capturedImage, setCapturedImage] = useState(null);
   const [modalVisible, setModalVisible] = useState(false);
+  const [modalImageVisible, setModalImageVisible] = useState(false);
+  const [modalDetailsShoes, setModalDetailsShoes] = useState(false);
   const isFocused = useIsFocused();
-  // const [whiteBalance, setWhiteBalance] = useState(Camera.Constants.WhiteBalance.auto);
   const [data, setData] = useState([]);
 
   let photo;
@@ -30,13 +29,7 @@ export default function CameraScreen({ navigation }) {
   }
   // --------------------------------- https://rapidapi.com/tg4-solutions-tg4-solutions-default/api/v1-sneakers/
   useEffect(() => {
-    fetch("https://v1-sneakers.p.rapidapi.com/v1/sneakers?limit=10", {
-	"method": "GET",
-	"headers": {
-		"x-rapidapi-key": "ec330d7808msh762f529b919d1d2p125113jsnad58cbb7864f",
-		"x-rapidapi-host": "v1-sneakers.p.rapidapi.com"
-	}
-})
+    fetch("https://raw.githubusercontent.com/Stupidism/goat-sneakers/master/api.json")
   .then((response) => response.json())
   .then((json) => setData(json))
   .catch((error) => console.error(error))
@@ -189,7 +182,6 @@ if (hasPermission === false) {
           {/* Toggle the flash button */}
 
           <View style={{backgroundColor: 'rgba(32, 32, 32, 0.45)', alignSelf: 'center', marginLeft: 100, borderRadius: 10, paddingBottom: 10, paddingTop: 10, paddingRight: 5, paddingLeft: 5}}>
-
           <Modal
         animationType="slide"
         transparent={true}
@@ -197,23 +189,77 @@ if (hasPermission === false) {
         onRequestClose={() => {
           Alert.alert("Modal has been closed.");
         }}>
+          
         <View style={styles.centeredView}>
           <View style={styles.modalView}>
-
              <FlatGrid 
              horizontal
              itemDimension={20}
-             data={data.results}
+             data={data.sneakers}
              style={styles.gridView}
-             spacing={80}
+             spacing={70}
+             staticDimension={20}
              renderItem={({ item }) => (
+              
               <View style={[styles.itemContainer, { backgroundColor: 'salmon' }]}>
-              <Text style={styles.itemName}>{item.title}</Text>
-              <Text style={styles.itemCode}>{item.shoe}</Text>
-              <Image 
-              style={styles.imageShoes}
-              source={{uri: item.media.thumbUrl}}
-              />
+              <Text style={styles.itemName}>{item.brand_name}</Text>
+              <Text style={styles.itemCode}>{item.name}</Text>
+              <Text style={styles.itemCode}>{item.gender}</Text>
+              
+              <View style={styles.patternEqual}> 
+              <TouchableOpacity onPress={() => {setModalImageVisible(true)}} style={styles.icon_list}>
+              <Ionicons name="ios-expand" size={26} color="white" />
+              </TouchableOpacity>
+              <TouchableOpacity style={styles.icon_list}>
+              <Ionicons name="ios-add-circle" size={26} color="white" />
+              </TouchableOpacity>
+              {/* <TouchableOpacity onPress={() => {setModalDetailsShoes(true)}} style={styles.icon_list}>
+              <Ionicons name="ios-albums" size={26} color="white" />
+              </TouchableOpacity> */}
+              </View>
+               
+                <Modal
+                animationType="fade"
+                transparent={true}
+                visible={modalImageVisible}
+                onRequestClose={() => {
+                  Alert.alert("Modal has been closed.");
+                }}>
+                <BlurView tint='dark' intensity={100} style={[StyleSheet.absoluteFill, styles.nonBlurredContent]}>
+                <TouchableOpacity activeOpacity={0.1} onPress={() => {
+                    setModalImageVisible(!modalImageVisible);
+                  }}>
+                <Image 
+                style={styles.imageShoes}
+                source={{uri: item.grid_picture_url}}
+                />
+                </TouchableOpacity>
+                  </BlurView>
+                </Modal>
+
+                <Modal
+                animationType="fade"
+                transparent={true}
+                visible={modalDetailsShoes}
+                onRequestClose={() => {
+                  Alert.alert("Modal has been closed.");
+                }}>
+                <BlurView tint='dark' intensity={100} style={[StyleSheet.absoluteFill, styles.nonBlurredContent]}>
+                <TouchableOpacity activeOpacity={0.1} onPress={() => {
+                    setModalDetailsShoes(!modalDetailsShoes);
+                  }} style={{backgroundColor: 'salmon', marginTop: 280, color: 'white', alignSelf: 'center', width: 350, height: 350, borderRadius: 6}}>
+                  <Text style={{color: 'white', textAlign: 'center', fontWeight: '900', margin: 15, marginTop: 35}}>Details of the {item.name}</Text>
+                  <Text style={{color: 'white', textAlign: 'center', fontWeight: '700', margin: 10}}>Price: </Text>
+                  <Text style={{color: 'white', textAlign: 'center', fontSize: 13}}>{item.retail_price_cents}$</Text>
+                  <Text style={{color: 'white', textAlign: 'center', fontWeight: '700', margin: 10}}>Realease Date: </Text>
+                  <Text style={{color: 'white', textAlign: 'center'}}>{item.release_year}</Text>
+                  <Text style={{color: 'white', textAlign: 'center', fontWeight: '700', margin: 10}}>Category: </Text>
+                  <Text style={{color: 'white', textAlign: 'center'}}>{item.category}</Text>
+                  <Text style={{color: 'white', textAlign: 'center', fontWeight: '700', margin: 10}}>Designer: </Text>
+                  <Text style={{color: 'white', textAlign: 'center'}}>{item.designer}</Text>
+                </TouchableOpacity>
+                  </BlurView>
+                </Modal>
               </View>
              )}
              />
@@ -229,7 +275,6 @@ if (hasPermission === false) {
           </View>
         </View>
       </Modal>
-
 
           <TouchableOpacity
           onPress={() => _toggleFlash()}
@@ -386,6 +431,11 @@ const styles = StyleSheet.create({
     fontWeight: "bold",
     textAlign: "center",
   },
+  buttonCloseStyle: {
+    color: "white",
+    fontWeight: "bold",
+    textAlign: "center",
+  },
   modalText: {
     marginBottom: 15,
     textAlign: "center",
@@ -398,13 +448,13 @@ const styles = StyleSheet.create({
     backgroundColor: "salmon"
   },
   gridView: {
-    margin: 0 
-    // flex: 1,
+    // margin: 0 
+    flex: 0,
   },
   itemContainer: {
     justifyContent: 'flex-end',
     borderRadius: 6,
-    padding: 15,
+    padding: 25,
     
   },
   itemName: {
@@ -419,10 +469,30 @@ const styles = StyleSheet.create({
     marginTop: 10
   },
   imageShoes: {
-    width: 100,
-    height: 100,
-    resizeMode: 'contain'
+    borderRadius: 6,
+    marginTop: 280,
+    width: 350,
+    height: 350,
+    resizeMode: 'contain',
+    backgroundColor: 'salmon',
+    alignSelf: 'center'
+  },
+  absolute: {
+    position: "absolute",
+    top: 0,
+    left: 0,
+    bottom: 0,
+    right: 0
+  },
+  patternEqual: {
+    marginTop: 10,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'flex-start',
+  },
+  icon_list: {
+
+      marginRight: 20
+
   }
-
-
 })
