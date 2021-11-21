@@ -7,18 +7,12 @@ import AsyncStorage from '@react-native-community/async-storage';
 
 import * as ImagePicker from 'expo-image-picker';
 
-
-
 function UserProfile({ navigation }) {
-
-
 
   // const [value, setValue] = useState('')
 
   const user = firebase.auth().currentUser;
   let profilePic;
-
-
 
   const deleteUser = () => {
 
@@ -47,7 +41,23 @@ function UserProfile({ navigation }) {
     //})
 
   }
+  const logOut = () => {
 
+      Alert.alert(
+          'Are you sure you want to log out your account?',
+          '',
+          [
+              {
+                  text: "No"
+              },
+              {
+                  text: "Yes",
+                  onPress: () => {firebase.auth().signOut(); navigation.navigate('InstructionsScreen')}
+              }
+          ]
+      )
+
+  }
 
   const [selectedImage, setSelectedImage] =  useState(null);
 
@@ -185,7 +195,7 @@ function UserProfile({ navigation }) {
         {/* Log Out the user of the session */}
 
         <TouchableOpacity style={styles.card}
-            onPress={() => {firebase.auth().signOut(); navigation.navigate('InstructionsScreen');}}>
+            onPress={() => logOut()}>
               <Text style={styles.card_content}>Log out</Text>
                 <View style={{paddingLeft: 300}}>
                   <Ionicons name="ios-arrow-forward" size={24} color="salmon" />

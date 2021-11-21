@@ -5,6 +5,7 @@ import { useIsFocused } from '@react-navigation/native';
 import Ionicons from '../../node_modules/@expo/vector-icons/Ionicons.js';
 import { FlatGrid } from 'react-native-super-grid';
 import { BlurView } from 'expo-blur';
+
 export default function CameraScreen({ navigation }) {
 
 
@@ -189,10 +190,10 @@ if (hasPermission === false) {
         onRequestClose={() => {
           Alert.alert("Modal has been closed.");
         }}>
-          
+
         <View style={styles.centeredView}>
           <View style={styles.modalView}>
-             <FlatGrid 
+             <FlatGrid
              horizontal
              itemDimension={20}
              data={data.sneakers}
@@ -200,13 +201,13 @@ if (hasPermission === false) {
              spacing={70}
              staticDimension={20}
              renderItem={({ item }) => (
-              
+
               <View style={[styles.itemContainer, { backgroundColor: 'salmon' }]}>
               <Text style={styles.itemName}>{item.brand_name}</Text>
               <Text style={styles.itemCode}>{item.name}</Text>
               <Text style={styles.itemCode}>{item.gender}</Text>
-              
-              <View style={styles.patternEqual}> 
+
+              <View style={styles.patternEqual}>
               <TouchableOpacity onPress={() => {setModalImageVisible(true)}} style={styles.icon_list}>
               <Ionicons name="ios-expand" size={26} color="white" />
               </TouchableOpacity>
@@ -217,7 +218,7 @@ if (hasPermission === false) {
               <Ionicons name="ios-albums" size={26} color="white" />
               </TouchableOpacity> */}
               </View>
-               
+
                 <Modal
                 animationType="fade"
                 transparent={true}
@@ -229,7 +230,7 @@ if (hasPermission === false) {
                 <TouchableOpacity activeOpacity={0.1} onPress={() => {
                     setModalImageVisible(!modalImageVisible);
                   }}>
-                <Image 
+                <Image
                 style={styles.imageShoes}
                 source={{uri: item.grid_picture_url}}
                 />
@@ -448,14 +449,14 @@ const styles = StyleSheet.create({
     backgroundColor: "salmon"
   },
   gridView: {
-    // margin: 0 
+    // margin: 0
     flex: 0,
   },
   itemContainer: {
     justifyContent: 'flex-end',
     borderRadius: 6,
     padding: 25,
-    
+
   },
   itemName: {
     fontSize: 16,
