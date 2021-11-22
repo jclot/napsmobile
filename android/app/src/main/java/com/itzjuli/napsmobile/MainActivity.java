@@ -1,4 +1,4 @@
-package com.napsmobile;
+package com.itzjuli.napsmobile;
 
 import android.os.Bundle;
 

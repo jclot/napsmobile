@@ -7,15 +7,17 @@
     "version": "1.1.0",
     "splash": {
       "image": "./src/assets/splashscreenanim.gif"
-      
     },
-    "orientation": "portrait", 
+    "orientation": "portrait",
     "assetBundlePatterns": [
       "**/*"
     ],
     "ios": {
       "bundleIdentifier": "com.itzjuli.napsmobile",
       "userInterfaceStyle": "automatic"
+    },
+    "android": {
+      "package": "com.itzjuli.napsmobile"
     }
   }
 }

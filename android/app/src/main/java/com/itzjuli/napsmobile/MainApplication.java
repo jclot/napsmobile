@@ -1,4 +1,4 @@
-package com.napsmobile;
+package com.itzjuli.napsmobile;
 
 import android.app.Application;
 import android.content.Context;
@@ -6,6 +6,10 @@ import android.net.Uri;
 
 import com.facebook.react.PackageList;
 import com.facebook.react.ReactApplication;
+import com.reactnativecommunity.asyncstorage.AsyncStoragePackage;
+import com.reactnativecommunity.asyncstorage.AsyncStoragePackage;
+import com.reactnativecommunity.asyncstorage.AsyncStoragePackage;
+import com.reactnativecommunity.asyncstorage.AsyncStoragePackage;
 import io.expo.appearance.RNCAppearancePackage;
 import com.codemotionapps.reactnativedarkmode.DarkModePackage;
 import com.reactnativecommunity.clipboard.ClipboardPackage;
@@ -14,7 +18,7 @@ import com.facebook.react.ReactNativeHost;
 import com.facebook.react.ReactPackage;
 import com.facebook.react.shell.MainReactPackage;
 import com.facebook.soloader.SoLoader;
-import com.napsmobile.generated.BasePackageList;
+import com.itzjuli.napsmobile.generated.BasePackageList;
 
 import org.unimodules.adapters.react.ReactAdapterPackage;
 import org.unimodules.adapters.react.ModuleRegistryAdapter;

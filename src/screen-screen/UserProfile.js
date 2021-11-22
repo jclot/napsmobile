@@ -3,7 +3,7 @@ import {Text, View, TouchableOpacity, StyleSheet, ScrollView, Image, Platform, A
 import firebase from 'firebase'
 import Avatar from 'react-native-interactive-avatar'
 import Ionicons from '../../node_modules/@expo/vector-icons/Ionicons.js';
-import AsyncStorage from '@react-native-community/async-storage';
+// import AsyncStorage from '@react-native-community/async-storage';
 
 import * as ImagePicker from 'expo-image-picker';
 
@@ -84,16 +84,9 @@ function UserProfile({ navigation }) {
     }
 
     setSelectedImage({ photoURL: pickerResult.uri });
-    AsyncStorage.setItem("profilePic", JSON.stringify(selectedImage.photoURL))
+    // AsyncStorage.setItem("profilePic", JSON.stringify(selectedImage.photoURL))
 
   };
-
-  const saveImageData = async () => {
-
-   const profilePic = await AsyncStorage.getItem("profilePic")
-
-
-  }
 
   // const photoURl = async () => {
 

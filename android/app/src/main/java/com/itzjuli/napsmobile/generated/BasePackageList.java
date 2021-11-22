@@ -1,4 +1,4 @@
-package com.napsmobile.generated;
+package com.itzjuli.napsmobile.generated;
 
 import java.util.Arrays;
 import java.util.List;
