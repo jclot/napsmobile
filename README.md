@@ -1,96 +1,91 @@
-<!-- PROJECT LOGO -->
-<br />
-<p align="center">
-  <a href="https://github.com/jclot/napsmobile">
-    <img src="https://illustrationhunt.com/static/69ef0e3a44c0bc78720bfd6680bab034/7960f/1.png" alt="Logo" >
-  </a>
+<div align="center">
+  <h1>NapsPho</h1>
 
-  <h1 align="center">NapsPho</h1>
+  [![Status](https://img.shields.io/badge/Status-Beta-yellow)](#)
+  [![Framework](https://img.shields.io/badge/Framework-React_Native-blue)](#)
+  [![Platform](https://img.shields.io/badge/Platform-Expo-lightgrey)](#)
+  [![License](https://img.shields.io/badge/License-MIT-green)](#)
 
-  <p align="center">
-    See you with the best clothing trends over the world!
-    <br />
-    <a href="https://napspho.netlify.app/"><strong>Got to the website»</strong></a>
-    <br />
-    <br />
-    <a href="https://github.com/jclot/napsmobile/issues">Report Bug</a>
-    ·
-    <a href="https://github.com/jclot/napsmobile/issues">Request Feature</a>
+  <p>Experience global clothing trends through virtual fitting technology.</p>
+
+  <p>
+    <a href="https://napspho.netlify.app/"><strong>Visit the Official Website</strong></a> ·
+    <a href="https://github.com/jclot/napsmobile/issues">Report a Bug</a> ·
+    <a href="https://github.com/jclot/napsmobile/issues">Request a Feature</a>
   </p>
-</p>
+</div>
 
+---
 
-
-<!-- TABLE OF CONTENTS -->
 ## Table of Contents
 
-* [About the Project](#about-the-project)
-  * [Built With](#built-with)
+* [Overview](#overview)
+* [Technology Stack](#technology-stack)
 * [Roadmap](#roadmap)
 * [Contributing](#contributing)
 * [License](#license)
 * [Contact](#contact)
 * [Acknowledgements](#acknowledgements)
 
+---
 
+## Overview
 
-<!-- ABOUT THE PROJECT -->
-## About The Project
+**NapsPho** is a modern mobile application designed to let users virtually try on clothing and accessories they do not currently own. Featuring a contemporary user interface comparable to leading industry applications, NapsPho leverages the device's camera to digitally superimpose apparel onto user photographs.
 
+**Current Beta Limitations:**
+Please note that the application is currently in its beta phase. At this stage of development, the image processing functionality is restricted to the head and face. Users are currently able to test virtual glasses and hats, with full-body clothing support planned for future releases.
 
-- With the help of the camera, this application allows you to look at yourself with clothes you don't have.
+---
 
-- The design of the application is modern and comparable to those that exist today.
+## Technology Stack
 
-- The only thing you have to do is take a picture of yourself (any part of your body) and edit the picture with some clothes.
+This application is built utilizing modern cross-platform mobile development frameworks:
 
-- At the moment we are in beta so only the head and face are allowed, so you will only be able to see with glasses and a hat.
+* [React Native](https://reactnative.dev/) - Core framework for building native apps using React.
+* [Expo](https://expo.io/) - Platform and toolchain for universal native applications.
 
-### Built With
-This section should list any major frameworks that you built your project using. Leave any add-ons/plugins for the acknowledgements section. Here are a few examples.
-* [React Native](https://reactnative.dev/)
-* [Expo](https://expo.io)
+---
 
-<!-- ROADMAP -->
 ## Roadmap
 
-See the [open issues](https://github.com/jclot/napsmobile/issues) for a list of proposed features (and known issues).
+The development trajectory and planned features are publicly tracked. Please refer to the [Open Issues](https://github.com/jclot/napsmobile/issues) section for a comprehensive list of proposed features, upcoming enhancements, and known bugs.
 
+---
 
-
-<!-- CONTRIBUTING -->
 ## Contributing
 
-Contributions are what make the open source community such an amazing place to be learn, inspire, and create. Any contributions you make are **greatly appreciated**.
+Contributions are a critical component of the open-source community, fostering learning, inspiration, and creation. Any contributions made to NapsPho are **greatly appreciated**.
 
-1. Fork the Project
-2. Create your Feature Branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your Changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the Branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
+To contribute to this project, please follow the standard development workflow:
 
+1. Fork the Project repository.
+2. Create your Feature Branch (`git checkout -b feature/AmazingFeature`).
+3. Commit your Changes (`git commit -m 'Add some AmazingFeature'`).
+4. Push to the Branch (`git push origin feature/AmazingFeature`).
+5. Open a Pull Request for review.
 
+---
 
-<!-- LICENSE -->
 ## License
 
-Distributed under the MIT License. See `LICENSE` for more information.
+This project is distributed under the MIT License. Please refer to the `LICENSE` file within the repository for more detailed information regarding usage and distribution rights.
 
+---
 
-<!-- CONTACT -->
 ## Contact
 
-Julian Clot - [@Julian_Clot](https://twitter.com/@julian_clot) 
+**Julián Clot Córdoba** * Twitter: [@Julian_Clot](https://twitter.com/julian_clot)
+* Repository: [https://github.com/jclot/napsmobile](https://github.com/jclot/napsmobile)
 
-NapsPho: [https://github.com/jclot/napsmobile](https://github.com/jclot/napsmobile)
+---
 
-
-<!-- ACKNOWLEDGEMENTS -->
 ## Acknowledgements
+
+The development of NapsPho was made possible through the utilization of the following open-source projects, tools, and communities:
+
 * [React Native Community](https://github.com/react-native-community)
+* [React](https://es.reactjs.org/)
+* [Open Weather Map API](https://openweathermap.org/)
 * [UnDraw](https://undraw.co/)
 * [Canva](https://www.canva.com/)
-* [Open Weather Map](https://openweathermap.org/)
-* [React](https://es.reactjs.org/)
-
-
