@@ -55,7 +55,7 @@ The development trajectory and planned features are publicly tracked. Please ref
 
 ## Contributing
 
-Contributions are a critical component of the open-source community, fostering learning, inspiration, and creation. Any contributions made to NapsPho are **greatly appreciated**.
+Contributions are a critical component of the open-source community, inspiration, and creation. Any contributions made to NapsPho are **greatly appreciated**.
 
 To contribute to this project, please follow the standard development workflow:
 
